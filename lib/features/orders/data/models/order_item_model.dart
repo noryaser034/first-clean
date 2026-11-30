@@ -11,6 +11,12 @@ abstract class OrderItemModel with _$OrderItemModel {
 
   const factory OrderItemModel({
     required int orderItemID,
+    @Default('') String itemName,
+    @Default('') String serviceName,
+    @Default(0) int quantity,
+    @Default(0) double unitPrice,
+    @Default(0) double subTotal,
+    @Default('') String statusName,
     @ServerDate() DateTime? expectedDeliveryDate,
   }) = _OrderItemModel;
 
@@ -19,6 +25,12 @@ abstract class OrderItemModel with _$OrderItemModel {
 
   OrderItem toEntity() => OrderItem(
     orderItemID: orderItemID,
+    itemName: itemName,
+    serviceName: serviceName,
+    quantity: quantity,
+    unitPrice: unitPrice,
+    subTotal: subTotal,
+    statusName: statusName,
     expectedDeliveryDate: expectedDeliveryDate,
   );
 }

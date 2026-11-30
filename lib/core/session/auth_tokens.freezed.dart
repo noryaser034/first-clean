@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AuthTokens {
 
- String get access; String? get refresh;
+ String get access; String? get refresh; String? get lastName;
 /// Create a copy of AuthTokens
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,14 +27,14 @@ $AuthTokensCopyWith<AuthTokens> get copyWith => _$AuthTokensCopyWithImpl<AuthTok
 @override
 bool operator ==(Object other) {
   final _this = this as AuthTokens;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthTokens&&(identical(other.access, _this.access) || other.access == _this.access)&&(identical(other.refresh, _this.refresh) || other.refresh == _this.refresh));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthTokens&&(identical(other.access, _this.access) || other.access == _this.access)&&(identical(other.refresh, _this.refresh) || other.refresh == _this.refresh)&&(identical(other.lastName, _this.lastName) || other.lastName == _this.lastName));
 }
 
 
 @override
 int get hashCode {
   final _this = this as AuthTokens;
-  return Object.hash(runtimeType,_this.access,_this.refresh);
+  return Object.hash(runtimeType,_this.access,_this.refresh,_this.lastName);
 }
 
 
@@ -46,7 +46,7 @@ abstract mixin class $AuthTokensCopyWith<$Res>  {
   factory $AuthTokensCopyWith(AuthTokens value, $Res Function(AuthTokens) _then) = _$AuthTokensCopyWithImpl;
 @useResult
 $Res call({
- String access, String? refresh
+ String access, String? refresh, String? lastName
 });
 
 
@@ -63,10 +63,11 @@ class _$AuthTokensCopyWithImpl<$Res>
 
 /// Create a copy of AuthTokens
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? access = null,Object? refresh = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? access = null,Object? refresh = freezed,Object? lastName = freezed,}) {
   return _then(AuthTokens(
 access: null == access ? _self.access : access // ignore: cast_nullable_to_non_nullable
 as String,refresh: freezed == refresh ? _self.refresh : refresh // ignore: cast_nullable_to_non_nullable
+as String?,lastName: freezed == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -152,10 +153,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String access,  String? refresh)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String access,  String? refresh,  String? lastName)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AuthTokens() when $default != null:
-return $default(_that.access,_that.refresh);case _:
+return $default(_that.access,_that.refresh,_that.lastName);case _:
   return orElse();
 
 }
@@ -173,10 +174,10 @@ return $default(_that.access,_that.refresh);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String access,  String? refresh)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String access,  String? refresh,  String? lastName)  $default,) {final _that = this;
 switch (_that) {
 case _AuthTokens():
-return $default(_that.access,_that.refresh);case _:
+return $default(_that.access,_that.refresh,_that.lastName);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -193,10 +194,10 @@ return $default(_that.access,_that.refresh);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String access,  String? refresh)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String access,  String? refresh,  String? lastName)?  $default,) {final _that = this;
 switch (_that) {
 case _AuthTokens() when $default != null:
-return $default(_that.access,_that.refresh);case _:
+return $default(_that.access,_that.refresh,_that.lastName);case _:
   return null;
 
 }
@@ -208,11 +209,12 @@ return $default(_that.access,_that.refresh);case _:
 
 
 class _AuthTokens implements AuthTokens {
-  const _AuthTokens({required this.access, this.refresh});
+  const _AuthTokens({required this.access, this.refresh, this.lastName});
   
 
 @override final  String access;
 @override final  String? refresh;
+@override final  String? lastName;
 
 /// Create a copy of AuthTokens
 /// with the given fields replaced by the non-null parameter values.
@@ -224,13 +226,13 @@ _$AuthTokensCopyWith<_AuthTokens> get copyWith => __$AuthTokensCopyWithImpl<_Aut
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthTokens&&(identical(other.access, access) || other.access == access)&&(identical(other.refresh, refresh) || other.refresh == refresh));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthTokens&&(identical(other.access, access) || other.access == access)&&(identical(other.refresh, refresh) || other.refresh == refresh)&&(identical(other.lastName, lastName) || other.lastName == lastName));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,access,refresh);
+    return Object.hash(runtimeType,access,refresh,lastName);
 }
 
 
@@ -242,7 +244,7 @@ abstract mixin class _$AuthTokensCopyWith<$Res> implements $AuthTokensCopyWith<$
   factory _$AuthTokensCopyWith(_AuthTokens value, $Res Function(_AuthTokens) _then) = __$AuthTokensCopyWithImpl;
 @override @useResult
 $Res call({
- String access, String? refresh
+ String access, String? refresh, String? lastName
 });
 
 
@@ -259,10 +261,11 @@ class __$AuthTokensCopyWithImpl<$Res>
 
 /// Create a copy of AuthTokens
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? access = null,Object? refresh = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? access = null,Object? refresh = freezed,Object? lastName = freezed,}) {
   return _then(_AuthTokens(
 access: null == access ? _self.access : access // ignore: cast_nullable_to_non_nullable
 as String,refresh: freezed == refresh ? _self.refresh : refresh // ignore: cast_nullable_to_non_nullable
+as String?,lastName: freezed == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

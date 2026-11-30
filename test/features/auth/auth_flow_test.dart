@@ -24,6 +24,7 @@ void main() {
     expect(find.byType(CustomerBottomNav), findsOneWidget);
     getIt<GoRouter>().go(Routes.profile);
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('تسجيل الخروج'));
     await tester.tap(find.text('تسجيل الخروج'));
     await tester.pumpAndSettle();
     expect(find.byType(LoginPage), findsOneWidget);

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$OrderDetails {
 
- OrderReceipt get receipt; List<OrderItem> get items;
+ OrderReceipt get receipt; String get statusName; List<OrderItem> get items;
 /// Create a copy of OrderDetails
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $OrderDetailsCopyWith<OrderDetails> get copyWith => _$OrderDetailsCopyWithImpl<O
 @override
 bool operator ==(Object other) {
   final _this = this as OrderDetails;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderDetails&&(identical(other.receipt, _this.receipt) || other.receipt == _this.receipt)&&const DeepCollectionEquality().equals(other.items, _this.items));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderDetails&&(identical(other.receipt, _this.receipt) || other.receipt == _this.receipt)&&(identical(other.statusName, _this.statusName) || other.statusName == _this.statusName)&&const DeepCollectionEquality().equals(other.items, _this.items));
 }
 
 
 @override
 int get hashCode {
   final _this = this as OrderDetails;
-  return Object.hash(runtimeType,_this.receipt,const DeepCollectionEquality().hash(_this.items));
+  return Object.hash(runtimeType,_this.receipt,_this.statusName,const DeepCollectionEquality().hash(_this.items));
 }
 
 @override
 String toString() {
   final _this = this as OrderDetails;
-  return 'OrderDetails(receipt: ${_this.receipt}, items: ${_this.items})';
+  return 'OrderDetails(receipt: ${_this.receipt}, statusName: ${_this.statusName}, items: ${_this.items})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $OrderDetailsCopyWith<$Res>  {
   factory $OrderDetailsCopyWith(OrderDetails value, $Res Function(OrderDetails) _then) = _$OrderDetailsCopyWithImpl;
 @useResult
 $Res call({
- OrderReceipt receipt, List<OrderItem> items
+ OrderReceipt receipt, String statusName, List<OrderItem> items
 });
 
 
@@ -68,10 +68,11 @@ class _$OrderDetailsCopyWithImpl<$Res>
 
 /// Create a copy of OrderDetails
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? receipt = null,Object? items = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? receipt = null,Object? statusName = null,Object? items = null,}) {
   return _then(OrderDetails(
 receipt: null == receipt ? _self.receipt : receipt // ignore: cast_nullable_to_non_nullable
-as OrderReceipt,items: null == items ? _self.items : items // ignore: cast_nullable_to_non_nullable
+as OrderReceipt,statusName: null == statusName ? _self.statusName : statusName // ignore: cast_nullable_to_non_nullable
+as String,items: null == items ? _self.items : items // ignore: cast_nullable_to_non_nullable
 as List<OrderItem>,
   ));
 }
@@ -166,10 +167,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( OrderReceipt receipt,  List<OrderItem> items)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( OrderReceipt receipt,  String statusName,  List<OrderItem> items)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OrderDetails() when $default != null:
-return $default(_that.receipt,_that.items);case _:
+return $default(_that.receipt,_that.statusName,_that.items);case _:
   return orElse();
 
 }
@@ -187,10 +188,10 @@ return $default(_that.receipt,_that.items);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( OrderReceipt receipt,  List<OrderItem> items)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( OrderReceipt receipt,  String statusName,  List<OrderItem> items)  $default,) {final _that = this;
 switch (_that) {
 case _OrderDetails():
-return $default(_that.receipt,_that.items);case _:
+return $default(_that.receipt,_that.statusName,_that.items);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -207,10 +208,10 @@ return $default(_that.receipt,_that.items);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( OrderReceipt receipt,  List<OrderItem> items)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( OrderReceipt receipt,  String statusName,  List<OrderItem> items)?  $default,) {final _that = this;
 switch (_that) {
 case _OrderDetails() when $default != null:
-return $default(_that.receipt,_that.items);case _:
+return $default(_that.receipt,_that.statusName,_that.items);case _:
   return null;
 
 }
@@ -222,10 +223,11 @@ return $default(_that.receipt,_that.items);case _:
 
 
 class _OrderDetails extends OrderDetails {
-  const _OrderDetails({required this.receipt, required  List<OrderItem> items}): _items = items,super._();
+  const _OrderDetails({required this.receipt, required this.statusName, required  List<OrderItem> items}): _items = items,super._();
   
 
 @override final  OrderReceipt receipt;
+@override final  String statusName;
  final  List<OrderItem> _items;
 @override List<OrderItem> get items {
   if (_items is EqualUnmodifiableListView) return _items;
@@ -244,18 +246,18 @@ _$OrderDetailsCopyWith<_OrderDetails> get copyWith => __$OrderDetailsCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderDetails&&(identical(other.receipt, receipt) || other.receipt == receipt)&&const DeepCollectionEquality().equals(other.items, _items));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderDetails&&(identical(other.receipt, receipt) || other.receipt == receipt)&&(identical(other.statusName, statusName) || other.statusName == statusName)&&const DeepCollectionEquality().equals(other.items, _items));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,receipt,const DeepCollectionEquality().hash(_items));
+    return Object.hash(runtimeType,receipt,statusName,const DeepCollectionEquality().hash(_items));
 }
 
 @override
 String toString() {
-    return 'OrderDetails(receipt: $receipt, items: $items)';
+    return 'OrderDetails(receipt: $receipt, statusName: $statusName, items: $items)';
 }
 
 
@@ -266,7 +268,7 @@ abstract mixin class _$OrderDetailsCopyWith<$Res> implements $OrderDetailsCopyWi
   factory _$OrderDetailsCopyWith(_OrderDetails value, $Res Function(_OrderDetails) _then) = __$OrderDetailsCopyWithImpl;
 @override @useResult
 $Res call({
- OrderReceipt receipt, List<OrderItem> items
+ OrderReceipt receipt, String statusName, List<OrderItem> items
 });
 
 
@@ -283,10 +285,11 @@ class __$OrderDetailsCopyWithImpl<$Res>
 
 /// Create a copy of OrderDetails
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? receipt = null,Object? items = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? receipt = null,Object? statusName = null,Object? items = null,}) {
   return _then(_OrderDetails(
 receipt: null == receipt ? _self.receipt : receipt // ignore: cast_nullable_to_non_nullable
-as OrderReceipt,items: null == items ? _self._items : items // ignore: cast_nullable_to_non_nullable
+as OrderReceipt,statusName: null == statusName ? _self.statusName : statusName // ignore: cast_nullable_to_non_nullable
+as String,items: null == items ? _self._items : items // ignore: cast_nullable_to_non_nullable
 as List<OrderItem>,
   ));
 }

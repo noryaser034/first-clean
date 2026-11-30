@@ -9,11 +9,11 @@ abstract final class AuthApi {
   static const data = 'data';
   static const accessToken = 'accessToken';
   static const refreshToken = 'refreshToken';
+  static const lastName = 'lastName';
 
   static const _email = 'email';
   static const _loginPassword = 'passwordHash';
   static const _firstName = 'firstName';
-  static const _lastName = 'lastName';
   static const _phone = 'phoneNumber';
   static const _password = 'password';
   static const _role = 'role';
@@ -31,7 +31,7 @@ abstract final class AuthApi {
     required String password,
   }) => {
     _firstName: firstName,
-    _lastName: lastName,
+    AuthApi.lastName: lastName,
     _phone: phone,
     _password: password,
     _email: _emailOf(phone),
@@ -42,6 +42,13 @@ abstract final class AuthApi {
     required String login,
     required String token,
   }) => {_email: _emailOf(login), refreshToken: token};
+
+  static String contact(String login) {
+    const suffix = '@$_emailDomain';
+    return login.endsWith(suffix)
+        ? login.substring(0, login.length - suffix.length)
+        : login;
+  }
 
   static String _emailOf(String login) =>
       LoginId.isEmail(login) ? login : '$login@$_emailDomain';

@@ -15,6 +15,7 @@ abstract class OrderDetailsModel with _$OrderDetailsModel {
     required double subTotal,
     required double discountAmount,
     required double totalAmount,
+    @Default('') String statusName,
     @Default(<OrderItemModel>[]) List<OrderItemModel> items,
   }) = _OrderDetailsModel;
 
@@ -28,6 +29,7 @@ abstract class OrderDetailsModel with _$OrderDetailsModel {
       discountAmount: discountAmount,
       totalAmount: totalAmount,
     ),
+    statusName: statusName,
     items: [for (final item in items) item.toEntity()],
   );
 }

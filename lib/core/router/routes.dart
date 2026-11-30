@@ -11,7 +11,8 @@ abstract final class Routes {
   static const cart = '/cart';
   static const profile = '/profile';
   static const cartNewAddress = '$cart/$cartNewAddressPath';
-  static const profileNewAddress = '$profile/$profileNewAddressPath';
+  static const profileAddresses = '$profile/$profileAddressesPath';
+  static const profileNewAddress = '$profileAddresses/$profileNewAddressPath';
 
   static const adminOrders = '/admin/orders';
   static const adminOfflineOrder = '$adminOrders/$offlineOrderPath';
@@ -28,7 +29,8 @@ abstract final class Routes {
   static const orderPath = ':$orderIdParam';
   static const personPath = ':$personIdParam';
   static const cartNewAddressPath = 'address/new';
-  static const profileNewAddressPath = 'addresses/new';
+  static const profileAddressesPath = 'addresses';
+  static const profileNewAddressPath = 'new';
   static const offlineOrderPath = 'offline';
   static const orderSuccessPath = '/order-success/:$orderIdParam';
 

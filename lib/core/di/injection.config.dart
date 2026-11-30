@@ -73,12 +73,16 @@ import 'package:first_clean/features/orders/data/repositories/orders_repository_
     as _i914;
 import 'package:first_clean/features/orders/domain/repositories/orders_repository.dart'
     as _i1030;
+import 'package:first_clean/features/orders/domain/usecases/get_my_orders.dart'
+    as _i990;
 import 'package:first_clean/features/orders/domain/usecases/get_order_details.dart'
     as _i116;
 import 'package:first_clean/features/orders/domain/usecases/place_order.dart'
     as _i338;
 import 'package:first_clean/features/orders/presentation/cubits/order_details_cubit.dart'
     as _i510;
+import 'package:first_clean/features/orders/presentation/cubits/orders_cubit.dart'
+    as _i194;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart' as _i558;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:go_router/go_router.dart' as _i583;
@@ -165,6 +169,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i1030.OrdersRepository>(
       () => _i914.OrdersRepositoryImpl(gh<_i393.OrdersRemoteDataSource>()),
     );
+    gh.factory<_i990.GetMyOrders>(
+      () => _i990.GetMyOrders(gh<_i1030.OrdersRepository>()),
+    );
     gh.factory<_i116.GetOrderDetails>(
       () => _i116.GetOrderDetails(gh<_i1030.OrdersRepository>()),
     );
@@ -197,6 +204,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i545.RestoreSession>(
       () => _i545.RestoreSession(gh<_i517.AuthRepository>()),
+    );
+    gh.factory<_i194.OrdersCubit>(
+      () => _i194.OrdersCubit(gh<_i990.GetMyOrders>()),
     );
     gh.factory<_i359.AuthCubit>(
       () => _i359.AuthCubit(gh<_i500.Login>(), gh<_i913.Register>()),

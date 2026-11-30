@@ -3,7 +3,8 @@ import 'package:first_clean/core/di/injection.dart';
 import 'package:first_clean/core/router/routes.dart';
 import 'package:first_clean/core/widgets/app_top_bar.dart';
 import 'package:first_clean/core/widgets/back_redirect.dart';
-import 'package:first_clean/features/addresses/presentation/widgets/addresses_loader.dart';
+import 'package:first_clean/core/widgets/on_start.dart';
+import 'package:first_clean/features/addresses/presentation/cubits/addresses_cubit.dart';
 import 'package:first_clean/features/cart/presentation/cubits/checkout_cubit.dart';
 import 'package:first_clean/features/cart/presentation/widgets/cart_body.dart';
 import 'package:first_clean/features/cart/presentation/widgets/checkout_listener.dart';
@@ -25,8 +26,9 @@ class CartPage extends StatelessWidget {
             title: AppStrings.cart,
             onBack: () => context.go(Routes.home),
           ),
-          body: const AddressesLoader(
-            child: CheckoutListener(child: CartBody()),
+          body: OnStart(
+            action: (context) => context.read<AddressesCubit>().loadIfNeeded(),
+            child: const CheckoutListener(child: CartBody()),
           ),
         ),
       ),

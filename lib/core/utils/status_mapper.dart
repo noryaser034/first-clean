@@ -3,50 +3,61 @@ import 'package:first_clean/core/utils/arabic_text.dart';
 import 'package:first_clean/core/utils/label_style.dart';
 
 abstract final class StatusMapper {
-  static const _pending = LabelStyle(
+  static const pending = 'Pending';
+  static const inProgress = 'InProgress';
+  static const washing = 'Washing';
+  static const ironing = 'Ironing';
+  static const ready = 'Ready';
+  static const delivered = 'Delivered';
+
+  static const _pickup = 'جاري الاستلام';
+
+  static const _unknown = LabelStyle(
     label: 'قيد الانتظار',
     foreground: AppColors.textMuted,
     background: AppColors.greyLight,
   );
 
-  static const _english = {
-    'Pending': _pending,
-    'InProgress': LabelStyle(
+  static const _styles = {
+    pending: _unknown,
+    inProgress: LabelStyle(
       label: 'جاري التنفيذ',
       foreground: AppColors.primary,
       background: AppColors.primaryLight,
     ),
-    'Washing': LabelStyle(
+    washing: LabelStyle(
       label: 'قيد الغسيل',
       foreground: AppColors.info,
       background: AppColors.infoLight,
     ),
-    'Ironing': LabelStyle(
+    ironing: LabelStyle(
       label: 'قيد الكي',
       foreground: AppColors.purple,
       background: AppColors.purpleLight,
     ),
-    'Ready': LabelStyle(
+    ready: LabelStyle(
       label: 'جاهز',
       foreground: AppColors.warning,
       background: AppColors.warningLight,
     ),
-    'Delivered': LabelStyle(
+    delivered: LabelStyle(
       label: 'تم التسليم',
       foreground: AppColors.success,
       background: AppColors.successLight,
     ),
   };
 
-  static final _arabic = {
-    for (final style in _english.values)
-      ArabicText.normalize(style.label): style,
-    ArabicText.normalize('جاري الاستلام'): _pending,
+  static final _arabicNames = {
+    for (final MapEntry(key: name, value: style) in _styles.entries)
+      ArabicText.normalize(style.label): name,
+    ArabicText.normalize(_pickup): pending,
   };
 
+  static String? apiName(String statusName) => _styles.containsKey(statusName)
+      ? statusName
+      : _arabicNames[ArabicText.normalize(statusName)];
+
   static LabelStyle style(String statusName) =>
-      _english[statusName] ??
-      (_arabic[ArabicText.normalize(statusName)] ?? _pending).withLabel(
-        statusName,
-      );
+      _styles[statusName] ??
+      (_styles[apiName(statusName)] ?? _unknown).withLabel(statusName);
 }

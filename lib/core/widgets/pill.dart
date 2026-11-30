@@ -26,7 +26,12 @@ class Pill extends StatelessWidget {
       decoration: BoxDecoration(color: background, borderRadius: borderRadius),
       child: Center(
         widthFactor: 1,
-        child: Text(label, maxLines: 1, style: textStyle),
+        child: Text(
+          label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: textStyle,
+        ),
       ),
     );
   }

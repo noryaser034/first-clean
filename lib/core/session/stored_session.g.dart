@@ -11,6 +11,7 @@ _StoredSession _$StoredSessionFromJson(Map<String, dynamic> json) =>
       accessToken: json['accessToken'] as String,
       login: json['login'] as String,
       refreshToken: json['refreshToken'] as String?,
+      lastName: json['lastName'] as String?,
     );
 
 Map<String, dynamic> _$StoredSessionToJson(_StoredSession instance) =>
@@ -18,4 +19,5 @@ Map<String, dynamic> _$StoredSessionToJson(_StoredSession instance) =>
       'accessToken': instance.accessToken,
       'login': instance.login,
       'refreshToken': instance.refreshToken,
+      'lastName': instance.lastName,
     };

@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$OrderDetailsModel {
 
- int get orderID; double get subTotal; double get discountAmount; double get totalAmount; List<OrderItemModel> get items;
+ int get orderID; double get subTotal; double get discountAmount; double get totalAmount; String get statusName; List<OrderItemModel> get items;
 /// Create a copy of OrderDetailsModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $OrderDetailsModelCopyWith<OrderDetailsModel> get copyWith => _$OrderDetailsMode
 @override
 bool operator ==(Object other) {
   final _this = this as OrderDetailsModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderDetailsModel&&(identical(other.orderID, _this.orderID) || other.orderID == _this.orderID)&&(identical(other.subTotal, _this.subTotal) || other.subTotal == _this.subTotal)&&(identical(other.discountAmount, _this.discountAmount) || other.discountAmount == _this.discountAmount)&&(identical(other.totalAmount, _this.totalAmount) || other.totalAmount == _this.totalAmount)&&const DeepCollectionEquality().equals(other.items, _this.items));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderDetailsModel&&(identical(other.orderID, _this.orderID) || other.orderID == _this.orderID)&&(identical(other.subTotal, _this.subTotal) || other.subTotal == _this.subTotal)&&(identical(other.discountAmount, _this.discountAmount) || other.discountAmount == _this.discountAmount)&&(identical(other.totalAmount, _this.totalAmount) || other.totalAmount == _this.totalAmount)&&(identical(other.statusName, _this.statusName) || other.statusName == _this.statusName)&&const DeepCollectionEquality().equals(other.items, _this.items));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as OrderDetailsModel;
-  return Object.hash(runtimeType,_this.orderID,_this.subTotal,_this.discountAmount,_this.totalAmount,const DeepCollectionEquality().hash(_this.items));
+  return Object.hash(runtimeType,_this.orderID,_this.subTotal,_this.discountAmount,_this.totalAmount,_this.statusName,const DeepCollectionEquality().hash(_this.items));
 }
 
 @override
 String toString() {
   final _this = this as OrderDetailsModel;
-  return 'OrderDetailsModel(orderID: ${_this.orderID}, subTotal: ${_this.subTotal}, discountAmount: ${_this.discountAmount}, totalAmount: ${_this.totalAmount}, items: ${_this.items})';
+  return 'OrderDetailsModel(orderID: ${_this.orderID}, subTotal: ${_this.subTotal}, discountAmount: ${_this.discountAmount}, totalAmount: ${_this.totalAmount}, statusName: ${_this.statusName}, items: ${_this.items})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $OrderDetailsModelCopyWith<$Res>  {
   factory $OrderDetailsModelCopyWith(OrderDetailsModel value, $Res Function(OrderDetailsModel) _then) = _$OrderDetailsModelCopyWithImpl;
 @useResult
 $Res call({
- int orderID, double subTotal, double discountAmount, double totalAmount, List<OrderItemModel> items
+ int orderID, double subTotal, double discountAmount, double totalAmount, String statusName, List<OrderItemModel> items
 });
 
 
@@ -71,13 +71,14 @@ class _$OrderDetailsModelCopyWithImpl<$Res>
 
 /// Create a copy of OrderDetailsModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? orderID = null,Object? subTotal = null,Object? discountAmount = null,Object? totalAmount = null,Object? items = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? orderID = null,Object? subTotal = null,Object? discountAmount = null,Object? totalAmount = null,Object? statusName = null,Object? items = null,}) {
   return _then(OrderDetailsModel(
 orderID: null == orderID ? _self.orderID : orderID // ignore: cast_nullable_to_non_nullable
 as int,subTotal: null == subTotal ? _self.subTotal : subTotal // ignore: cast_nullable_to_non_nullable
 as double,discountAmount: null == discountAmount ? _self.discountAmount : discountAmount // ignore: cast_nullable_to_non_nullable
 as double,totalAmount: null == totalAmount ? _self.totalAmount : totalAmount // ignore: cast_nullable_to_non_nullable
-as double,items: null == items ? _self.items : items // ignore: cast_nullable_to_non_nullable
+as double,statusName: null == statusName ? _self.statusName : statusName // ignore: cast_nullable_to_non_nullable
+as String,items: null == items ? _self.items : items // ignore: cast_nullable_to_non_nullable
 as List<OrderItemModel>,
   ));
 }
@@ -163,10 +164,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int orderID,  double subTotal,  double discountAmount,  double totalAmount,  List<OrderItemModel> items)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int orderID,  double subTotal,  double discountAmount,  double totalAmount,  String statusName,  List<OrderItemModel> items)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OrderDetailsModel() when $default != null:
-return $default(_that.orderID,_that.subTotal,_that.discountAmount,_that.totalAmount,_that.items);case _:
+return $default(_that.orderID,_that.subTotal,_that.discountAmount,_that.totalAmount,_that.statusName,_that.items);case _:
   return orElse();
 
 }
@@ -184,10 +185,10 @@ return $default(_that.orderID,_that.subTotal,_that.discountAmount,_that.totalAmo
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int orderID,  double subTotal,  double discountAmount,  double totalAmount,  List<OrderItemModel> items)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int orderID,  double subTotal,  double discountAmount,  double totalAmount,  String statusName,  List<OrderItemModel> items)  $default,) {final _that = this;
 switch (_that) {
 case _OrderDetailsModel():
-return $default(_that.orderID,_that.subTotal,_that.discountAmount,_that.totalAmount,_that.items);case _:
+return $default(_that.orderID,_that.subTotal,_that.discountAmount,_that.totalAmount,_that.statusName,_that.items);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -204,10 +205,10 @@ return $default(_that.orderID,_that.subTotal,_that.discountAmount,_that.totalAmo
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int orderID,  double subTotal,  double discountAmount,  double totalAmount,  List<OrderItemModel> items)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int orderID,  double subTotal,  double discountAmount,  double totalAmount,  String statusName,  List<OrderItemModel> items)?  $default,) {final _that = this;
 switch (_that) {
 case _OrderDetailsModel() when $default != null:
-return $default(_that.orderID,_that.subTotal,_that.discountAmount,_that.totalAmount,_that.items);case _:
+return $default(_that.orderID,_that.subTotal,_that.discountAmount,_that.totalAmount,_that.statusName,_that.items);case _:
   return null;
 
 }
@@ -219,13 +220,14 @@ return $default(_that.orderID,_that.subTotal,_that.discountAmount,_that.totalAmo
 @JsonSerializable()
 
 class _OrderDetailsModel extends OrderDetailsModel {
-  const _OrderDetailsModel({required this.orderID, required this.subTotal, required this.discountAmount, required this.totalAmount,  List<OrderItemModel> items = const <OrderItemModel>[]}): _items = items,super._();
+  const _OrderDetailsModel({required this.orderID, required this.subTotal, required this.discountAmount, required this.totalAmount, this.statusName = '',  List<OrderItemModel> items = const <OrderItemModel>[]}): _items = items,super._();
   factory _OrderDetailsModel.fromJson(Map<String, dynamic> json) => _$OrderDetailsModelFromJson(json);
 
 @override final  int orderID;
 @override final  double subTotal;
 @override final  double discountAmount;
 @override final  double totalAmount;
+@override@JsonKey() final  String statusName;
  final  List<OrderItemModel> _items;
 @override@JsonKey() List<OrderItemModel> get items {
   if (_items is EqualUnmodifiableListView) return _items;
@@ -247,18 +249,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderDetailsModel&&(identical(other.orderID, orderID) || other.orderID == orderID)&&(identical(other.subTotal, subTotal) || other.subTotal == subTotal)&&(identical(other.discountAmount, discountAmount) || other.discountAmount == discountAmount)&&(identical(other.totalAmount, totalAmount) || other.totalAmount == totalAmount)&&const DeepCollectionEquality().equals(other.items, _items));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderDetailsModel&&(identical(other.orderID, orderID) || other.orderID == orderID)&&(identical(other.subTotal, subTotal) || other.subTotal == subTotal)&&(identical(other.discountAmount, discountAmount) || other.discountAmount == discountAmount)&&(identical(other.totalAmount, totalAmount) || other.totalAmount == totalAmount)&&(identical(other.statusName, statusName) || other.statusName == statusName)&&const DeepCollectionEquality().equals(other.items, _items));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,orderID,subTotal,discountAmount,totalAmount,const DeepCollectionEquality().hash(_items));
+    return Object.hash(runtimeType,orderID,subTotal,discountAmount,totalAmount,statusName,const DeepCollectionEquality().hash(_items));
 }
 
 @override
 String toString() {
-    return 'OrderDetailsModel(orderID: $orderID, subTotal: $subTotal, discountAmount: $discountAmount, totalAmount: $totalAmount, items: $items)';
+    return 'OrderDetailsModel(orderID: $orderID, subTotal: $subTotal, discountAmount: $discountAmount, totalAmount: $totalAmount, statusName: $statusName, items: $items)';
 }
 
 
@@ -269,7 +271,7 @@ abstract mixin class _$OrderDetailsModelCopyWith<$Res> implements $OrderDetailsM
   factory _$OrderDetailsModelCopyWith(_OrderDetailsModel value, $Res Function(_OrderDetailsModel) _then) = __$OrderDetailsModelCopyWithImpl;
 @override @useResult
 $Res call({
- int orderID, double subTotal, double discountAmount, double totalAmount, List<OrderItemModel> items
+ int orderID, double subTotal, double discountAmount, double totalAmount, String statusName, List<OrderItemModel> items
 });
 
 
@@ -286,13 +288,14 @@ class __$OrderDetailsModelCopyWithImpl<$Res>
 
 /// Create a copy of OrderDetailsModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? orderID = null,Object? subTotal = null,Object? discountAmount = null,Object? totalAmount = null,Object? items = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? orderID = null,Object? subTotal = null,Object? discountAmount = null,Object? totalAmount = null,Object? statusName = null,Object? items = null,}) {
   return _then(_OrderDetailsModel(
 orderID: null == orderID ? _self.orderID : orderID // ignore: cast_nullable_to_non_nullable
 as int,subTotal: null == subTotal ? _self.subTotal : subTotal // ignore: cast_nullable_to_non_nullable
 as double,discountAmount: null == discountAmount ? _self.discountAmount : discountAmount // ignore: cast_nullable_to_non_nullable
 as double,totalAmount: null == totalAmount ? _self.totalAmount : totalAmount // ignore: cast_nullable_to_non_nullable
-as double,items: null == items ? _self._items : items // ignore: cast_nullable_to_non_nullable
+as double,statusName: null == statusName ? _self.statusName : statusName // ignore: cast_nullable_to_non_nullable
+as String,items: null == items ? _self._items : items // ignore: cast_nullable_to_non_nullable
 as List<OrderItemModel>,
   ));
 }

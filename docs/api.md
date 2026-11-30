@@ -601,3 +601,5 @@ Live server notes (verified 2026-11-30, these win over the text above)
 - statusName is Arabic on the customer endpoints (statusID 1 = "جاري الاستلام").
 - Validation errors are problem+json with "errors" and no "message". A 401 has an empty body.
 - Dates have no timezone and follow the server clock, assumed Central European Time (UTC+1, UTC+2 from the last Sunday of March to the last Sunday of October). Only UTC+1 in winter is verified. The app reads and writes them only through `ServerDate` in `core/utils`, which converts to the device local time.
+- GetAllStatuses and GetAllItemStatuses return 403 for a User token. GetDetails of an unknown order returns 400 "Order not found".
+- The JWT has no last name and no phone. The app keeps lastName from the Login response and shows the login as the contact.

@@ -4,6 +4,7 @@ import 'package:first_clean/core/network/api_response.dart';
 import 'package:first_clean/features/orders/data/models/new_order_model.dart';
 import 'package:first_clean/features/orders/data/models/order_details_model.dart';
 import 'package:first_clean/features/orders/data/models/order_receipt_model.dart';
+import 'package:first_clean/features/orders/data/models/order_summary_model.dart';
 import 'package:injectable/injectable.dart';
 
 @lazySingleton
@@ -20,6 +21,14 @@ class OrdersRemoteDataSource {
     return ApiResponse.fromJson(
       response.data!,
       (json) => OrderReceiptModel.fromJson(json! as Map<String, dynamic>),
+    ).requireData;
+  }
+
+  Future<List<OrderSummaryModel>> getMyOrders() async {
+    final response = await _dio.get<Map<String, dynamic>>(Endpoints.myOrders);
+    return ApiResponse.fromJson(
+      response.data!,
+      OrderSummaryModel.listFromJson,
     ).requireData;
   }
 

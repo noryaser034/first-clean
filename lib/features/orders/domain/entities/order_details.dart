@@ -10,6 +10,7 @@ abstract class OrderDetails with _$OrderDetails {
 
   const factory OrderDetails({
     required OrderReceipt receipt,
+    required String statusName,
     required List<OrderItem> items,
   }) = _OrderDetails;
 

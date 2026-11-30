@@ -12,7 +12,7 @@ class OrderDetailsCubit extends Cubit<OrderDetailsState> {
   final int _orderId;
 
   Future<void> load() async {
-    emit(const OrderDetailsState.loading());
+    if (state is! OrderDetailsLoaded) emit(const OrderDetailsState.loading());
     final result = await _getDetails(_orderId);
     if (isClosed) return;
     emit(result.match(OrderDetailsState.failed, OrderDetailsState.loaded));

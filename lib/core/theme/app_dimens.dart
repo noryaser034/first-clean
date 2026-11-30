@@ -38,6 +38,7 @@ abstract final class AppDimens {
   static const actionBottom = 36.0;
   static const logoutHeight = 46.0;
   static const badgeHeight = 24.0;
+  static const statusBadgeMaxWidth = 140.0;
   static const tagHeight = 22.0;
   static const chipHeight = 32.0;
   static const statusSelectHeight = 40.0;

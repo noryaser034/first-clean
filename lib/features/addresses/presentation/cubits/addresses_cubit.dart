@@ -16,6 +16,10 @@ class AddressesCubit extends Cubit<AddressesState> {
     return _fetch((ids) => ids.contains(selectedId) ? selectedId : ids.first);
   }
 
+  Future<void> loadIfNeeded() async {
+    if (state is! AddressesLoaded) await load();
+  }
+
   Future<void> loadNewest() =>
       _fetch((ids) => ids.reduce((a, b) => a > b ? a : b));
 

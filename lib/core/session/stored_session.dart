@@ -9,6 +9,7 @@ abstract class StoredSession with _$StoredSession {
     required String accessToken,
     required String login,
     String? refreshToken,
+    String? lastName,
   }) = _StoredSession;
 
   factory StoredSession.fromJson(Map<String, dynamic> json) =>

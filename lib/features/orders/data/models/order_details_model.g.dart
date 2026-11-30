@@ -12,6 +12,7 @@ _OrderDetailsModel _$OrderDetailsModelFromJson(Map<String, dynamic> json) =>
       subTotal: (json['subTotal'] as num).toDouble(),
       discountAmount: (json['discountAmount'] as num).toDouble(),
       totalAmount: (json['totalAmount'] as num).toDouble(),
+      statusName: json['statusName'] as String? ?? '',
       items:
           (json['items'] as List<dynamic>?)
               ?.map((e) => OrderItemModel.fromJson(e as Map<String, dynamic>))
@@ -25,5 +26,6 @@ Map<String, dynamic> _$OrderDetailsModelToJson(_OrderDetailsModel instance) =>
       'subTotal': instance.subTotal,
       'discountAmount': instance.discountAmount,
       'totalAmount': instance.totalAmount,
+      'statusName': instance.statusName,
       'items': instance.items,
     };

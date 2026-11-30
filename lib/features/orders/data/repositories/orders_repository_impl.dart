@@ -5,6 +5,7 @@ import 'package:first_clean/features/orders/data/models/new_order_model.dart';
 import 'package:first_clean/features/orders/domain/entities/new_order.dart';
 import 'package:first_clean/features/orders/domain/entities/order_details.dart';
 import 'package:first_clean/features/orders/domain/entities/order_receipt.dart';
+import 'package:first_clean/features/orders/domain/entities/order_summary.dart';
 import 'package:first_clean/features/orders/domain/repositories/orders_repository.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
@@ -20,6 +21,12 @@ class OrdersRepositoryImpl implements OrdersRepository {
     () async =>
         (await _remote.create(NewOrderModel.fromEntity(order))).toEntity(),
   );
+
+  @override
+  Future<Either<Failure, List<OrderSummary>>> getMyOrders() => guard(() async {
+    final models = await _remote.getMyOrders();
+    return [for (final model in models) model.toEntity()];
+  });
 
   @override
   Future<Either<Failure, OrderDetails>> getDetails(int orderId) =>

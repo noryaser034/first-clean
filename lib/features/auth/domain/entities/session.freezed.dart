@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Session {
 
- UserRole get role; String get login; String? get firstName;
+ UserRole get role; String get login; String? get firstName; String? get lastName;
 /// Create a copy of Session
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $SessionCopyWith<Session> get copyWith => _$SessionCopyWithImpl<Session>(this as
 @override
 bool operator ==(Object other) {
   final _this = this as Session;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Session&&(identical(other.role, _this.role) || other.role == _this.role)&&(identical(other.login, _this.login) || other.login == _this.login)&&(identical(other.firstName, _this.firstName) || other.firstName == _this.firstName));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Session&&(identical(other.role, _this.role) || other.role == _this.role)&&(identical(other.login, _this.login) || other.login == _this.login)&&(identical(other.firstName, _this.firstName) || other.firstName == _this.firstName)&&(identical(other.lastName, _this.lastName) || other.lastName == _this.lastName));
 }
 
 
 @override
 int get hashCode {
   final _this = this as Session;
-  return Object.hash(runtimeType,_this.role,_this.login,_this.firstName);
+  return Object.hash(runtimeType,_this.role,_this.login,_this.firstName,_this.lastName);
 }
 
 @override
 String toString() {
   final _this = this as Session;
-  return 'Session(role: ${_this.role}, login: ${_this.login}, firstName: ${_this.firstName})';
+  return 'Session(role: ${_this.role}, login: ${_this.login}, firstName: ${_this.firstName}, lastName: ${_this.lastName})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $SessionCopyWith<$Res>  {
   factory $SessionCopyWith(Session value, $Res Function(Session) _then) = _$SessionCopyWithImpl;
 @useResult
 $Res call({
- UserRole role, String login, String? firstName
+ UserRole role, String login, String? firstName, String? lastName
 });
 
 
@@ -68,11 +68,12 @@ class _$SessionCopyWithImpl<$Res>
 
 /// Create a copy of Session
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? role = null,Object? login = null,Object? firstName = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? role = null,Object? login = null,Object? firstName = freezed,Object? lastName = freezed,}) {
   return _then(Session(
 role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
 as UserRole,login: null == login ? _self.login : login // ignore: cast_nullable_to_non_nullable
 as String,firstName: freezed == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
+as String?,lastName: freezed == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -158,10 +159,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( UserRole role,  String login,  String? firstName)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( UserRole role,  String login,  String? firstName,  String? lastName)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Session() when $default != null:
-return $default(_that.role,_that.login,_that.firstName);case _:
+return $default(_that.role,_that.login,_that.firstName,_that.lastName);case _:
   return orElse();
 
 }
@@ -179,10 +180,10 @@ return $default(_that.role,_that.login,_that.firstName);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( UserRole role,  String login,  String? firstName)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( UserRole role,  String login,  String? firstName,  String? lastName)  $default,) {final _that = this;
 switch (_that) {
 case _Session():
-return $default(_that.role,_that.login,_that.firstName);case _:
+return $default(_that.role,_that.login,_that.firstName,_that.lastName);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -199,10 +200,10 @@ return $default(_that.role,_that.login,_that.firstName);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( UserRole role,  String login,  String? firstName)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( UserRole role,  String login,  String? firstName,  String? lastName)?  $default,) {final _that = this;
 switch (_that) {
 case _Session() when $default != null:
-return $default(_that.role,_that.login,_that.firstName);case _:
+return $default(_that.role,_that.login,_that.firstName,_that.lastName);case _:
   return null;
 
 }
@@ -213,13 +214,14 @@ return $default(_that.role,_that.login,_that.firstName);case _:
 /// @nodoc
 
 
-class _Session implements Session {
-  const _Session({required this.role, required this.login, this.firstName});
+class _Session extends Session {
+  const _Session({required this.role, required this.login, this.firstName, this.lastName}): super._();
   
 
 @override final  UserRole role;
 @override final  String login;
 @override final  String? firstName;
+@override final  String? lastName;
 
 /// Create a copy of Session
 /// with the given fields replaced by the non-null parameter values.
@@ -231,18 +233,18 @@ _$SessionCopyWith<_Session> get copyWith => __$SessionCopyWithImpl<_Session>(thi
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Session&&(identical(other.role, role) || other.role == role)&&(identical(other.login, login) || other.login == login)&&(identical(other.firstName, firstName) || other.firstName == firstName));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Session&&(identical(other.role, role) || other.role == role)&&(identical(other.login, login) || other.login == login)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,role,login,firstName);
+    return Object.hash(runtimeType,role,login,firstName,lastName);
 }
 
 @override
 String toString() {
-    return 'Session(role: $role, login: $login, firstName: $firstName)';
+    return 'Session(role: $role, login: $login, firstName: $firstName, lastName: $lastName)';
 }
 
 
@@ -253,7 +255,7 @@ abstract mixin class _$SessionCopyWith<$Res> implements $SessionCopyWith<$Res> {
   factory _$SessionCopyWith(_Session value, $Res Function(_Session) _then) = __$SessionCopyWithImpl;
 @override @useResult
 $Res call({
- UserRole role, String login, String? firstName
+ UserRole role, String login, String? firstName, String? lastName
 });
 
 
@@ -270,11 +272,12 @@ class __$SessionCopyWithImpl<$Res>
 
 /// Create a copy of Session
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? role = null,Object? login = null,Object? firstName = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? role = null,Object? login = null,Object? firstName = freezed,Object? lastName = freezed,}) {
   return _then(_Session(
 role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
 as UserRole,login: null == login ? _self.login : login // ignore: cast_nullable_to_non_nullable
 as String,firstName: freezed == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
+as String?,lastName: freezed == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

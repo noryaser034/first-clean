@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$OrderItem {
 
- int get orderItemID; DateTime? get expectedDeliveryDate;
+ int get orderItemID; String get itemName; String get serviceName; int get quantity; double get unitPrice; double get subTotal; String get statusName; DateTime? get expectedDeliveryDate;
 /// Create a copy of OrderItem
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $OrderItemCopyWith<OrderItem> get copyWith => _$OrderItemCopyWithImpl<OrderItem>
 @override
 bool operator ==(Object other) {
   final _this = this as OrderItem;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderItem&&(identical(other.orderItemID, _this.orderItemID) || other.orderItemID == _this.orderItemID)&&(identical(other.expectedDeliveryDate, _this.expectedDeliveryDate) || other.expectedDeliveryDate == _this.expectedDeliveryDate));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderItem&&(identical(other.orderItemID, _this.orderItemID) || other.orderItemID == _this.orderItemID)&&(identical(other.itemName, _this.itemName) || other.itemName == _this.itemName)&&(identical(other.serviceName, _this.serviceName) || other.serviceName == _this.serviceName)&&(identical(other.quantity, _this.quantity) || other.quantity == _this.quantity)&&(identical(other.unitPrice, _this.unitPrice) || other.unitPrice == _this.unitPrice)&&(identical(other.subTotal, _this.subTotal) || other.subTotal == _this.subTotal)&&(identical(other.statusName, _this.statusName) || other.statusName == _this.statusName)&&(identical(other.expectedDeliveryDate, _this.expectedDeliveryDate) || other.expectedDeliveryDate == _this.expectedDeliveryDate));
 }
 
 
 @override
 int get hashCode {
   final _this = this as OrderItem;
-  return Object.hash(runtimeType,_this.orderItemID,_this.expectedDeliveryDate);
+  return Object.hash(runtimeType,_this.orderItemID,_this.itemName,_this.serviceName,_this.quantity,_this.unitPrice,_this.subTotal,_this.statusName,_this.expectedDeliveryDate);
 }
 
 @override
 String toString() {
   final _this = this as OrderItem;
-  return 'OrderItem(orderItemID: ${_this.orderItemID}, expectedDeliveryDate: ${_this.expectedDeliveryDate})';
+  return 'OrderItem(orderItemID: ${_this.orderItemID}, itemName: ${_this.itemName}, serviceName: ${_this.serviceName}, quantity: ${_this.quantity}, unitPrice: ${_this.unitPrice}, subTotal: ${_this.subTotal}, statusName: ${_this.statusName}, expectedDeliveryDate: ${_this.expectedDeliveryDate})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $OrderItemCopyWith<$Res>  {
   factory $OrderItemCopyWith(OrderItem value, $Res Function(OrderItem) _then) = _$OrderItemCopyWithImpl;
 @useResult
 $Res call({
- int orderItemID, DateTime? expectedDeliveryDate
+ int orderItemID, String itemName, String serviceName, int quantity, double unitPrice, double subTotal, String statusName, DateTime? expectedDeliveryDate
 });
 
 
@@ -68,10 +68,16 @@ class _$OrderItemCopyWithImpl<$Res>
 
 /// Create a copy of OrderItem
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? orderItemID = null,Object? expectedDeliveryDate = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? orderItemID = null,Object? itemName = null,Object? serviceName = null,Object? quantity = null,Object? unitPrice = null,Object? subTotal = null,Object? statusName = null,Object? expectedDeliveryDate = freezed,}) {
   return _then(OrderItem(
 orderItemID: null == orderItemID ? _self.orderItemID : orderItemID // ignore: cast_nullable_to_non_nullable
-as int,expectedDeliveryDate: freezed == expectedDeliveryDate ? _self.expectedDeliveryDate : expectedDeliveryDate // ignore: cast_nullable_to_non_nullable
+as int,itemName: null == itemName ? _self.itemName : itemName // ignore: cast_nullable_to_non_nullable
+as String,serviceName: null == serviceName ? _self.serviceName : serviceName // ignore: cast_nullable_to_non_nullable
+as String,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
+as int,unitPrice: null == unitPrice ? _self.unitPrice : unitPrice // ignore: cast_nullable_to_non_nullable
+as double,subTotal: null == subTotal ? _self.subTotal : subTotal // ignore: cast_nullable_to_non_nullable
+as double,statusName: null == statusName ? _self.statusName : statusName // ignore: cast_nullable_to_non_nullable
+as String,expectedDeliveryDate: freezed == expectedDeliveryDate ? _self.expectedDeliveryDate : expectedDeliveryDate // ignore: cast_nullable_to_non_nullable
 as DateTime?,
   ));
 }
@@ -157,10 +163,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int orderItemID,  DateTime? expectedDeliveryDate)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int orderItemID,  String itemName,  String serviceName,  int quantity,  double unitPrice,  double subTotal,  String statusName,  DateTime? expectedDeliveryDate)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OrderItem() when $default != null:
-return $default(_that.orderItemID,_that.expectedDeliveryDate);case _:
+return $default(_that.orderItemID,_that.itemName,_that.serviceName,_that.quantity,_that.unitPrice,_that.subTotal,_that.statusName,_that.expectedDeliveryDate);case _:
   return orElse();
 
 }
@@ -178,10 +184,10 @@ return $default(_that.orderItemID,_that.expectedDeliveryDate);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int orderItemID,  DateTime? expectedDeliveryDate)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int orderItemID,  String itemName,  String serviceName,  int quantity,  double unitPrice,  double subTotal,  String statusName,  DateTime? expectedDeliveryDate)  $default,) {final _that = this;
 switch (_that) {
 case _OrderItem():
-return $default(_that.orderItemID,_that.expectedDeliveryDate);case _:
+return $default(_that.orderItemID,_that.itemName,_that.serviceName,_that.quantity,_that.unitPrice,_that.subTotal,_that.statusName,_that.expectedDeliveryDate);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -198,10 +204,10 @@ return $default(_that.orderItemID,_that.expectedDeliveryDate);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int orderItemID,  DateTime? expectedDeliveryDate)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int orderItemID,  String itemName,  String serviceName,  int quantity,  double unitPrice,  double subTotal,  String statusName,  DateTime? expectedDeliveryDate)?  $default,) {final _that = this;
 switch (_that) {
 case _OrderItem() when $default != null:
-return $default(_that.orderItemID,_that.expectedDeliveryDate);case _:
+return $default(_that.orderItemID,_that.itemName,_that.serviceName,_that.quantity,_that.unitPrice,_that.subTotal,_that.statusName,_that.expectedDeliveryDate);case _:
   return null;
 
 }
@@ -213,10 +219,16 @@ return $default(_that.orderItemID,_that.expectedDeliveryDate);case _:
 
 
 class _OrderItem implements OrderItem {
-  const _OrderItem({required this.orderItemID, this.expectedDeliveryDate});
+  const _OrderItem({required this.orderItemID, required this.itemName, required this.serviceName, required this.quantity, required this.unitPrice, required this.subTotal, required this.statusName, this.expectedDeliveryDate});
   
 
 @override final  int orderItemID;
+@override final  String itemName;
+@override final  String serviceName;
+@override final  int quantity;
+@override final  double unitPrice;
+@override final  double subTotal;
+@override final  String statusName;
 @override final  DateTime? expectedDeliveryDate;
 
 /// Create a copy of OrderItem
@@ -229,18 +241,18 @@ _$OrderItemCopyWith<_OrderItem> get copyWith => __$OrderItemCopyWithImpl<_OrderI
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderItem&&(identical(other.orderItemID, orderItemID) || other.orderItemID == orderItemID)&&(identical(other.expectedDeliveryDate, expectedDeliveryDate) || other.expectedDeliveryDate == expectedDeliveryDate));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderItem&&(identical(other.orderItemID, orderItemID) || other.orderItemID == orderItemID)&&(identical(other.itemName, itemName) || other.itemName == itemName)&&(identical(other.serviceName, serviceName) || other.serviceName == serviceName)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.unitPrice, unitPrice) || other.unitPrice == unitPrice)&&(identical(other.subTotal, subTotal) || other.subTotal == subTotal)&&(identical(other.statusName, statusName) || other.statusName == statusName)&&(identical(other.expectedDeliveryDate, expectedDeliveryDate) || other.expectedDeliveryDate == expectedDeliveryDate));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,orderItemID,expectedDeliveryDate);
+    return Object.hash(runtimeType,orderItemID,itemName,serviceName,quantity,unitPrice,subTotal,statusName,expectedDeliveryDate);
 }
 
 @override
 String toString() {
-    return 'OrderItem(orderItemID: $orderItemID, expectedDeliveryDate: $expectedDeliveryDate)';
+    return 'OrderItem(orderItemID: $orderItemID, itemName: $itemName, serviceName: $serviceName, quantity: $quantity, unitPrice: $unitPrice, subTotal: $subTotal, statusName: $statusName, expectedDeliveryDate: $expectedDeliveryDate)';
 }
 
 
@@ -251,7 +263,7 @@ abstract mixin class _$OrderItemCopyWith<$Res> implements $OrderItemCopyWith<$Re
   factory _$OrderItemCopyWith(_OrderItem value, $Res Function(_OrderItem) _then) = __$OrderItemCopyWithImpl;
 @override @useResult
 $Res call({
- int orderItemID, DateTime? expectedDeliveryDate
+ int orderItemID, String itemName, String serviceName, int quantity, double unitPrice, double subTotal, String statusName, DateTime? expectedDeliveryDate
 });
 
 
@@ -268,10 +280,16 @@ class __$OrderItemCopyWithImpl<$Res>
 
 /// Create a copy of OrderItem
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? orderItemID = null,Object? expectedDeliveryDate = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? orderItemID = null,Object? itemName = null,Object? serviceName = null,Object? quantity = null,Object? unitPrice = null,Object? subTotal = null,Object? statusName = null,Object? expectedDeliveryDate = freezed,}) {
   return _then(_OrderItem(
 orderItemID: null == orderItemID ? _self.orderItemID : orderItemID // ignore: cast_nullable_to_non_nullable
-as int,expectedDeliveryDate: freezed == expectedDeliveryDate ? _self.expectedDeliveryDate : expectedDeliveryDate // ignore: cast_nullable_to_non_nullable
+as int,itemName: null == itemName ? _self.itemName : itemName // ignore: cast_nullable_to_non_nullable
+as String,serviceName: null == serviceName ? _self.serviceName : serviceName // ignore: cast_nullable_to_non_nullable
+as String,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
+as int,unitPrice: null == unitPrice ? _self.unitPrice : unitPrice // ignore: cast_nullable_to_non_nullable
+as double,subTotal: null == subTotal ? _self.subTotal : subTotal // ignore: cast_nullable_to_non_nullable
+as double,statusName: null == statusName ? _self.statusName : statusName // ignore: cast_nullable_to_non_nullable
+as String,expectedDeliveryDate: freezed == expectedDeliveryDate ? _self.expectedDeliveryDate : expectedDeliveryDate // ignore: cast_nullable_to_non_nullable
 as DateTime?,
   ));
 }

@@ -7,6 +7,7 @@ class TitleSubtitle extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.titleStyle,
+    this.subtitleStyle,
     this.spacing = AppDimens.s4,
     super.key,
   });
@@ -14,6 +15,7 @@ class TitleSubtitle extends StatelessWidget {
   final String title;
   final String subtitle;
   final TextStyle titleStyle;
+  final TextStyle? subtitleStyle;
   final double spacing;
 
   @override
@@ -24,7 +26,7 @@ class TitleSubtitle extends StatelessWidget {
       spacing: spacing,
       children: [
         Text(title, style: titleStyle),
-        Text(subtitle, style: AppTextStyles.caption),
+        Text(subtitle, style: subtitleStyle ?? AppTextStyles.caption),
       ],
     );
   }

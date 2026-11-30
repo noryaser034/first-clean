@@ -9,6 +9,12 @@ part of 'order_item_model.dart';
 _OrderItemModel _$OrderItemModelFromJson(Map<String, dynamic> json) =>
     _OrderItemModel(
       orderItemID: (json['orderItemID'] as num).toInt(),
+      itemName: json['itemName'] as String? ?? '',
+      serviceName: json['serviceName'] as String? ?? '',
+      quantity: (json['quantity'] as num?)?.toInt() ?? 0,
+      unitPrice: (json['unitPrice'] as num?)?.toDouble() ?? 0,
+      subTotal: (json['subTotal'] as num?)?.toDouble() ?? 0,
+      statusName: json['statusName'] as String? ?? '',
       expectedDeliveryDate: _$JsonConverterFromJson<String, DateTime>(
         json['expectedDeliveryDate'],
         const ServerDate().fromJson,
@@ -18,6 +24,12 @@ _OrderItemModel _$OrderItemModelFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$OrderItemModelToJson(_OrderItemModel instance) =>
     <String, dynamic>{
       'orderItemID': instance.orderItemID,
+      'itemName': instance.itemName,
+      'serviceName': instance.serviceName,
+      'quantity': instance.quantity,
+      'unitPrice': instance.unitPrice,
+      'subTotal': instance.subTotal,
+      'statusName': instance.statusName,
       'expectedDeliveryDate': _$JsonConverterToJson<String, DateTime>(
         instance.expectedDeliveryDate,
         const ServerDate().toJson,

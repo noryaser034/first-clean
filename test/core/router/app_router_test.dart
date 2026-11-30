@@ -21,10 +21,9 @@ const _customerTitles = {
   '/home/item/99': 'اختار الخدمة',
   Routes.cart: 'السلة',
   '/cart/address/new': 'عنوان جديد',
+  '/profile/addresses': 'عناويني',
   '/profile/addresses/new': 'عنوان جديد',
-  Routes.orders: 'طلباتي',
-  '/orders/104': 'تفاصيل الطلب',
-  Routes.profile: 'حسابي',
+  '/orders/104': 'طلب #104',
 };
 
 const _adminTitles = {

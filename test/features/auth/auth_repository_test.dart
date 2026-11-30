@@ -40,6 +40,7 @@ void main() {
       role: UserRole.superAdmin,
       login: _phone,
       firstName: 'نور',
+      lastName: 'علي',
     );
     expect(result, const Right<Failure, Session>(session));
     final stored = await storage.read();

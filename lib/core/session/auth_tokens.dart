@@ -5,8 +5,11 @@ part 'auth_tokens.freezed.dart';
 
 @Freezed(toStringOverride: false)
 abstract class AuthTokens with _$AuthTokens {
-  const factory AuthTokens({required String access, String? refresh}) =
-      _AuthTokens;
+  const factory AuthTokens({
+    required String access,
+    String? refresh,
+    String? lastName,
+  }) = _AuthTokens;
 
   factory AuthTokens.fromBody(Object? body) => switch (body) {
     {AuthApi.data: final Map<String, dynamic> data} => AuthTokens._fromMap(
@@ -18,7 +21,12 @@ abstract class AuthTokens with _$AuthTokens {
   factory AuthTokens._fromMap(Map<String, dynamic> json) {
     final access = json[AuthApi.accessToken];
     final refresh = json[AuthApi.refreshToken];
+    final lastName = json[AuthApi.lastName];
     if (access is! String) throw const FormatException();
-    return AuthTokens(access: access, refresh: refresh as String?);
+    return AuthTokens(
+      access: access,
+      refresh: refresh as String?,
+      lastName: lastName is String ? lastName : null,
+    );
   }
 }
