@@ -15,7 +15,7 @@ class FieldLabel extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(label, style: AppTextStyles.label),
-        const SizedBox(height: AppDimens.s10),
+        const SizedBox(height: AppDimens.labelGap),
         child,
       ],
     );

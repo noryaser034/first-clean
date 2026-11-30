@@ -1,0 +1,14 @@
+import 'package:first_clean/core/error/failure.dart';
+import 'package:first_clean/features/auth/presentation/auth_strings.dart';
+
+abstract final class AuthMessages {
+  static const _serverMessages = {
+    'Invalid credentials': AuthStrings.invalidCredentials,
+  };
+
+  static String of(Failure failure) => switch (failure) {
+    ApiFailure(:final serverMessage) =>
+      _serverMessages[serverMessage] ?? serverMessage,
+    _ => failure.message,
+  };
+}

@@ -1,4 +1,6 @@
 abstract final class Endpoints {
+  static const login = '/api/Auth/Login';
+  static const register = '/api/Auth/registered';
   static const userItems = '/api/User/Items/GetAll';
   static const myAddresses = '/api/User/Addresses/GetMyAddresses';
   static const createAddress = '/api/User/Addresses/Create';

@@ -1,4 +1,6 @@
 abstract final class Routes {
+  static const root = '/';
+  static const adminRoot = '/admin';
   static const splash = '/splash';
   static const login = '/login';
   static const register = '/register';

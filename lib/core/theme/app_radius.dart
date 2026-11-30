@@ -1,6 +1,7 @@
 import 'package:flutter/painting.dart';
 
 abstract final class AppRadius {
+  static const checkbox = BorderRadius.all(Radius.circular(6));
   static const iconTileSmall = BorderRadius.all(Radius.circular(10));
   static const iconTile = BorderRadius.all(Radius.circular(14));
   static const tag = BorderRadius.all(Radius.circular(11));

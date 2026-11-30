@@ -22,8 +22,13 @@ abstract final class AppDimens {
   static const focusedBorderWidth = 1.5;
   static const radioBorderWidth = 2.0;
 
+  static const touchTarget = 48.0;
+  static const checkbox = 20.0;
+  static const labelGap = 5.0;
   static const fieldHeight = 46.0;
   static const fieldVerticalPadding = 11.75;
+  static const fieldHorizontalPadding = 11.0;
+  static const fieldCaretMargin = 4.0;
   static const fieldIconExtent = 48.0;
   static const buttonHeight = 56.0;
   static const buttonHeightDense = 54.0;

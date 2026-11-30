@@ -2,6 +2,7 @@ import 'package:first_clean/core/config/app_strings.dart';
 import 'package:first_clean/core/router/admin_shell.dart';
 import 'package:first_clean/core/router/placeholder_route.dart';
 import 'package:first_clean/core/router/routes.dart';
+import 'package:first_clean/features/auth/presentation/widgets/session_logout_button.dart';
 import 'package:go_router/go_router.dart';
 
 final adminShellRoute = StatefulShellRoute.indexedStack(
@@ -16,7 +17,13 @@ final adminShellRoute = StatefulShellRoute.indexedStack(
     ),
     StatefulShellBranch(routes: [_users]),
     StatefulShellBranch(
-      routes: [placeholderRoute(Routes.adminProfile, AppStrings.profile)],
+      routes: [
+        placeholderRoute(
+          Routes.adminProfile,
+          AppStrings.profile,
+          footer: const SessionLogoutButton(),
+        ),
+      ],
     ),
   ],
 );

@@ -1,0 +1,63 @@
+import 'package:first_clean/core/config/endpoints.dart';
+import 'package:first_clean/core/config/validation_strings.dart';
+import 'package:first_clean/core/di/injection.dart';
+import 'package:first_clean/core/widgets/app_checkbox_row.dart';
+import 'package:first_clean/core/widgets/customer_bottom_nav.dart';
+import 'package:first_clean/features/auth/presentation/auth_strings.dart';
+import 'package:first_clean/features/auth/presentation/pages/login_page.dart';
+import 'package:first_clean/features/auth/presentation/pages/register_page.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../support/auth_driver.dart';
+import '../../support/fake_adapter.dart';
+
+void main() {
+  late FakeAdapter adapter;
+
+  setUp(() => adapter = configureFakeBackend());
+  tearDown(getIt.reset);
+
+  const registerValues = [
+    'محمد',
+    'علي',
+    'a@b.co',
+    '01012345678',
+    'secret12',
+    'secret12',
+  ];
+
+  testWidgets('empty register form shows every message', (tester) async {
+    await openRegister(tester);
+    await submit(tester);
+    for (final message in [
+      ValidationStrings.requiredFirstName,
+      ValidationStrings.requiredLastName,
+      ValidationStrings.requiredEmail,
+      ValidationStrings.requiredPhone,
+      ValidationStrings.requiredConfirmation,
+      ValidationStrings.requiredTerms,
+    ]) {
+      expect(find.text(message), findsOneWidget, reason: message);
+    }
+    expect(adapter.sent, isEmpty);
+  });
+
+  testWidgets('register signs the new customer in', (tester) async {
+    await openRegister(tester);
+    await fill(tester, registerValues);
+    await tester.tap(find.byType(AppCheckboxRow));
+    await submit(tester);
+    expect(find.byType(CustomerBottomNav), findsOneWidget);
+    expect(find.byType(RegisterPage), findsNothing);
+  });
+
+  testWidgets('register falls back to login', (tester) async {
+    adapter.replies[Endpoints.login] = (status: 400, body: 'Verify email');
+    await openRegister(tester);
+    await fill(tester, registerValues);
+    await tester.tap(find.byType(AppCheckboxRow));
+    await submit(tester);
+    expect(find.byType(LoginPage), findsOneWidget);
+    expect(find.text(AuthStrings.accountCreated), findsOneWidget);
+  });
+}

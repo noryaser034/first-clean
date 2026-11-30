@@ -23,9 +23,16 @@ abstract final class ErrorMapper {
     if (status == 401) return const Failure.unauthorized();
     if (status >= 500) return const Failure.server();
     final body = response?.data;
+    if (body is String && _isPlainText(response)) return _api(body, null);
     if (body is! Map) return const Failure.unexpected();
     return _api(body['message']?.toString(), body['errorCode']?.toString());
   }
+
+  static bool _isPlainText(Response<dynamic>? response) =>
+      response?.headers
+          .value(Headers.contentTypeHeader)
+          ?.startsWith(Headers.textPlainContentType) ??
+      false;
 
   static Failure _api(String? message, String? code) =>
       message == null || message.isEmpty

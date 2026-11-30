@@ -2,6 +2,7 @@ import 'package:first_clean/core/config/app_strings.dart';
 import 'package:first_clean/core/router/customer_shell.dart';
 import 'package:first_clean/core/router/placeholder_route.dart';
 import 'package:first_clean/core/router/routes.dart';
+import 'package:first_clean/features/auth/presentation/widgets/session_logout_button.dart';
 import 'package:go_router/go_router.dart';
 
 final customerShellRoute = StatefulShellRoute.indexedStack(
@@ -47,6 +48,7 @@ final _cart = placeholderRoute(
 final _profile = placeholderRoute(
   Routes.profile,
   AppStrings.profile,
+  footer: const SessionLogoutButton(),
   routes: [
     placeholderRoute(
       Routes.profileNewAddressPath,

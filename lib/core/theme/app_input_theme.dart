@@ -16,12 +16,12 @@ abstract final class AppInputTheme {
     filled: true,
     fillColor: AppColors.surface,
     contentPadding: const EdgeInsets.symmetric(
-      horizontal: AppDimens.s14,
+      horizontal: AppDimens.fieldHorizontalPadding,
       vertical: AppDimens.fieldVerticalPadding,
     ),
     prefixIconColor: AppColors.textMuted,
     suffixIconColor: AppColors.textMuted,
-    prefixIconConstraints: _iconConstraints,
+    prefixIconConstraints: const BoxConstraints(),
     suffixIconConstraints: _iconConstraints,
     hintStyle: AppTextStyles.bodySmall.copyWith(color: AppColors.textMuted),
     errorStyle: AppTextStyles.caption.copyWith(color: AppColors.danger),
@@ -35,6 +35,7 @@ abstract final class AppInputTheme {
 
   static OutlineInputBorder _border(Color color, double width) =>
       OutlineInputBorder(
+        gapPadding: 0,
         borderRadius: AppRadius.field,
         borderSide: BorderSide(color: color, width: width),
       );

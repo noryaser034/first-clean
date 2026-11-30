@@ -4,14 +4,16 @@ import 'package:first_clean/core/router/routes.dart';
 import 'package:first_clean/core/session/session_expiry.dart';
 import 'package:first_clean/core/widgets/admin_bottom_nav.dart';
 import 'package:first_clean/core/widgets/customer_bottom_nav.dart';
+import 'package:first_clean/features/auth/presentation/pages/login_page.dart';
+import 'package:first_clean/features/auth/presentation/pages/register_page.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
-const _titles = {
-  Routes.splash: 'First Clean',
-  Routes.login: 'تسجيل الدخول',
-  Routes.register: 'حساب جديد',
+import '../../support/fake_token.dart';
+
+const _customerTitles = {
   Routes.home: 'الرئيسية',
   '/home/item/1': 'اختار الخدمة',
   Routes.cart: 'السلة',
@@ -21,6 +23,9 @@ const _titles = {
   Routes.orders: 'طلباتي',
   '/orders/104': 'تفاصيل الطلب',
   Routes.profile: 'حسابي',
+};
+
+const _adminTitles = {
   Routes.adminOrders: 'الطلبات',
   '/admin/orders/104': 'تفاصيل الطلب',
   '/admin/orders/offline': 'أوردر أوفلاين جديد',
@@ -35,33 +40,67 @@ void main() {
   setUp(configureDependencies);
   tearDown(getIt.reset);
 
-  testWidgets('every route resolves to its page', (tester) async {
+  Future<void> open(WidgetTester tester, [String? token]) async {
+    FlutterSecureStorage.setMockInitialValues({'access_token': ?token});
     await tester.pumpWidget(const FirstCleanApp());
-    for (final MapEntry(key: route, value: title) in _titles.entries) {
-      getIt<GoRouter>().go(route);
-      await tester.pumpAndSettle();
-      expect(find.widgetWithText(AppBar, title), findsOneWidget, reason: route);
-    }
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> visit(WidgetTester tester, String route) async {
+    getIt<GoRouter>().go(route);
+    await tester.pumpAndSettle();
+  }
+
+  for (final (role, titles) in [
+    ('User', _customerTitles),
+    ('Admin', _adminTitles),
+  ]) {
+    testWidgets('$role routes resolve to their pages', (tester) async {
+      await open(tester, fakeToken(role));
+      for (final MapEntry(key: route, value: title) in titles.entries) {
+        await visit(tester, route);
+        expect(
+          find.widgetWithText(AppBar, title),
+          findsOneWidget,
+          reason: route,
+        );
+      }
+    });
+  }
+
+  testWidgets('guests only reach login and register', (tester) async {
+    await open(tester);
+    expect(find.byType(LoginPage), findsOneWidget);
+    await visit(tester, Routes.adminOrders);
+    expect(find.byType(LoginPage), findsOneWidget);
+    await visit(tester, Routes.register);
+    expect(find.byType(RegisterPage), findsOneWidget);
   });
 
-  testWidgets('shells show their own bottom bar in RTL', (tester) async {
-    await tester.pumpWidget(const FirstCleanApp());
-    getIt<GoRouter>().go(Routes.home);
-    await tester.pumpAndSettle();
-    expect(find.byType(CustomerBottomNav), findsOneWidget);
-    final bar = tester.element(find.byType(CustomerBottomNav));
-    expect(Directionality.of(bar), TextDirection.rtl);
-    getIt<GoRouter>().go(Routes.adminOrders);
-    await tester.pumpAndSettle();
-    expect(find.byType(AdminBottomNav), findsOneWidget);
+  testWidgets('customer lands on home and cannot open admin', (tester) async {
+    await open(tester, fakeToken('User'));
+    final nav = find.byType(CustomerBottomNav);
+    expect(nav, findsOneWidget);
+    expect(Directionality.of(tester.element(nav)), TextDirection.rtl);
+    await visit(tester, Routes.adminUsers);
+    expect(nav, findsOneWidget);
+    await visit(tester, Routes.login);
+    expect(nav, findsOneWidget);
   });
+
+  for (final role in ['Admin', 'SuperAdmin']) {
+    testWidgets('$role lands on admin orders', (tester) async {
+      await open(tester, fakeToken(role));
+      expect(find.byType(AdminBottomNav), findsOneWidget);
+      await visit(tester, Routes.home);
+      expect(find.byType(AdminBottomNav), findsOneWidget);
+    });
+  }
 
   testWidgets('expired session goes to login', (tester) async {
-    await tester.pumpWidget(const FirstCleanApp());
-    getIt<GoRouter>().go(Routes.home);
-    await tester.pumpAndSettle();
+    await open(tester, fakeToken('User'));
     getIt<SessionExpiry>().notifyExpired();
     await tester.pumpAndSettle();
-    expect(find.widgetWithText(AppBar, 'تسجيل الدخول'), findsOneWidget);
+    expect(find.byType(LoginPage), findsOneWidget);
   });
 }
