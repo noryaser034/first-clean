@@ -67,12 +67,16 @@
 <circle cx="24" cy="30" r="4" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
 </g>
 <text x="3218" y="608" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="26" font-weight="700" fill="#16212B" text-anchor="end">‏أهلاً بيك</text>
-<text x="3218" y="638" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="14" font-weight="400" fill="#6B7785" text-anchor="end">‏سجّل دخولك بالإيميل وكلمة السر</text>
-<text x="3218" y="676" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="13" font-weight="600" fill="#6B7785" text-anchor="end">‏الإيميل</text>
+<text x="3218" y="638" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="14" font-weight="400" fill="#6B7785" text-anchor="end">‏سجّل دخولك برقم موبايلك وكلمة السر</text>
+<text x="3218" y="676" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="13" font-weight="600" fill="#6B7785" text-anchor="end">‏رقم الموبايل</text>
 <rect x="2876" y="686" width="342" height="46" rx="12" fill="#FFFFFF" stroke="#E3E8ED" stroke-width="1.2"/>
-<text x="3204" y="715" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="15" font-weight="400" fill="#16212B" text-anchor="end">mohamed@example.com</text>
-<rect x="2891" y="702" width="18" height="14" rx="3" fill="none" stroke="#6B7785" stroke-width="1.8"/>
-<path d="M2892 704 L2900 710 L2908 704" fill="none" stroke="#6B7785" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="2876" y="686" width="70" height="46" rx="12" fill="#EEF1F4"/>
+<rect x="2932" y="686" width="14" height="46" fill="#EEF1F4"/>
+<line x1="2946" y1="686" x2="2946" y2="732" stroke="#E3E8ED"/>
+<text x="2911" y="715" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="15" font-weight="700" fill="#16212B" text-anchor="middle">+20</text>
+<text x="3204" y="715" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="15" font-weight="600" fill="#16212B" text-anchor="end">1012345678</text>
+<rect x="2963" y="700" width="10" height="18" rx="2.5" fill="none" stroke="#6B7785" stroke-width="1.8"/>
+<path d="M2967 715 H2969" fill="none" stroke="#6B7785" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
 <text x="3218" y="756" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="13" font-weight="600" fill="#6B7785" text-anchor="end">‏كلمة السر</text>
 <rect x="2876" y="766" width="342" height="46" rx="12" fill="#FFFFFF" stroke="#1E6FD9" stroke-width="1.5"/>
 <rect x="3185" y="787" width="14" height="11" rx="3" fill="none" stroke="#6B7785" stroke-width="1.8"/>
@@ -87,11 +91,10 @@
 <circle cx="3068" cy="789" r="4" fill="#16212B"/>
 <path d="M2890 789 C2894 782 2906 782 2910 789 C2906 796 2894 796 2890 789 Z" fill="none" stroke="#6B7785" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
 <circle cx="2900" cy="789" r="3" fill="none" stroke="#6B7785" stroke-width="1.8"/>
-<text x="2876" y="842" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#1E6FD9" text-anchor="start">‏نسيت كلمة السر؟</text>
-<rect x="2876" y="866" width="342" height="56" rx="14" fill="#1E6FD9"/>
-<text x="3047.0" y="900.0" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">‏تسجيل الدخول</text>
-<text x="3117.0" y="976" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="14" font-weight="400" fill="#6B7785" text-anchor="middle">‏معندكش حساب؟</text>
-<text x="3007.0" y="976" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="14" font-weight="700" fill="#1E6FD9" text-anchor="middle">‏اعمل حساب جديد</text>
+<rect x="2876" y="846" width="342" height="56" rx="14" fill="#1E6FD9"/>
+<text x="3047.0" y="880.0" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">‏تسجيل الدخول</text>
+<text x="3117.0" y="956" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="14" font-weight="400" fill="#6B7785" text-anchor="middle">‏معندكش حساب؟</text>
+<text x="3007.0" y="956" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="14" font-weight="700" fill="#1E6FD9" text-anchor="middle">‏اعمل حساب جديد</text>
 <text x="3047.0" y="1084" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="12" font-weight="400" fill="#6B7785" text-anchor="middle">‏نفس الشاشة للعميل والأدمن</text>
 </g>
 <g id="S3 حساب جديد">
@@ -106,52 +109,51 @@
 <text x="2728" y="372" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="18" font-weight="700" fill="#16212B" text-anchor="end"></text>
 <text x="2756" y="430" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="26" font-weight="700" fill="#16212B" text-anchor="end">‏حساب جديد</text>
 <text x="2756" y="458" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="14" font-weight="400" fill="#6B7785" text-anchor="end">‏اكتب بياناتك علشان تبدأ تطلب</text>
-<text x="2756.0" y="486" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="13" font-weight="600" fill="#6B7785" text-anchor="end">‏الاسم الأول</text>
-<rect x="2591.0" y="496" width="165.0" height="46" rx="12" fill="#FFFFFF" stroke="#E3E8ED" stroke-width="1.2"/>
-<text x="2742.0" y="525" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="15" font-weight="400" fill="#16212B" text-anchor="end">‏محمد</text>
-<text x="2579.0" y="486" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="13" font-weight="600" fill="#6B7785" text-anchor="end">‏الاسم الأخير</text>
-<rect x="2414" y="496" width="165.0" height="46" rx="12" fill="#FFFFFF" stroke="#E3E8ED" stroke-width="1.2"/>
-<text x="2565.0" y="525" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="15" font-weight="400" fill="#16212B" text-anchor="end">‏علي</text>
-<text x="2756" y="558" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="13" font-weight="600" fill="#6B7785" text-anchor="end">‏الإيميل</text>
-<rect x="2414" y="568" width="342" height="46" rx="12" fill="#FFFFFF" stroke="#E3E8ED" stroke-width="1.2"/>
-<text x="2742" y="597" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="15" font-weight="400" fill="#16212B" text-anchor="end">mohamed@example.com</text>
-<rect x="2429" y="584" width="18" height="14" rx="3" fill="none" stroke="#6B7785" stroke-width="1.8"/>
-<path d="M2430 586 L2438 592 L2446 586" fill="none" stroke="#6B7785" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-<text x="2756" y="630" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="13" font-weight="600" fill="#6B7785" text-anchor="end">‏رقم الموبايل</text>
-<rect x="2414" y="640" width="342" height="46" rx="12" fill="#FFFFFF" stroke="#E3E8ED" stroke-width="1.2"/>
-<text x="2742" y="669" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="15" font-weight="400" fill="#16212B" text-anchor="end">01012345678</text>
-<rect x="2433" y="654" width="10" height="18" rx="2.5" fill="none" stroke="#6B7785" stroke-width="1.8"/>
-<path d="M2437 669 H2439" fill="none" stroke="#6B7785" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-<text x="2756" y="702" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="13" font-weight="600" fill="#6B7785" text-anchor="end">‏كلمة السر</text>
-<rect x="2414" y="712" width="342" height="46" rx="12" fill="#FFFFFF" stroke="#E3E8ED" stroke-width="1.2"/>
-<rect x="2723" y="733" width="14" height="11" rx="3" fill="none" stroke="#6B7785" stroke-width="1.8"/>
-<path d="M2726 733 V730 C2726 725 2734 725 2734 730 V733" fill="none" stroke="#6B7785" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-<circle cx="2704" cy="735" r="4" fill="#16212B"/>
-<circle cx="2690" cy="735" r="4" fill="#16212B"/>
-<circle cx="2676" cy="735" r="4" fill="#16212B"/>
-<circle cx="2662" cy="735" r="4" fill="#16212B"/>
-<circle cx="2648" cy="735" r="4" fill="#16212B"/>
-<circle cx="2634" cy="735" r="4" fill="#16212B"/>
-<circle cx="2620" cy="735" r="4" fill="#16212B"/>
-<circle cx="2606" cy="735" r="4" fill="#16212B"/>
-<path d="M2428 735 C2432 728 2444 728 2448 735 C2444 742 2432 742 2428 735 Z" fill="none" stroke="#6B7785" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-<circle cx="2438" cy="735" r="3" fill="none" stroke="#6B7785" stroke-width="1.8"/>
-<text x="2756" y="774" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="13" font-weight="600" fill="#6B7785" text-anchor="end">‏تأكيد كلمة السر</text>
-<rect x="2414" y="784" width="342" height="46" rx="12" fill="#FFFFFF" stroke="#1E6FD9" stroke-width="1.5"/>
-<rect x="2723" y="805" width="14" height="11" rx="3" fill="none" stroke="#6B7785" stroke-width="1.8"/>
-<path d="M2726 805 V802 C2726 797 2734 797 2734 802 V805" fill="none" stroke="#6B7785" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-<text x="2710" y="813" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="14" font-weight="400" fill="#6B7785" text-anchor="end">‏اكتب كلمة السر</text>
-<path d="M2428 807 C2432 800 2444 800 2448 807 C2444 814 2432 814 2428 807 Z" fill="none" stroke="#6B7785" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-<circle cx="2438" cy="807" r="3" fill="none" stroke="#6B7785" stroke-width="1.8"/>
-<rect x="2736" y="858" width="20" height="20" rx="6" fill="#1E6FD9"/>
-<g transform="translate(2736,858) scale(0.83)">
+<text x="2756.0" y="494" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="13" font-weight="600" fill="#6B7785" text-anchor="end">‏الاسم الأول</text>
+<rect x="2591.0" y="504" width="165.0" height="46" rx="12" fill="#FFFFFF" stroke="#E3E8ED" stroke-width="1.2"/>
+<text x="2742.0" y="533" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="15" font-weight="400" fill="#16212B" text-anchor="end">‏محمد</text>
+<text x="2579.0" y="494" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="13" font-weight="600" fill="#6B7785" text-anchor="end">‏الاسم الأخير</text>
+<rect x="2414" y="504" width="165.0" height="46" rx="12" fill="#FFFFFF" stroke="#E3E8ED" stroke-width="1.2"/>
+<text x="2565.0" y="533" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="15" font-weight="400" fill="#16212B" text-anchor="end">‏علي</text>
+<text x="2756" y="566" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="13" font-weight="600" fill="#6B7785" text-anchor="end">‏رقم الموبايل</text>
+<rect x="2414" y="576" width="342" height="46" rx="12" fill="#FFFFFF" stroke="#E3E8ED" stroke-width="1.2"/>
+<rect x="2414" y="576" width="70" height="46" rx="12" fill="#EEF1F4"/>
+<rect x="2470" y="576" width="14" height="46" fill="#EEF1F4"/>
+<line x1="2484" y1="576" x2="2484" y2="622" stroke="#E3E8ED"/>
+<text x="2449" y="605" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="15" font-weight="700" fill="#16212B" text-anchor="middle">+20</text>
+<text x="2742" y="605" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="15" font-weight="600" fill="#16212B" text-anchor="end">1012345678</text>
+<rect x="2501" y="590" width="10" height="18" rx="2.5" fill="none" stroke="#6B7785" stroke-width="1.8"/>
+<path d="M2505 605 H2507" fill="none" stroke="#6B7785" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<text x="2756" y="646" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="13" font-weight="600" fill="#6B7785" text-anchor="end">‏كلمة السر</text>
+<rect x="2414" y="656" width="342" height="46" rx="12" fill="#FFFFFF" stroke="#E3E8ED" stroke-width="1.2"/>
+<rect x="2723" y="677" width="14" height="11" rx="3" fill="none" stroke="#6B7785" stroke-width="1.8"/>
+<path d="M2726 677 V674 C2726 669 2734 669 2734 674 V677" fill="none" stroke="#6B7785" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="2704" cy="679" r="4" fill="#16212B"/>
+<circle cx="2690" cy="679" r="4" fill="#16212B"/>
+<circle cx="2676" cy="679" r="4" fill="#16212B"/>
+<circle cx="2662" cy="679" r="4" fill="#16212B"/>
+<circle cx="2648" cy="679" r="4" fill="#16212B"/>
+<circle cx="2634" cy="679" r="4" fill="#16212B"/>
+<circle cx="2620" cy="679" r="4" fill="#16212B"/>
+<circle cx="2606" cy="679" r="4" fill="#16212B"/>
+<path d="M2428 679 C2432 672 2444 672 2448 679 C2444 686 2432 686 2428 679 Z" fill="none" stroke="#6B7785" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="2438" cy="679" r="3" fill="none" stroke="#6B7785" stroke-width="1.8"/>
+<text x="2756" y="726" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="13" font-weight="600" fill="#6B7785" text-anchor="end">‏تأكيد كلمة السر</text>
+<rect x="2414" y="736" width="342" height="46" rx="12" fill="#FFFFFF" stroke="#1E6FD9" stroke-width="1.5"/>
+<rect x="2723" y="757" width="14" height="11" rx="3" fill="none" stroke="#6B7785" stroke-width="1.8"/>
+<path d="M2726 757 V754 C2726 749 2734 749 2734 754 V757" fill="none" stroke="#6B7785" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<text x="2710" y="765" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="14" font-weight="400" fill="#6B7785" text-anchor="end">‏اكتب كلمة السر</text>
+<path d="M2428 759 C2432 752 2444 752 2448 759 C2444 766 2432 766 2428 759 Z" fill="none" stroke="#6B7785" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="2438" cy="759" r="3" fill="none" stroke="#6B7785" stroke-width="1.8"/>
+<rect x="2736" y="814" width="20" height="20" rx="6" fill="#1E6FD9"/>
+<g transform="translate(2736,814) scale(0.83)">
 <path d="M5 12.5 L10 17 L19 7" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
 </g>
-<text x="2726" y="873" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="13" font-weight="400" fill="#16212B" text-anchor="end">‏موافق على الشروط وسياسة الخصوصية</text>
-<rect x="2414" y="902" width="342" height="56" rx="14" fill="#1E6FD9"/>
-<text x="2585.0" y="936.0" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">‏إنشاء حساب</text>
-<text x="2635.0" y="1006" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="14" font-weight="400" fill="#6B7785" text-anchor="middle">‏عندك حساب؟</text>
-<text x="2545.0" y="1006" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="14" font-weight="700" fill="#1E6FD9" text-anchor="middle">‏سجّل دخول</text>
+<text x="2726" y="829" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="13" font-weight="400" fill="#16212B" text-anchor="end">‏موافق على الشروط وسياسة الخصوصية</text>
+<rect x="2414" y="862" width="342" height="56" rx="14" fill="#1E6FD9"/>
+<text x="2585.0" y="896.0" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">‏إنشاء حساب</text>
+<text x="2635.0" y="966" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="14" font-weight="400" fill="#6B7785" text-anchor="middle">‏عندك حساب؟</text>
+<text x="2545.0" y="966" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="14" font-weight="700" fill="#1E6FD9" text-anchor="middle">‏سجّل دخول</text>
 </g>
 <g id="S4 التوجيه حسب الدور">
 <text x="2318" y="272" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="18" font-weight="700" fill="#16212B" text-anchor="end">‏4 · بعد تسجيل الدخول: التوجيه حسب الدور</text>
@@ -165,7 +167,7 @@
 <polygon points="2123.0,542 2117.0,532 2129.0,532" fill="#16212B"/>
 <rect x="1968" y="542" width="310" height="72" rx="16" fill="#F6F9FD" stroke="#E3E8ED" stroke-width="1.5"/>
 <text x="2123.0" y="574" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="15" font-weight="700" fill="#16212B" text-anchor="middle">‏تسجيل الدخول أو حساب جديد</text>
-<text x="2123.0" y="596" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="12" font-weight="400" fill="#6B7785" text-anchor="middle">‏الإيميل وكلمة السر</text>
+<text x="2123.0" y="596" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="12" font-weight="400" fill="#6B7785" text-anchor="middle">‏رقم الموبايل وكلمة السر</text>
 <line x1="2123.0" y1="614" x2="2123.0" y2="645" stroke="#16212B" stroke-width="1.8"/>
 <polygon points="2123.0,654 2117.0,644 2129.0,644" fill="#16212B"/>
 <rect x="1968" y="654" width="310" height="72" rx="16" fill="#E8F1FD" stroke="#1E6FD9" stroke-width="1.5"/>
@@ -602,7 +604,7 @@
 <circle cx="410" cy="1454" r="36" fill="#FFFFFF"/>
 <text x="410" y="1466" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="30" font-weight="700" fill="#1E6FD9" text-anchor="middle">‏م</text>
 <text x="358" y="1446" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="end">‏محمد علي</text>
-<text x="358" y="1472" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="13" font-weight="400" fill="#D6E6FB" text-anchor="end">mohamed@example.com</text>
+<text x="358" y="1472" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="13" font-weight="400" fill="#D6E6FB" text-anchor="end">01012345678</text>
 <rect x="100" y="1514" width="350" height="82" rx="16" fill="#FFFFFF" stroke="#E3E8ED" stroke-width="1"/>
 <text x="391.6666666666667" y="1552" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="20" font-weight="700" fill="#1E6FD9" text-anchor="middle">12</text>
 <text x="391.6666666666667" y="1576" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="12" font-weight="400" fill="#6B7785" text-anchor="middle">‏طلب</text>
@@ -696,6 +698,8 @@
 <text x="3529.6" y="2523" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="12" font-weight="400" fill="#16212B" text-anchor="middle">‏قيد الانتظار</text>
 <rect x="3361.3999999999996" y="2502" width="106.80000000000001" height="32" rx="16" fill="#FFFFFF" stroke="#E3E8ED" stroke-width="1"/>
 <text x="3414.7999999999997" y="2523" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="12" font-weight="400" fill="#16212B" text-anchor="middle">‏جاري التنفيذ</text>
+<rect x="3301.7999999999997" y="2502" width="51.6" height="32" rx="16" fill="#FFFFFF" stroke="#E3E8ED" stroke-width="1"/>
+<text x="3327.5999999999995" y="2523" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="12" font-weight="400" fill="#16212B" text-anchor="middle">‏جاهز</text>
 <rect x="3334" y="2550" width="350" height="70" rx="16" fill="#FFFFFF" stroke="#E3E8ED" stroke-width="1"/>
 <text x="3668" y="2580" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="15" font-weight="700" fill="#16212B" text-anchor="end">‏طلب #104</text>
 <rect x="3606" y="2590" width="62" height="22" rx="11" fill="#E8F1FD"/>
@@ -1135,7 +1139,7 @@
 <circle cx="410" cy="2468" r="36" fill="#FFFFFF"/>
 <text x="410" y="2480" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="30" font-weight="700" fill="#1E6FD9" text-anchor="middle">‏م</text>
 <text x="358" y="2460" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="end">‏منى السيد</text>
-<text x="358" y="2486" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="13" font-weight="400" fill="#D6E6FB" text-anchor="end">mona@firstclean.com</text>
+<text x="358" y="2486" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="13" font-weight="400" fill="#D6E6FB" text-anchor="end">01011112222</text>
 <rect x="298" y="2498" width="60" height="24" rx="12" fill="#FFFFFF"/>
 <text x="328" y="2515" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="12" font-weight="700" fill="#1E6FD9" text-anchor="middle">‏أدمن</text>
 <rect x="100" y="2528" width="350" height="82" rx="16" fill="#FFFFFF" stroke="#E3E8ED" stroke-width="1"/>
