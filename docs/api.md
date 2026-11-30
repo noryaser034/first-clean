@@ -600,4 +600,4 @@ Live server notes (verified 2026-11-30, these win over the text above)
 - Orders/Create: itemServiceID 0 returns 400 "Invalid item", IDs 1 and 2 work.
 - statusName is Arabic on the customer endpoints (statusID 1 = "جاري الاستلام").
 - Validation errors are problem+json with "errors" and no "message". A 401 has an empty body.
-- Dates have no timezone and follow the server clock, UTC+1. The app reads and writes them only through `ServerDate` in `core/utils`, which converts to the device local time.
+- Dates have no timezone and follow the server clock, assumed Central European Time (UTC+1, UTC+2 from the last Sunday of March to the last Sunday of October). Only UTC+1 in winter is verified. The app reads and writes them only through `ServerDate` in `core/utils`, which converts to the device local time.

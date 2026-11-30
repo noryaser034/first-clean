@@ -7,11 +7,14 @@ String _egyptWinterDay(DateTime date) =>
     DateFormatter.weekdayDayMonth(date.toUtc().add(const Duration(hours: 2)));
 
 void main() {
-  test('reads a date without a zone as UTC+1 and returns local time', () {
-    final date = ServerDate.parse('2026-12-01T23:27:55.147');
-    expect(date, DateTime.utc(2026, 12, 1, 22, 27, 55, 147).toLocal());
-    expect(date.isUtc, isFalse);
-  });
+  test(
+    'reads a winter date without a zone as UTC+1 and returns local time',
+    () {
+      final date = ServerDate.parse('2026-12-01T23:27:55.147');
+      expect(date, DateTime.utc(2026, 12, 1, 22, 27, 55, 147).toLocal());
+      expect(date.isUtc, isFalse);
+    },
+  );
 
   test('respects an explicit zone', () {
     final expected = DateTime.utc(2026, 12, 1, 22).toLocal();
