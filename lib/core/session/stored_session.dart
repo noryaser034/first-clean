@@ -7,7 +7,7 @@ part 'stored_session.g.dart';
 abstract class StoredSession with _$StoredSession {
   const factory StoredSession({
     required String accessToken,
-    required String phone,
+    required String login,
     String? refreshToken,
   }) = _StoredSession;
 

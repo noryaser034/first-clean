@@ -9,13 +9,13 @@ part of 'stored_session.dart';
 _StoredSession _$StoredSessionFromJson(Map<String, dynamic> json) =>
     _StoredSession(
       accessToken: json['accessToken'] as String,
-      phone: json['phone'] as String,
+      login: json['login'] as String,
       refreshToken: json['refreshToken'] as String?,
     );
 
 Map<String, dynamic> _$StoredSessionToJson(_StoredSession instance) =>
     <String, dynamic>{
       'accessToken': instance.accessToken,
-      'phone': instance.phone,
+      'login': instance.login,
       'refreshToken': instance.refreshToken,
     };

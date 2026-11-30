@@ -4,10 +4,14 @@ part 'item_service.freezed.dart';
 
 @freezed
 abstract class ItemService with _$ItemService {
+  const ItemService._();
+
   const factory ItemService({
     required int itemServiceID,
     required String serviceName,
     required double price,
     required int durationDays,
   }) = _ItemService;
+
+  bool get isOrderable => itemServiceID > 0;
 }

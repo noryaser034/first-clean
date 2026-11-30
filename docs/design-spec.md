@@ -33,7 +33,7 @@ Every screen has a reference image in `docs/screens/`. The full board is `docs/f
 | Ironing | قيد الكي | purple | purpleLight |
 | Ready | جاهز | warning | warningLight |
 | Delivered | تم التسليم | success | successLight |
-Unknown names: show the name as sent with textMuted / greyLight. The live server sends some names in Arabic already.
+Unknown names: show the name as sent with textMuted / greyLight. Arabic names keep their own label and take the matching colors (`جاري الاستلام` → Pending).
 
 Roles: `User` → عميل (primary / primaryLight) · `Admin` → أدمن (purple / purpleLight) · `SuperAdmin` → سوبر أدمن (warning / warningLight).
 
@@ -138,12 +138,15 @@ Redirect logic: no token → `/login` · role User → `/home` · role Admin/Sup
 - Register = first name, last name, phone number, password (+ confirm). **No email. No OTP**
 - Login = phone number + password. Phone field has a fixed `+20` prefix box; send the number as the backend expects (confirm format with backend)
 - No forgot-password screen for now
-- The backend stays email based. `auth_api.dart` builds the internal email `<01XXXXXXXXX>@firstclean.app` for register, login and refresh. The user never sees it
+- The backend stays email based. `auth_api.dart` builds the internal email `<01XXXXXXXXX>@firstclean.invalid` for register, login and refresh. The user never sees it
 - The app always sends role `User` on register
+- Login also accepts an email: any "@" or letter hides the +20 box and the text is sent as the email as-is
 
 ## Known API gaps (build UI, keep action disabled, report them)
 - The server rejects `Admin` registration, so admin accounts must be created on the backend
-- `itemServiceID` 0 is rejected by Orders/Create ("Invalid item")
+- `itemServiceID` 0 is rejected by Orders/Create ("Invalid item"). Services with ID 0 are hidden in the catalog, item page and offline order through `GetOrderableItems`. Admin items management still lists them
+- No admin account yet: build and test the admin phases against a fake backend, verify live later
+- Once an admin token exists, complete `StatusMapper` from GetAllStatuses and GetAllItemStatuses
 - No coupons list endpoint
 - No profile update / change password endpoints
 - No endpoint for offline customer info (only `customerID`)

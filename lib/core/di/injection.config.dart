@@ -43,8 +43,8 @@ import 'package:first_clean/features/catalog/domain/entities/item.dart'
     as _i1039;
 import 'package:first_clean/features/catalog/domain/repositories/catalog_repository.dart'
     as _i902;
-import 'package:first_clean/features/catalog/domain/usecases/get_items.dart'
-    as _i786;
+import 'package:first_clean/features/catalog/domain/usecases/get_orderable_items.dart'
+    as _i287;
 import 'package:first_clean/features/catalog/presentation/cubits/catalog_cubit.dart'
     as _i455;
 import 'package:first_clean/features/catalog/presentation/cubits/home_cubit.dart'
@@ -103,8 +103,11 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i361.Dio>(instanceName: 'bareDio'),
       ),
     );
-    gh.factory<_i786.GetItems>(
-      () => _i786.GetItems(gh<_i902.CatalogRepository>()),
+    gh.factory<_i287.GetOrderableItems>(
+      () => _i287.GetOrderableItems(gh<_i902.CatalogRepository>()),
+    );
+    gh.factory<_i455.CatalogCubit>(
+      () => _i455.CatalogCubit(gh<_i287.GetOrderableItems>()),
     );
     gh.lazySingleton<_i361.Dio>(
       () => registerModule.dio(
@@ -114,9 +117,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i458.AuthRemoteDataSource>(
       () => _i458.AuthRemoteDataSource(gh<_i361.Dio>()),
-    );
-    gh.factory<_i455.CatalogCubit>(
-      () => _i455.CatalogCubit(gh<_i786.GetItems>()),
     );
     gh.lazySingleton<_i517.AuthRepository>(
       () => _i202.AuthRepositoryImpl(

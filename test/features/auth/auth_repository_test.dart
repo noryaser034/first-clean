@@ -27,7 +27,7 @@ void main() {
     return AuthRepositoryImpl(AuthRemoteDataSource(dio), storage);
   }
 
-  test('login stores both tokens and the phone', () async {
+  test('login stores both tokens and the login', () async {
     final token = fakeToken('SuperAdmin', name: 'نور');
     final adapter = FakeAdapter({
       AuthApi.loginPath: (
@@ -38,16 +38,16 @@ void main() {
     final result = await build(adapter).login(credentials);
     const session = Session(
       role: UserRole.superAdmin,
-      phone: _phone,
+      login: _phone,
       firstName: 'نور',
     );
     expect(result, const Right<Failure, Session>(session));
     final stored = await storage.read();
     expect(stored?.accessToken, token);
     expect(stored?.refreshToken, 'r');
-    expect(stored?.phone, _phone);
+    expect(stored?.login, _phone);
     expect(adapter.sent[AuthApi.loginPath], {
-      'email': '$_phone@firstclean.app',
+      'email': '$_phone@firstclean.invalid',
       'passwordHash': 'secret12',
     });
   });

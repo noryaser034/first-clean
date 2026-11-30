@@ -4,6 +4,6 @@ part 'credentials.freezed.dart';
 
 @Freezed(toStringOverride: false)
 abstract class Credentials with _$Credentials {
-  const factory Credentials({required String phone, required String password}) =
+  const factory Credentials({required String login, required String password}) =
       _Credentials;
 }

@@ -14,5 +14,5 @@ abstract class Registration with _$Registration {
     required String password,
   }) = _Registration;
 
-  Credentials get credentials => Credentials(phone: phone, password: password);
+  Credentials get credentials => Credentials(login: phone, password: password);
 }

@@ -1,4 +1,4 @@
-import 'package:first_clean/features/catalog/domain/usecases/get_items.dart';
+import 'package:first_clean/features/catalog/domain/usecases/get_orderable_items.dart';
 import 'package:first_clean/features/catalog/presentation/cubits/catalog_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
@@ -7,7 +7,7 @@ import 'package:injectable/injectable.dart';
 class CatalogCubit extends Cubit<CatalogState> {
   CatalogCubit(this._getItems) : super(const CatalogState.loading());
 
-  final GetItems _getItems;
+  final GetOrderableItems _getItems;
 
   Future<void> load() async {
     if (state is! CatalogLoaded) emit(const CatalogState.loading());

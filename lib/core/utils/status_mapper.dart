@@ -1,13 +1,16 @@
 import 'package:first_clean/core/theme/app_colors.dart';
+import 'package:first_clean/core/utils/arabic_text.dart';
 import 'package:first_clean/core/utils/label_style.dart';
 
 abstract final class StatusMapper {
-  static const _styles = {
-    'Pending': LabelStyle(
-      label: 'قيد الانتظار',
-      foreground: AppColors.textMuted,
-      background: AppColors.greyLight,
-    ),
+  static const _pending = LabelStyle(
+    label: 'قيد الانتظار',
+    foreground: AppColors.textMuted,
+    background: AppColors.greyLight,
+  );
+
+  static const _english = {
+    'Pending': _pending,
     'InProgress': LabelStyle(
       label: 'جاري التنفيذ',
       foreground: AppColors.primary,
@@ -35,11 +38,15 @@ abstract final class StatusMapper {
     ),
   };
 
+  static final _arabic = {
+    for (final style in _english.values)
+      ArabicText.normalize(style.label): style,
+    ArabicText.normalize('جاري الاستلام'): _pending,
+  };
+
   static LabelStyle style(String statusName) =>
-      _styles[statusName] ??
-      LabelStyle(
-        label: statusName,
-        foreground: AppColors.textMuted,
-        background: AppColors.greyLight,
+      _english[statusName] ??
+      (_arabic[ArabicText.normalize(statusName)] ?? _pending).withLabel(
+        statusName,
       );
 }

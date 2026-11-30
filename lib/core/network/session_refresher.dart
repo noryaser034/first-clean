@@ -37,7 +37,7 @@ class SessionRefresher {
     try {
       final response = await _dio.post<Object?>(
         AuthApi.refreshPath,
-        data: AuthApi.refresh(phone: stored.phone, token: token),
+        data: AuthApi.refresh(login: stored.login, token: token),
       );
       return AuthTokens.fromBody(Envelope.accepted(response.data));
     } on DioException catch (error) {

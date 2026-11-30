@@ -13,7 +13,7 @@ const _body = {
   'lastName': 'علي',
   'phoneNumber': '01012345678',
   'password': 'secret12',
-  'email': '01012345678@firstclean.app',
+  'email': '01012345678@firstclean.invalid',
   'role': 'User',
 };
 

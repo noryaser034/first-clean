@@ -15,6 +15,10 @@ abstract class Item with _$Item {
     required List<ItemService> services,
   }) = _Item;
 
+  Item get orderable => copyWith(
+    services: services.where((service) => service.isOrderable).toList(),
+  );
+
   double? get minPrice => services.isEmpty
       ? null
       : services.map((service) => service.price).reduce(min);

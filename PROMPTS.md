@@ -59,8 +59,8 @@ Match the images exactly, including spacing and colors. No comments, small widge
 
 ```
 Build screens 07-customer-cart-checkout, 08-customer-add-address and 09-customer-order-success.
-- addresses feature: GET /api/User/Addresses/GetMyAddresses, POST /api/User/Addresses/Create (landmark optional). After create, refetch and auto-select the newest.
-- Checkout: cart lines, address radio cards, coupon field (apply/cancel UI; the code is sent with the order), estimate invoice, "تأكيد الطلب" → POST /api/User/Orders/Create with addressID, couponCode (null if empty) and items [{itemServiceID, quantity}].
+- addresses feature: GET /api/User/Addresses/GetMyAddresses, POST /api/User/Addresses/Create (landmark optional, sent as "" when empty, never null). After create, refetch and auto-select the newest.
+- Checkout: cart lines, address radio cards, coupon field (apply/cancel UI; the code is sent with the order), estimate invoice, "تأكيد الطلب" → POST /api/User/Orders/Create with addressID, couponCode ("" if empty, never null) and items [{itemServiceID, quantity}].
 - Map the 400 messages to Arabic: Address not found, One or more items are not available, Invalid or expired coupon.
 - On success clear the cart and open /order-success/:orderId showing the server subTotal, discountAmount, totalAmount.
 Match the images exactly. No comments, small widget files, flutter analyze clean. Commit "feat: addresses, checkout and order success" and push to origin main.

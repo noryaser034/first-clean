@@ -214,8 +214,8 @@ return $default(_that.itemServiceID,_that.serviceName,_that.price,_that.duration
 /// @nodoc
 
 
-class _ItemService implements ItemService {
-  const _ItemService({required this.itemServiceID, required this.serviceName, required this.price, required this.durationDays});
+class _ItemService extends ItemService {
+  const _ItemService({required this.itemServiceID, required this.serviceName, required this.price, required this.durationDays}): super._();
   
 
 @override final  int itemServiceID;

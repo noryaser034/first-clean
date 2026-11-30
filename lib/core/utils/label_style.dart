@@ -10,4 +10,7 @@ class LabelStyle {
   final String label;
   final Color foreground;
   final Color background;
+
+  LabelStyle withLabel(String label) =>
+      LabelStyle(label: label, foreground: foreground, background: background);
 }

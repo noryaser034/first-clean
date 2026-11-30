@@ -1,4 +1,5 @@
 import 'package:first_clean/core/session/user_role.dart';
+import 'package:first_clean/core/utils/login_id.dart';
 
 abstract final class AuthApi {
   static const loginPath = '/api/Auth/Login';
@@ -16,12 +17,12 @@ abstract final class AuthApi {
   static const _phone = 'phoneNumber';
   static const _password = 'password';
   static const _role = 'role';
-  static const _emailDomain = 'firstclean.app';
+  static const _emailDomain = 'firstclean.invalid';
 
   static Map<String, String> login({
-    required String phone,
+    required String login,
     required String password,
-  }) => {_email: _emailOf(phone), _loginPassword: password};
+  }) => {_email: _emailOf(login), _loginPassword: password};
 
   static Map<String, String> register({
     required String firstName,
@@ -38,9 +39,10 @@ abstract final class AuthApi {
   };
 
   static Map<String, String> refresh({
-    required String phone,
+    required String login,
     required String token,
-  }) => {_email: _emailOf(phone), refreshToken: token};
+  }) => {_email: _emailOf(login), refreshToken: token};
 
-  static String _emailOf(String localPhone) => '$localPhone@$_emailDomain';
+  static String _emailOf(String login) =>
+      LoginId.isEmail(login) ? login : '$login@$_emailDomain';
 }

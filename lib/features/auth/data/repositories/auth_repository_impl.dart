@@ -25,7 +25,7 @@ class AuthRepositoryImpl implements AuthRepository {
         final stored = StoredSession(
           accessToken: tokens.access,
           refreshToken: tokens.refresh,
-          phone: credentials.phone,
+          login: credentials.login,
         );
         final session = _toSession(stored);
         if (session == null) throw const FormatException();
@@ -64,7 +64,7 @@ class AuthRepositoryImpl implements AuthRepository {
     if (role == null) return null;
     return Session(
       role: role,
-      phone: stored.phone,
+      login: stored.login,
       firstName: TokenClaims.firstName(stored.accessToken),
     );
   }

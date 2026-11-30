@@ -15,7 +15,7 @@ class AuthRemoteDataSource {
   Future<AuthTokens> login(Credentials credentials) async {
     final body = await _post(
       AuthApi.loginPath,
-      AuthApi.login(phone: credentials.phone, password: credentials.password),
+      AuthApi.login(login: credentials.login, password: credentials.password),
     );
     return AuthTokens.fromBody(body);
   }

@@ -11,6 +11,7 @@ abstract final class AuthStrings {
   static const firstName = 'الاسم الأول';
   static const lastName = 'الاسم الأخير';
   static const phone = 'رقم الموبايل';
+  static const email = 'البريد الإلكتروني';
   static const password = 'كلمة السر';
   static const confirmPassword = 'تأكيد كلمة السر';
   static const passwordHint = 'اكتب كلمة السر';
@@ -19,7 +20,7 @@ abstract final class AuthStrings {
   static const haveAccount = 'عندك حساب؟';
   static const loginLink = 'سجّل دخول';
 
-  static const invalidCredentials = 'رقم الموبايل أو كلمة السر غلط';
+  static const invalidCredentials = 'بيانات الدخول غلط، اتأكد منها وجرّب تاني';
   static const phoneTaken = 'رقم الموبايل ده عنده حساب بالفعل';
   static const accountCreated = 'حسابك اتعمل، سجّل دخولك';
 }

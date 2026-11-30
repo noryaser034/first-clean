@@ -24,12 +24,24 @@ void main() {
     expect(refreshes, 1);
     expect(expirations, 0);
     expect(adapter.sent[AuthApi.refreshPath], {
-      'email': '01012345678@firstclean.app',
+      'email': '01012345678@firstclean.invalid',
       'refreshToken': 'refresh-1',
     });
     final stored = await storage.read();
     expect(stored?.accessToken, 'new');
     expect(stored?.refreshToken, 'refresh-2');
+  });
+
+  test('an email session refreshes with its own email', () async {
+    setUpWith(
+      () async => (status: 200, body: renewed),
+      stored: storedValues('old', login: 'admin@mail.com'),
+    );
+    await dio.get<Map<String, dynamic>>('/a');
+    expect(adapter.sent[AuthApi.refreshPath], {
+      'email': 'admin@mail.com',
+      'refreshToken': 'refresh-1',
+    });
   });
 
   test('a rejected refresh logs out once', () async {

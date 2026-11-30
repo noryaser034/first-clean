@@ -22,7 +22,7 @@ void main() {
     return (await repository.restoreSession()).toNullable()!.toNullable();
   }
 
-  Session session(UserRole role) => Session(role: role, phone: '01012345678');
+  Session session(UserRole role) => Session(role: role, login: '01012345678');
 
   test('reads both role claims', () async {
     expect(

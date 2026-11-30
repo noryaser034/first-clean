@@ -7,7 +7,7 @@ part 'session.freezed.dart';
 abstract class Session with _$Session {
   const factory Session({
     required UserRole role,
-    required String phone,
+    required String login,
     String? firstName,
   }) = _Session;
 }

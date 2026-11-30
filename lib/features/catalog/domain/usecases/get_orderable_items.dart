@@ -5,10 +5,13 @@ import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable
-class GetItems {
-  const GetItems(this._repository);
+class GetOrderableItems {
+  const GetOrderableItems(this._repository);
 
   final CatalogRepository _repository;
 
-  Future<Either<Failure, List<Item>>> call() => _repository.getItems();
+  Future<Either<Failure, List<Item>>> call() async {
+    final result = await _repository.getItems();
+    return result.map((items) => [for (final item in items) item.orderable]);
+  }
 }

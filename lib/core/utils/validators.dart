@@ -1,4 +1,5 @@
 import 'package:first_clean/core/config/validation_strings.dart';
+import 'package:first_clean/core/utils/login_id.dart';
 import 'package:first_clean/core/utils/phone_number.dart';
 
 abstract final class Validators {
@@ -13,6 +14,12 @@ abstract final class Validators {
   static String? phone(String? value) =>
       _required(value, ValidationStrings.requiredPhone) ??
       (PhoneNumber.toLocal(value!) == null
+          ? ValidationStrings.invalidPhone
+          : null);
+
+  static String? login(String? value) =>
+      _required(value, ValidationStrings.requiredPhone) ??
+      (LoginId.normalize(value!) == null
           ? ValidationStrings.invalidPhone
           : null);
 
