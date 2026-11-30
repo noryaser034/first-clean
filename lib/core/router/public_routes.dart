@@ -1,4 +1,5 @@
 import 'package:first_clean/core/config/app_strings.dart';
+import 'package:first_clean/core/router/fade_page.dart';
 import 'package:first_clean/core/router/placeholder_route.dart';
 import 'package:first_clean/core/router/routes.dart';
 import 'package:first_clean/features/auth/presentation/pages/login_page.dart';
@@ -10,7 +11,10 @@ import 'package:go_router/go_router.dart';
 
 final publicRoutes = <RouteBase>[
   GoRoute(path: Routes.splash, builder: (_, _) => const SplashPage()),
-  GoRoute(path: Routes.login, builder: (_, _) => const LoginPage()),
+  GoRoute(
+    path: Routes.login,
+    pageBuilder: (_, state) => FadePage(state: state, child: const LoginPage()),
+  ),
   GoRoute(path: Routes.register, builder: (_, _) => const RegisterPage()),
   placeholderRoute(Routes.orderSuccessPath, AppStrings.orderSuccess),
   if (!kReleaseMode)

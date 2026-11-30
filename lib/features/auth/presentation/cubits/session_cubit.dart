@@ -17,8 +17,8 @@ class SessionCubit extends Cubit<SessionState> {
   final Logout _logout;
   final SessionExpiry _expiry;
 
-  Future<void> restore() async {
-    final result = await _restoreSession();
+  Future<void> restore({required Future<void> holdUntil}) async {
+    final (result, _) = await (_restoreSession(), holdUntil).wait;
     final session = result.toOption().flatMap((stored) => stored);
     session.match(_signOut, start);
   }

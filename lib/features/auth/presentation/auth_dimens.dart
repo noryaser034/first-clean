@@ -1,5 +1,7 @@
 abstract final class AuthDimens {
   static const splashLogo = 120.0;
+  static const splashSlide = 14.0;
+  static const splashFloat = 3.0;
   static const splashLift = 34.0;
   static const splashDot = 10.0;
   static const splashDotsBottom = 85.0;
