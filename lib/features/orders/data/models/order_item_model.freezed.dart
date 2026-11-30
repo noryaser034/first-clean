@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$OrderItemModel {
 
- int get orderItemID; DateTime? get expectedDeliveryDate;
+ int get orderItemID;@ServerDate() DateTime? get expectedDeliveryDate;
 /// Create a copy of OrderItemModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -54,7 +54,7 @@ abstract mixin class $OrderItemModelCopyWith<$Res>  {
   factory $OrderItemModelCopyWith(OrderItemModel value, $Res Function(OrderItemModel) _then) = _$OrderItemModelCopyWithImpl;
 @useResult
 $Res call({
- int orderItemID, DateTime? expectedDeliveryDate
+ int orderItemID,@ServerDate() DateTime? expectedDeliveryDate
 });
 
 
@@ -160,7 +160,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int orderItemID,  DateTime? expectedDeliveryDate)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int orderItemID, @ServerDate()  DateTime? expectedDeliveryDate)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OrderItemModel() when $default != null:
 return $default(_that.orderItemID,_that.expectedDeliveryDate);case _:
@@ -181,7 +181,7 @@ return $default(_that.orderItemID,_that.expectedDeliveryDate);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int orderItemID,  DateTime? expectedDeliveryDate)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int orderItemID, @ServerDate()  DateTime? expectedDeliveryDate)  $default,) {final _that = this;
 switch (_that) {
 case _OrderItemModel():
 return $default(_that.orderItemID,_that.expectedDeliveryDate);case _:
@@ -201,7 +201,7 @@ return $default(_that.orderItemID,_that.expectedDeliveryDate);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int orderItemID,  DateTime? expectedDeliveryDate)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int orderItemID, @ServerDate()  DateTime? expectedDeliveryDate)?  $default,) {final _that = this;
 switch (_that) {
 case _OrderItemModel() when $default != null:
 return $default(_that.orderItemID,_that.expectedDeliveryDate);case _:
@@ -216,11 +216,11 @@ return $default(_that.orderItemID,_that.expectedDeliveryDate);case _:
 @JsonSerializable()
 
 class _OrderItemModel extends OrderItemModel {
-  const _OrderItemModel({required this.orderItemID, this.expectedDeliveryDate}): super._();
+  const _OrderItemModel({required this.orderItemID, @ServerDate() this.expectedDeliveryDate}): super._();
   factory _OrderItemModel.fromJson(Map<String, dynamic> json) => _$OrderItemModelFromJson(json);
 
 @override final  int orderItemID;
-@override final  DateTime? expectedDeliveryDate;
+@override@ServerDate() final  DateTime? expectedDeliveryDate;
 
 /// Create a copy of OrderItemModel
 /// with the given fields replaced by the non-null parameter values.
@@ -257,7 +257,7 @@ abstract mixin class _$OrderItemModelCopyWith<$Res> implements $OrderItemModelCo
   factory _$OrderItemModelCopyWith(_OrderItemModel value, $Res Function(_OrderItemModel) _then) = __$OrderItemModelCopyWithImpl;
 @override @useResult
 $Res call({
- int orderItemID, DateTime? expectedDeliveryDate
+ int orderItemID,@ServerDate() DateTime? expectedDeliveryDate
 });
 
 

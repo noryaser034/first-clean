@@ -1,3 +1,4 @@
+import 'package:first_clean/core/utils/server_date.dart';
 import 'package:first_clean/features/orders/domain/entities/order_item.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
@@ -10,7 +11,7 @@ abstract class OrderItemModel with _$OrderItemModel {
 
   const factory OrderItemModel({
     required int orderItemID,
-    DateTime? expectedDeliveryDate,
+    @ServerDate() DateTime? expectedDeliveryDate,
   }) = _OrderItemModel;
 
   factory OrderItemModel.fromJson(Map<String, dynamic> json) =>

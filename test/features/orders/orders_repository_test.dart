@@ -58,6 +58,6 @@ void main() {
     final result = await repository(adapter).getDetails(104);
     final details = result.toNullable()!;
     expect(details.receipt, receipt);
-    expect(details.nearestDelivery, DateTime(2026, 11, 29, 18));
+    expect(details.nearestDelivery, DateTime.utc(2026, 11, 29, 17).toLocal());
   });
 }
