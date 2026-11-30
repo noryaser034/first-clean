@@ -21,7 +21,7 @@ class KitProfile extends StatelessWidget {
         ProfileHeader(
           title: AppStrings.profile,
           name: KitStrings.userName,
-          email: KitStrings.emailValue,
+          phone: KitStrings.phoneValue,
           badgeLabel: KitStrings.adminBadge,
           stats: StatsCard(entries: _entries),
         ),

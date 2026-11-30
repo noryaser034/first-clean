@@ -11,7 +11,7 @@ abstract final class AuthDimens {
   static const loginLogo = 88.0;
   static const loginFieldGap = 10.0;
   static const registerFieldGap = 2.0;
-  static const forgotPasswordRow = 53.0;
+  static const countryCodeWidth = 64.0;
   static const footerBottom = 45.0;
 
   static const topCircleTop = 60.0;

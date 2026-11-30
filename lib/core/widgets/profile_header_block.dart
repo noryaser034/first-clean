@@ -8,14 +8,14 @@ class ProfileHeaderBlock extends StatelessWidget {
   const ProfileHeaderBlock({
     required this.title,
     required this.name,
-    required this.email,
+    required this.phone,
     this.badgeLabel,
     super.key,
   });
 
   final String title;
   final String name;
-  final String email;
+  final String phone;
   final String? badgeLabel;
 
   @override
@@ -30,7 +30,7 @@ class ProfileHeaderBlock extends StatelessWidget {
         children: [
           _title(),
           const SizedBox(height: AppDimens.s10),
-          ProfileIdentity(name: name, email: email, badgeLabel: badgeLabel),
+          ProfileIdentity(name: name, phone: phone, badgeLabel: badgeLabel),
         ],
       ),
     );

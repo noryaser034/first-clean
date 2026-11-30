@@ -9,13 +9,13 @@ import 'package:flutter/material.dart';
 class ProfileIdentity extends StatelessWidget {
   const ProfileIdentity({
     required this.name,
-    required this.email,
+    required this.phone,
     this.badgeLabel,
     super.key,
   });
 
   final String name;
-  final String email;
+  final String phone;
   final String? badgeLabel;
 
   @override
@@ -41,7 +41,7 @@ class ProfileIdentity extends StatelessWidget {
         const SizedBox(height: AppDimens.s6),
         _line(name, AppTextStyles.profileName, AppColors.surface),
         const SizedBox(height: AppDimens.s4),
-        _line(email, AppTextStyles.bodyMeta, AppColors.primaryOnDarkMuted),
+        _line(phone, AppTextStyles.bodyMeta, AppColors.primaryOnDarkMuted),
         const SizedBox(height: AppDimens.s6),
         if (badge != null)
           LabelBadge(

@@ -3,9 +3,7 @@ import 'package:first_clean/core/utils/validators.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('email and phone formats', () {
-    expect(Validators.email(' a@b.co '), isNull);
-    expect(Validators.email('a@b'), ValidationStrings.invalidEmail);
+  test('phone formats', () {
     expect(Validators.phone('01512345678'), isNull);
     expect(Validators.phone('0151234567'), ValidationStrings.invalidPhone);
     expect(Validators.phone('01312345678'), ValidationStrings.invalidPhone);

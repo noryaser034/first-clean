@@ -13,10 +13,10 @@
 import 'package:dio/dio.dart' as _i361;
 import 'package:first_clean/core/di/register_module.dart' as _i430;
 import 'package:first_clean/core/network/auth_interceptor.dart' as _i509;
-import 'package:first_clean/core/network/unauthorized_interceptor.dart'
-    as _i1071;
+import 'package:first_clean/core/network/refresh_interceptor.dart' as _i226;
+import 'package:first_clean/core/network/session_refresher.dart' as _i571;
 import 'package:first_clean/core/session/session_expiry.dart' as _i988;
-import 'package:first_clean/core/session/token_storage.dart' as _i576;
+import 'package:first_clean/core/session/session_storage.dart' as _i453;
 import 'package:first_clean/features/auth/data/datasources/auth_remote_data_source.dart'
     as _i458;
 import 'package:first_clean/features/auth/data/repositories/auth_repository_impl.dart'
@@ -50,22 +50,33 @@ extension GetItInjectableX on _i174.GetIt {
       () => registerModule.secureStorage,
     );
     gh.lazySingleton<_i988.SessionExpiry>(() => _i988.SessionExpiry());
-    gh.lazySingleton<_i576.TokenStorage>(
-      () => _i576.TokenStorage(gh<_i558.FlutterSecureStorage>()),
+    gh.lazySingleton<_i361.Dio>(
+      () => registerModule.bareDioClient,
+      instanceName: 'bareDio',
     );
-    gh.lazySingleton<_i1071.UnauthorizedInterceptor>(
-      () => _i1071.UnauthorizedInterceptor(
-        gh<_i576.TokenStorage>(),
+    gh.lazySingleton<_i453.SessionStorage>(
+      () => _i453.SessionStorage(gh<_i558.FlutterSecureStorage>()),
+    );
+    gh.lazySingleton<_i509.AuthInterceptor>(
+      () => _i509.AuthInterceptor(gh<_i453.SessionStorage>()),
+    );
+    gh.lazySingleton<_i571.SessionRefresher>(
+      () => _i571.SessionRefresher(
+        gh<_i361.Dio>(instanceName: 'bareDio'),
+        gh<_i453.SessionStorage>(),
         gh<_i988.SessionExpiry>(),
       ),
     );
-    gh.lazySingleton<_i509.AuthInterceptor>(
-      () => _i509.AuthInterceptor(gh<_i576.TokenStorage>()),
+    gh.lazySingleton<_i226.RefreshInterceptor>(
+      () => _i226.RefreshInterceptor(
+        gh<_i571.SessionRefresher>(),
+        gh<_i361.Dio>(instanceName: 'bareDio'),
+      ),
     );
     gh.lazySingleton<_i361.Dio>(
       () => registerModule.dio(
         gh<_i509.AuthInterceptor>(),
-        gh<_i1071.UnauthorizedInterceptor>(),
+        gh<_i226.RefreshInterceptor>(),
       ),
     );
     gh.lazySingleton<_i458.AuthRemoteDataSource>(
@@ -74,7 +85,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i517.AuthRepository>(
       () => _i202.AuthRepositoryImpl(
         gh<_i458.AuthRemoteDataSource>(),
-        gh<_i576.TokenStorage>(),
+        gh<_i453.SessionStorage>(),
       ),
     );
     gh.factory<_i500.Login>(() => _i500.Login(gh<_i517.AuthRepository>()));

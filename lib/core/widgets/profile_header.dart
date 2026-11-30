@@ -6,7 +6,7 @@ class ProfileHeader extends StatelessWidget {
   const ProfileHeader({
     required this.title,
     required this.name,
-    required this.email,
+    required this.phone,
     required this.stats,
     this.badgeLabel,
     super.key,
@@ -14,7 +14,7 @@ class ProfileHeader extends StatelessWidget {
 
   final String title;
   final String name;
-  final String email;
+  final String phone;
   final Widget stats;
   final String? badgeLabel;
 
@@ -25,7 +25,7 @@ class ProfileHeader extends StatelessWidget {
         ProfileHeaderBlock(
           title: title,
           name: name,
-          email: email,
+          phone: phone,
           badgeLabel: badgeLabel,
         ),
         Padding(

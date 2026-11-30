@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:first_clean/app.dart';
-import 'package:first_clean/core/config/endpoints.dart';
+import 'package:first_clean/core/config/auth_api.dart';
 import 'package:first_clean/core/di/injection.dart';
 import 'package:first_clean/core/widgets/primary_button.dart';
 import 'package:first_clean/features/auth/presentation/auth_strings.dart';
@@ -16,8 +16,8 @@ FakeAdapter configureFakeBackend() {
   FlutterSecureStorage.setMockInitialValues({});
   configureDependencies();
   final adapter = FakeAdapter({
-    Endpoints.login: (status: 200, body: {'accessToken': fakeToken('User')}),
-    Endpoints.register: (status: 200, body: {'isSuccess': true}),
+    AuthApi.loginPath: (status: 200, body: {'accessToken': fakeToken('User')}),
+    AuthApi.registerPath: (status: 200, body: {'isSuccess': true}),
   });
   getIt<Dio>().httpClientAdapter = adapter;
   return adapter;

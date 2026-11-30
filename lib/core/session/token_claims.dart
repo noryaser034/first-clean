@@ -1,21 +1,26 @@
 import 'package:first_clean/core/session/user_role.dart';
-import 'package:first_clean/features/auth/domain/entities/session.dart';
 import 'package:jwt_decoder/jwt_decoder.dart';
 
-abstract final class SessionDecoder {
+abstract final class TokenClaims {
   static const _roleClaims = [
     'role',
     'http://schemas.microsoft.com/ws/2008/06/identity/claims/role',
   ];
 
-  static Session? decode(String token) {
+  static UserRole? role(String token) {
     final claims = JwtDecoder.tryDecode(token);
-    if (claims == null || _isExpired(claims['exp'])) return null;
-    final role = _roleClaims
+    if (claims == null) return null;
+    return _roleClaims
         .map((claim) => UserRole.fromApi(_firstValue(claims[claim])))
         .nonNulls
         .firstOrNull;
-    return role == null ? null : Session(role: role);
+  }
+
+  static bool isExpired(String token) {
+    final seconds = JwtDecoder.tryDecode(token)?['exp'];
+    return seconds is num &&
+        seconds * Duration.millisecondsPerSecond <=
+            DateTime.now().millisecondsSinceEpoch;
   }
 
   static String? _firstValue(Object? claim) => switch (claim) {
@@ -23,9 +28,4 @@ abstract final class SessionDecoder {
     [final String role, ...] => role,
     _ => null,
   };
-
-  static bool _isExpired(Object? seconds) =>
-      seconds is num &&
-      seconds * Duration.millisecondsPerSecond <=
-          DateTime.now().millisecondsSinceEpoch;
 }

@@ -1,9 +1,8 @@
 import 'package:first_clean/core/config/validation_strings.dart';
+import 'package:first_clean/core/utils/phone_number.dart';
 
 abstract final class Validators {
   static const _minPasswordLength = 8;
-  static final _email = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
-  static final _phone = RegExp(r'^01[0125]\d{8}$');
 
   static String? firstName(String? value) =>
       _required(value, ValidationStrings.requiredFirstName);
@@ -11,13 +10,11 @@ abstract final class Validators {
   static String? lastName(String? value) =>
       _required(value, ValidationStrings.requiredLastName);
 
-  static String? email(String? value) =>
-      _required(value, ValidationStrings.requiredEmail) ??
-      _matches(value, _email, ValidationStrings.invalidEmail);
-
   static String? phone(String? value) =>
       _required(value, ValidationStrings.requiredPhone) ??
-      _matches(value, _phone, ValidationStrings.invalidPhone);
+      (PhoneNumber.toLocal(value!) == null
+          ? ValidationStrings.invalidPhone
+          : null);
 
   static String? password(String? value) => value == null || value.isEmpty
       ? ValidationStrings.requiredPassword
@@ -41,7 +38,4 @@ abstract final class Validators {
 
   static String? _required(String? value, String message) =>
       value == null || value.trim().isEmpty ? message : null;
-
-  static String? _matches(String? value, RegExp pattern, String message) =>
-      pattern.hasMatch(value!.trim()) ? null : message;
 }

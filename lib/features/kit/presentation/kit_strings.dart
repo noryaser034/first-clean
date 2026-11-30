@@ -12,8 +12,8 @@ abstract final class KitStrings {
 
   static const confirmOrder = 'تأكيد الطلب';
   static const backHome = 'الرجوع للرئيسية';
-  static const email = 'الإيميل';
-  static const emailValue = 'mohamed@example.com';
+  static const phone = 'رقم الموبايل';
+  static const phoneValue = '01012345678';
   static const password = 'كلمة السر';
   static const passwordHint = 'اكتب كلمة السر';
   static const buildingNumber = 'رقم العمارة';

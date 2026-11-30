@@ -1,7 +1,7 @@
-import 'package:first_clean/core/config/endpoints.dart';
+import 'package:first_clean/core/config/auth_api.dart';
 import 'package:first_clean/core/di/injection.dart';
 import 'package:first_clean/core/router/routes.dart';
-import 'package:first_clean/core/session/token_storage.dart';
+import 'package:first_clean/core/session/session_storage.dart';
 import 'package:first_clean/core/widgets/customer_bottom_nav.dart';
 import 'package:first_clean/features/auth/presentation/auth_strings.dart';
 import 'package:first_clean/features/auth/presentation/pages/login_page.dart';
@@ -19,7 +19,7 @@ void main() {
 
   testWidgets('login, then logout returns to login', (tester) async {
     await open(tester);
-    await fill(tester, ['a@b.co', 'secret12']);
+    await fill(tester, ['01012345678', 'secret12']);
     await submit(tester);
     expect(find.byType(CustomerBottomNav), findsOneWidget);
     getIt<GoRouter>().go(Routes.profile);
@@ -27,16 +27,16 @@ void main() {
     await tester.tap(find.text('تسجيل الخروج'));
     await tester.pumpAndSettle();
     expect(find.byType(LoginPage), findsOneWidget);
-    expect(await getIt<TokenStorage>().read(), isNull);
+    expect(await getIt<SessionStorage>().read(), isNull);
   });
 
   testWidgets('wrong password shows the Arabic message', (tester) async {
-    adapter.replies[Endpoints.login] = (
+    adapter.replies[AuthApi.loginPath] = (
       status: 400,
       body: 'Invalid credentials',
     );
     await open(tester);
-    await fill(tester, ['a@b.co', 'x']);
+    await fill(tester, ['01012345678', 'x']);
     await submit(tester);
     expect(find.text(AuthStrings.invalidCredentials), findsOneWidget);
     expect(find.byType(LoginPage), findsOneWidget);

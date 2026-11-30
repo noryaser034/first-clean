@@ -1,4 +1,4 @@
-import 'package:first_clean/core/config/endpoints.dart';
+import 'package:first_clean/core/config/auth_api.dart';
 import 'package:first_clean/core/config/validation_strings.dart';
 import 'package:first_clean/core/di/injection.dart';
 import 'package:first_clean/core/widgets/app_checkbox_row.dart';
@@ -17,14 +17,7 @@ void main() {
   setUp(() => adapter = configureFakeBackend());
   tearDown(getIt.reset);
 
-  const registerValues = [
-    'محمد',
-    'علي',
-    'a@b.co',
-    '01012345678',
-    'secret12',
-    'secret12',
-  ];
+  const registerValues = ['محمد', 'علي', '01012345678', 'secret12', 'secret12'];
 
   testWidgets('empty register form shows every message', (tester) async {
     await openRegister(tester);
@@ -32,7 +25,6 @@ void main() {
     for (final message in [
       ValidationStrings.requiredFirstName,
       ValidationStrings.requiredLastName,
-      ValidationStrings.requiredEmail,
       ValidationStrings.requiredPhone,
       ValidationStrings.requiredConfirmation,
       ValidationStrings.requiredTerms,
@@ -52,7 +44,7 @@ void main() {
   });
 
   testWidgets('register falls back to login', (tester) async {
-    adapter.replies[Endpoints.login] = (status: 400, body: 'Verify email');
+    adapter.replies[AuthApi.loginPath] = (status: 400, body: 'Not active');
     await openRegister(tester);
     await fill(tester, registerValues);
     await tester.tap(find.byType(AppCheckboxRow));

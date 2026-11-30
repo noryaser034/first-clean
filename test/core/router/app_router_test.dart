@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../support/fake_token.dart';
+import '../../support/stored_values.dart';
 
 const _customerTitles = {
   Routes.home: 'الرئيسية',
@@ -41,7 +42,9 @@ void main() {
   tearDown(getIt.reset);
 
   Future<void> open(WidgetTester tester, [String? token]) async {
-    FlutterSecureStorage.setMockInitialValues({'access_token': ?token});
+    FlutterSecureStorage.setMockInitialValues(
+      token == null ? {} : storedValues(token),
+    );
     await tester.pumpWidget(const FirstCleanApp());
     await tester.pumpAndSettle();
   }

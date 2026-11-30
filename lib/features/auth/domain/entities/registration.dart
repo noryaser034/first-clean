@@ -10,10 +10,9 @@ abstract class Registration with _$Registration {
   const factory Registration({
     required String firstName,
     required String lastName,
-    required String email,
-    required String phoneNumber,
+    required String phone,
     required String password,
   }) = _Registration;
 
-  Credentials get credentials => Credentials(email: email, password: password);
+  Credentials get credentials => Credentials(phone: phone, password: password);
 }

@@ -1,10 +1,9 @@
 import 'package:first_clean/core/error/failure.dart';
 import 'package:first_clean/core/error/guard.dart';
-import 'package:first_clean/core/session/token_storage.dart';
+import 'package:first_clean/core/session/session_storage.dart';
+import 'package:first_clean/core/session/stored_session.dart';
+import 'package:first_clean/core/session/token_claims.dart';
 import 'package:first_clean/features/auth/data/datasources/auth_remote_data_source.dart';
-import 'package:first_clean/features/auth/data/models/login_request.dart';
-import 'package:first_clean/features/auth/data/models/register_request.dart';
-import 'package:first_clean/features/auth/data/session_decoder.dart';
 import 'package:first_clean/features/auth/domain/entities/credentials.dart';
 import 'package:first_clean/features/auth/domain/entities/registration.dart';
 import 'package:first_clean/features/auth/domain/entities/session.dart';
@@ -14,41 +13,54 @@ import 'package:injectable/injectable.dart';
 
 @LazySingleton(as: AuthRepository)
 class AuthRepositoryImpl implements AuthRepository {
-  const AuthRepositoryImpl(this._remote, this._tokenStorage);
+  const AuthRepositoryImpl(this._remote, this._storage);
 
   final AuthRemoteDataSource _remote;
-  final TokenStorage _tokenStorage;
+  final SessionStorage _storage;
 
   @override
-  Future<Either<Failure, Session>> login(Credentials credentials) => guard(
-    () async {
-      final tokens = await _remote.login(LoginRequest.fromEntity(credentials));
-      final session = SessionDecoder.decode(tokens.accessToken);
-      if (session == null) throw const FormatException();
-      await _tokenStorage.write(tokens.accessToken);
-      return session;
-    },
-  );
+  Future<Either<Failure, Session>> login(Credentials credentials) =>
+      guard(() async {
+        final tokens = await _remote.login(credentials);
+        final stored = StoredSession(
+          accessToken: tokens.access,
+          refreshToken: tokens.refresh,
+          phone: credentials.phone,
+        );
+        final session = _toSession(stored);
+        if (session == null) throw const FormatException();
+        await _storage.write(stored);
+        return session;
+      });
 
   @override
   Future<Either<Failure, Unit>> register(Registration registration) =>
       guard(() async {
-        await _remote.register(RegisterRequest.fromEntity(registration));
+        await _remote.register(registration);
         return unit;
       });
 
   @override
   Future<Either<Failure, Option<Session>>> restoreSession() => guard(() async {
-    final token = await _tokenStorage.read();
-    if (token == null) return const None();
-    final session = SessionDecoder.decode(token);
-    if (session == null) await _tokenStorage.clear();
+    final stored = await _storage.read();
+    final session = stored == null || _isDead(stored)
+        ? null
+        : _toSession(stored);
+    if (session == null) await _storage.clear();
     return Option.fromNullable(session);
   });
 
   @override
   Future<Either<Failure, Unit>> logout() => guard(() async {
-    await _tokenStorage.clear();
+    await _storage.clear();
     return unit;
   });
+
+  bool _isDead(StoredSession stored) =>
+      stored.refreshToken == null && TokenClaims.isExpired(stored.accessToken);
+
+  Session? _toSession(StoredSession stored) {
+    final role = TokenClaims.role(stored.accessToken);
+    return role == null ? null : Session(role: role, phone: stored.phone);
+  }
 }

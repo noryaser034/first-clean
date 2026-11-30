@@ -1,9 +1,11 @@
 import 'package:dio/dio.dart';
-import 'package:first_clean/core/config/endpoints.dart';
-import 'package:first_clean/core/error/api_exception.dart';
-import 'package:first_clean/features/auth/data/models/login_request.dart';
-import 'package:first_clean/features/auth/data/models/register_request.dart';
-import 'package:first_clean/features/auth/data/models/token_response.dart';
+import 'package:first_clean/core/config/auth_api.dart';
+import 'package:first_clean/core/network/envelope.dart';
+import 'package:first_clean/core/session/auth_tokens.dart';
+import 'package:first_clean/core/session/user_role.dart';
+import 'package:first_clean/features/auth/data/role_rejection.dart';
+import 'package:first_clean/features/auth/domain/entities/credentials.dart';
+import 'package:first_clean/features/auth/domain/entities/registration.dart';
 import 'package:injectable/injectable.dart';
 
 @lazySingleton
@@ -12,20 +14,32 @@ class AuthRemoteDataSource {
 
   final Dio _dio;
 
-  Future<TokenResponse> login(LoginRequest request) async {
-    final body = await _post(Endpoints.login, request.toJson());
-    return TokenResponse.fromBody(body);
+  Future<AuthTokens> login(Credentials credentials) async {
+    final body = await _post(
+      AuthApi.loginPath,
+      AuthApi.login(phone: credentials.phone, password: credentials.password),
+    );
+    return AuthTokens.fromBody(body);
   }
 
-  Future<void> register(RegisterRequest request) =>
-      _post(Endpoints.register, request.toJson());
-
-  Future<Object?> _post(String path, Map<String, dynamic> json) async {
-    final response = await _dio.post<Object?>(path, data: json);
-    final body = response.data;
-    if (body case {'isSuccess': false}) {
-      throw ApiException(message: body['message']?.toString() ?? '');
+  Future<void> register(Registration registration) async {
+    final json = AuthApi.register(
+      firstName: registration.firstName,
+      lastName: registration.lastName,
+      phone: registration.phone,
+      password: registration.password,
+    );
+    try {
+      await _post(AuthApi.registerPath, json);
+    } on DioException catch (error) {
+      if (!RoleRejection.matches(error)) rethrow;
+      json[AuthApi.role] = UserRole.user.apiName;
+      await _post(AuthApi.registerPath, json);
     }
-    return body;
+  }
+
+  Future<Object?> _post(String path, Map<String, String> json) async {
+    final response = await _dio.post<Object?>(path, data: json);
+    return Envelope.accepted(response.data);
   }
 }

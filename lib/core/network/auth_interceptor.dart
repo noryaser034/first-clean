@@ -1,13 +1,13 @@
 import 'package:dio/dio.dart';
 import 'package:first_clean/core/network/auth_header.dart';
-import 'package:first_clean/core/session/token_storage.dart';
+import 'package:first_clean/core/session/session_storage.dart';
 import 'package:injectable/injectable.dart';
 
 @lazySingleton
 class AuthInterceptor extends Interceptor {
-  AuthInterceptor(this._tokenStorage);
+  AuthInterceptor(this._storage);
 
-  final TokenStorage _tokenStorage;
+  final SessionStorage _storage;
 
   @override
   Future<void> onRequest(
@@ -15,9 +15,9 @@ class AuthInterceptor extends Interceptor {
     RequestInterceptorHandler handler,
   ) async {
     try {
-      final token = await _tokenStorage.read();
-      if (token != null) {
-        options.headers[AuthHeader.name] = AuthHeader.of(token);
+      final session = await _storage.read();
+      if (session != null) {
+        options.headers[AuthHeader.name] = AuthHeader.of(session.accessToken);
       }
     } on Exception catch (error) {
       return handler.reject(

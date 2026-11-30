@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Credentials {
 
- String get email; String get password;
+ String get phone; String get password;
 /// Create a copy of Credentials
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,14 +27,14 @@ $CredentialsCopyWith<Credentials> get copyWith => _$CredentialsCopyWithImpl<Cred
 @override
 bool operator ==(Object other) {
   final _this = this as Credentials;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Credentials&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.password, _this.password) || other.password == _this.password));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Credentials&&(identical(other.phone, _this.phone) || other.phone == _this.phone)&&(identical(other.password, _this.password) || other.password == _this.password));
 }
 
 
 @override
 int get hashCode {
   final _this = this as Credentials;
-  return Object.hash(runtimeType,_this.email,_this.password);
+  return Object.hash(runtimeType,_this.phone,_this.password);
 }
 
 
@@ -46,7 +46,7 @@ abstract mixin class $CredentialsCopyWith<$Res>  {
   factory $CredentialsCopyWith(Credentials value, $Res Function(Credentials) _then) = _$CredentialsCopyWithImpl;
 @useResult
 $Res call({
- String email, String password
+ String phone, String password
 });
 
 
@@ -63,9 +63,9 @@ class _$CredentialsCopyWithImpl<$Res>
 
 /// Create a copy of Credentials
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? email = null,Object? password = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? phone = null,Object? password = null,}) {
   return _then(Credentials(
-email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
 as String,password: null == password ? _self.password : password // ignore: cast_nullable_to_non_nullable
 as String,
   ));
@@ -152,10 +152,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String email,  String password)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String phone,  String password)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Credentials() when $default != null:
-return $default(_that.email,_that.password);case _:
+return $default(_that.phone,_that.password);case _:
   return orElse();
 
 }
@@ -173,10 +173,10 @@ return $default(_that.email,_that.password);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String email,  String password)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String phone,  String password)  $default,) {final _that = this;
 switch (_that) {
 case _Credentials():
-return $default(_that.email,_that.password);case _:
+return $default(_that.phone,_that.password);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -193,10 +193,10 @@ return $default(_that.email,_that.password);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String email,  String password)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String phone,  String password)?  $default,) {final _that = this;
 switch (_that) {
 case _Credentials() when $default != null:
-return $default(_that.email,_that.password);case _:
+return $default(_that.phone,_that.password);case _:
   return null;
 
 }
@@ -208,10 +208,10 @@ return $default(_that.email,_that.password);case _:
 
 
 class _Credentials implements Credentials {
-  const _Credentials({required this.email, required this.password});
+  const _Credentials({required this.phone, required this.password});
   
 
-@override final  String email;
+@override final  String phone;
 @override final  String password;
 
 /// Create a copy of Credentials
@@ -224,13 +224,13 @@ _$CredentialsCopyWith<_Credentials> get copyWith => __$CredentialsCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Credentials&&(identical(other.email, email) || other.email == email)&&(identical(other.password, password) || other.password == password));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Credentials&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.password, password) || other.password == password));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,email,password);
+    return Object.hash(runtimeType,phone,password);
 }
 
 
@@ -242,7 +242,7 @@ abstract mixin class _$CredentialsCopyWith<$Res> implements $CredentialsCopyWith
   factory _$CredentialsCopyWith(_Credentials value, $Res Function(_Credentials) _then) = __$CredentialsCopyWithImpl;
 @override @useResult
 $Res call({
- String email, String password
+ String phone, String password
 });
 
 
@@ -259,9 +259,9 @@ class __$CredentialsCopyWithImpl<$Res>
 
 /// Create a copy of Credentials
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? email = null,Object? password = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? phone = null,Object? password = null,}) {
   return _then(_Credentials(
-email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
 as String,password: null == password ? _self.password : password // ignore: cast_nullable_to_non_nullable
 as String,
   ));

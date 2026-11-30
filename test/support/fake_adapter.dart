@@ -4,11 +4,17 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 
 typedef Reply = ({int status, Object body});
+typedef Responder = Future<Reply> Function(RequestOptions request);
 
 class FakeAdapter implements HttpClientAdapter {
-  FakeAdapter(this.replies);
+  FakeAdapter(this.replies) : _responder = null;
+
+  FakeAdapter.responding(Responder responder)
+    : _responder = responder,
+      replies = {};
 
   final Map<String, Reply> replies;
+  final Responder? _responder;
   final sent = <String, Object?>{};
 
   @override
@@ -18,7 +24,7 @@ class FakeAdapter implements HttpClientAdapter {
     Future<void>? cancelFuture,
   ) async {
     sent[options.path] = options.data;
-    final reply = replies[options.path]!;
+    final reply = await _responder?.call(options) ?? replies[options.path]!;
     final body = reply.body;
     final isText = body is String;
     return ResponseBody.fromString(

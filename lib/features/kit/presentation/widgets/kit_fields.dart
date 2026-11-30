@@ -14,10 +14,11 @@ class KitFields extends StatelessWidget {
       title: KitStrings.fields,
       children: [
         AppTextField(
-          label: KitStrings.email,
-          hint: KitStrings.emailValue,
-          trailingIcon: Icons.mail_outline_rounded,
-          keyboardType: TextInputType.emailAddress,
+          label: KitStrings.phone,
+          hint: KitStrings.phoneValue,
+          trailingIcon: Icons.phone_iphone_rounded,
+          isLatin: true,
+          keyboardType: TextInputType.phone,
         ),
         PasswordField(
           label: KitStrings.password,
