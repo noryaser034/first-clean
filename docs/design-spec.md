@@ -74,6 +74,22 @@ Line height 1.5. Money format: `58.50 ج` (drop `.00`: `65 ج`). Days: 1 → ي�
 - Logo: `assets/icons/logo.svg` (blue tile) and `logo_white.svg` (on blue)
 - UI icons: Material **outlined / rounded** icons with stroke look matching the images (home, receipt_long, shopping_cart, person, search, notifications, lock, mail, phone_iphone, location_on, calendar_today, edit, delete, add, chevron, language, logout, group, storefront, confirmation_number)
 
+
+## Splash animation (total ≈ 1.8 s, then loops the dots until the session check ends)
+Static layout = `docs/screens/01-splash.png`. Motion, in order:
+| Time | Element | Motion | Curve |
+|---|---|---|---|
+| 0–0.7 s | 4 background circles | fade 0→1 + scale 0.6→1, staggered 0 / 120 / 240 / 300 ms | easeOutCubic |
+| 0.2–0.9 s | white logo tile | fade in + scale 0.5→1 with a small overshoot | easeOutBack |
+| 0.6–1.3 s | hanger stroke inside the tile | drawn from start to end (path progress 0→1) | easeOut |
+| 1.1–1.45 s | 3 bubbles on the logo | pop scale 0→1, staggered 100 ms, then float up/down 3 px forever (2.4 s) | easeOut / easeInOut |
+| 1.3–1.8 s | "First Clean" | slide up 14 px + fade in | easeOut |
+| 1.45–1.95 s | tagline | slide up 14 px + fade in | easeOut |
+| 1.8 s → | 3 loading dots | opacity 0.3↔1 pulse, staggered 150 ms, loop | easeInOut |
+Navigation happens when both the intro (1.8 s minimum) and the session check are done, with a 300 ms fade transition.
+Implementation: one `AnimationController` with `Interval`s for the intro and a second repeating controller for bubbles and dots. Hanger = `CustomPainter` using `PathMetrics.extractPath` with the logo path from `assets/icons/logo_white.svg` (viewBox 96). No new packages. If `MediaQuery.disableAnimations` is true, show the final frame directly.
+Native launch screen (Android + iOS) = plain `#1E6FD9` background, so the switch to the Flutter splash is seamless.
+
 ## Navigation (go_router)
 Redirect logic: no token → `/login` · role User → `/home` · role Admin/SuperAdmin → `/admin/orders`. Splash checks the stored token.
 
@@ -108,7 +124,7 @@ Redirect logic: no token → `/login` · role User → `/home` · role Admin/Sup
 - **Order success**: check icon, order number, subtotal, discount, total, two buttons.
 - **My orders**: cards (icon tile, "طلب #{id}", "الإجمالي {total} ج", status badge, chevron). Pull to refresh.
 - **Order details**: order status card, horizontal stepper of order statuses, one card per order item (group): icon, "{item} · {service}", "{qty} × {unitPrice} = {subTotal}", expected delivery date, status badge. Invoice card.
-- **Customer profile**: blue header (avatar initial, name, email, edit pill), stats (orders count, active orders, total spent from GetMyOrders), menu sections, logout.
+- **Customer profile**: blue header (avatar initial, name, phone), stats (orders count, active orders, total spent from GetMyOrders), menu sections, logout.
 - **Admin orders**: title + counts, search, segmented الكل/أونلاين/أوفلاين (personID ≠ null → online, customerID ≠ null → offline), status chips from GetAllStatuses, order cards (number, source tag, total, status badge), FAB "أوردر أوفلاين".
 - **Admin order details**: source tag in app bar, customer card (online → Persons/GetById(personID); offline → show "عميل أوفلاين #{customerID}"), order status select (UpdateStatus), one card per order item with its own status select (UpdateItemStatus) — status changes for the whole group, invoice card. Optimistic update with rollback on failure.
 - **Offline order**: full name (required), phone + address (optional, half-width pair), item + service dropdowns from Items/GetAll with "إضافة", added lines with delete, estimate total + note that the server computes the final total, "إنشاء الأوردر".
@@ -118,8 +134,15 @@ Redirect logic: no token → `/login` · role User → `/home` · role Admin/Sup
 - **User details**: avatar, name, role badge, account id, contact card, addresses list.
 - **Admin profile**: blue header with role badge, stats (all orders, pending, online), menu with shortcuts to items, coupons, users, logout.
 
+## Auth decision (product owner)
+- Register = first name, last name, phone number, password (+ confirm). **No email. No OTP**
+- Login = phone number + password. Phone field has a fixed `+20` prefix box; send the number as the backend expects (confirm format with backend)
+- No forgot-password screen for now
+- Swagger today still uses email (`POST /api/Auth/Login` {email, passwordHash}, `POST /api/Auth/registered` with email and role, `RefreshAccessToken` {email, refreshToken}). The backend is changing these to phone. Keep all field names in one data model + endpoints file so the switch is a one-file change
+- The app never sends `role` on register (or always sends `User` if the backend still requires it)
+
 ## Known API gaps (build UI, keep action disabled, report them)
-- No auth endpoints in `docs/api.md` (login, register, current user). Check `http://firstclean.runasp.net/swagger/v1/swagger.json` and use what exists there
+- Auth by phone is pending on the backend (see above)
 - No coupons list endpoint
 - No profile update / change password endpoints
 - No endpoint for offline customer info (only `customerID`)
