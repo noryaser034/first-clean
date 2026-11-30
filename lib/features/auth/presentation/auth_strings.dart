@@ -2,7 +2,7 @@ abstract final class AuthStrings {
   static const tagline = 'هدومك نضيفة من غير مشوار';
 
   static const welcome = 'أهلاً بيك';
-  static const loginSubtitle = 'سجّل دخولك برقم الموبايل وكلمة السر';
+  static const loginSubtitle = 'سجّل دخولك برقم موبايلك وكلمة السر';
   static const noAccount = 'معندكش حساب؟';
   static const createAccountLink = 'اعمل حساب جديد';
   static const sameScreenNote = 'نفس الشاشة للعميل والأدمن';

@@ -40,12 +40,12 @@ class _RegisterFormState extends State<RegisterForm> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           RegisterFields(controllers: _controllers),
-          const SizedBox(height: AppDimens.s14),
+          const SizedBox(height: AppDimens.s18),
           const AppCheckboxField(
             label: AuthStrings.terms,
             validator: Validators.terms,
           ),
-          const SizedBox(height: AppDimens.s10),
+          const SizedBox(height: AppDimens.s14),
           AuthSubmitButton(
             label: AuthStrings.createAccount,
             onPressed: _submit,

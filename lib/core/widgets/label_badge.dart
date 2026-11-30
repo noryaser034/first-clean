@@ -6,9 +6,14 @@ import 'package:first_clean/core/widgets/pill.dart';
 import 'package:flutter/material.dart';
 
 class LabelBadge extends StatelessWidget {
-  const LabelBadge({required this.style, super.key});
+  const LabelBadge({
+    required this.style,
+    this.horizontalPadding = AppDimens.s12,
+    super.key,
+  });
 
   final LabelStyle style;
+  final double horizontalPadding;
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +22,7 @@ class LabelBadge extends StatelessWidget {
       textStyle: AppTextStyles.captionStrong.copyWith(color: style.foreground),
       background: style.background,
       height: AppDimens.badgeHeight,
-      horizontalPadding: AppDimens.s12,
+      horizontalPadding: horizontalPadding,
       borderRadius: AppRadius.badge,
     );
   }

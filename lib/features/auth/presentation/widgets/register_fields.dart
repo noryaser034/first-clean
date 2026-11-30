@@ -13,13 +13,14 @@ class RegisterFields extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      spacing: AuthDimens.registerFieldGap,
       children: [
         RegisterNameRow(
           firstName: controllers.firstName,
           lastName: controllers.lastName,
         ),
+        const SizedBox(height: AuthDimens.nameFieldGap),
         PhoneField(controller: controllers.phone),
+        const SizedBox(height: AuthDimens.fieldGap),
         RegisterPasswordFields(
           password: controllers.password,
           confirmation: controllers.confirmation,

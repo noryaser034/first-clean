@@ -1,5 +1,4 @@
 import 'package:first_clean/core/config/app_strings.dart';
-import 'package:first_clean/core/theme/app_dimens.dart';
 import 'package:first_clean/core/utils/phone_number.dart';
 import 'package:first_clean/features/auth/domain/entities/credentials.dart';
 import 'package:first_clean/features/auth/presentation/auth_dimens.dart';
@@ -47,9 +46,9 @@ class _LoginFormState extends State<LoginForm> {
       child: Column(
         children: [
           PhoneField(controller: _phone),
-          const SizedBox(height: AuthDimens.loginFieldGap),
+          const SizedBox(height: AuthDimens.fieldGap),
           LoginPasswordField(controller: _password, onSubmitted: _submit),
-          const SizedBox(height: AppDimens.s24),
+          const SizedBox(height: AuthDimens.loginButtonGap),
           AuthSubmitButton(label: AppStrings.login, onPressed: _submit),
         ],
       ),

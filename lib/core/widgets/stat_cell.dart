@@ -1,3 +1,4 @@
+import 'package:first_clean/core/theme/app_dimens.dart';
 import 'package:first_clean/core/theme/app_text_styles.dart';
 import 'package:first_clean/core/widgets/stat_entry.dart';
 import 'package:flutter/material.dart';
@@ -19,6 +20,7 @@ class StatCell extends StatelessWidget {
             style: AppTextStyles.stat.copyWith(color: entry.color),
           ),
         ),
+        const SizedBox(height: AppDimens.statGap),
         Text(entry.label, maxLines: 1, style: AppTextStyles.caption),
       ],
     );

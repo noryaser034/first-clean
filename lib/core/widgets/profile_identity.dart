@@ -38,13 +38,14 @@ class ProfileIdentity extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(height: AppDimens.s6),
+        const SizedBox(height: AppDimens.profileTextGap),
         _line(name, AppTextStyles.profileName, AppColors.surface),
         const SizedBox(height: AppDimens.s4),
         _line(phone, AppTextStyles.bodyMeta, AppColors.primaryOnDarkMuted),
-        const SizedBox(height: AppDimens.s6),
+        const SizedBox(height: AppDimens.profileTextGap),
         if (badge != null)
           LabelBadge(
+            horizontalPadding: AppDimens.profileBadgePadding,
             style: LabelStyle(
               label: badge,
               foreground: AppColors.primary,

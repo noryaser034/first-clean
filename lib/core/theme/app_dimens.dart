@@ -56,6 +56,9 @@ abstract final class AppDimens {
 
   static const profileHeaderBody = 188.0;
   static const profileTitleHeight = 56.0;
+  static const profileTextGap = 7.0;
+  static const profileBadgePadding = 16.75;
+  static const statGap = 3.0;
   static const avatar = 72.0;
 
   static const iconTileSmall = 32.0;

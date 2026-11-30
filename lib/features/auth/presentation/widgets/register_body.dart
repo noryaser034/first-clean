@@ -27,7 +27,7 @@ class RegisterBody extends StatelessWidget {
             subtitle: AuthStrings.registerSubtitle,
             gap: AppDimens.s2,
           ),
-          const SizedBox(height: AppDimens.s8),
+          const SizedBox(height: AppDimens.s16),
           const RegisterForm(),
           const SizedBox(height: AppDimens.s18),
           AuthSwitchRow(

@@ -8,6 +8,9 @@ abstract final class AppRadius {
   static const segmentThumb = BorderRadius.all(Radius.circular(11));
   static const segmentTrack = BorderRadius.all(Radius.circular(14));
   static const field = BorderRadius.all(Radius.circular(12));
+  static const fieldInnerLeft = BorderRadius.horizontal(
+    left: Radius.circular(10.8),
+  );
   static const badge = BorderRadius.all(Radius.circular(12));
   static const button = BorderRadius.all(Radius.circular(14));
   static const card = BorderRadius.all(Radius.circular(16));

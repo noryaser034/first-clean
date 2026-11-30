@@ -1,5 +1,6 @@
 abstract final class AppAssets {
   static const logo = 'assets/icons/logo.svg';
+  static const phone = 'assets/icons/phone.svg';
   static const logoWhite = 'assets/icons/logo_white.svg';
 
   static const _shirt = 'assets/icons/shirt.svg';

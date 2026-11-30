@@ -12,16 +12,16 @@ class CountryCodeBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: AuthDimens.countryCodeWidth,
-      height: AppDimens.fieldHeight,
+      width: AuthDimens.countryCodeWidth - AppDimens.fieldBorderWidth,
+      height: AppDimens.fieldHeight - 2 * AppDimens.fieldBorderWidth,
+      margin: const EdgeInsets.only(left: AppDimens.fieldBorderWidth),
       alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: AppRadius.field,
-        border: Border.all(
-          color: AppColors.border,
-          width: AppDimens.fieldBorderWidth,
-        ),
+      decoration: const BoxDecoration(
+        color: AppColors.greyLight,
+        borderRadius: AppRadius.fieldInnerLeft,
+      ),
+      foregroundDecoration: const BoxDecoration(
+        border: Border(right: BorderSide(color: AppColors.border)),
       ),
       child: Text(
         PhoneNumber.countryCode,

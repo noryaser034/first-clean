@@ -17,7 +17,7 @@ class RegisterPasswordFields extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      spacing: AuthDimens.registerFieldGap,
+      spacing: AuthDimens.fieldGap,
       children: [
         PasswordField(
           label: AuthStrings.password,
