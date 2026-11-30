@@ -1,6 +1,8 @@
+import 'package:first_clean/core/config/app_assets.dart';
 import 'package:first_clean/core/config/app_strings.dart';
 import 'package:first_clean/core/theme/app_dimens.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class PasswordVisibilityButton extends StatelessWidget {
   const PasswordVisibilityButton({
@@ -19,8 +21,10 @@ class PasswordVisibilityButton extends StatelessWidget {
       padding: EdgeInsets.zero,
       iconSize: AppDimens.icon,
       tooltip: isObscured ? AppStrings.showPassword : AppStrings.hidePassword,
-      icon: Icon(
-        isObscured ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+      icon: SvgPicture.asset(
+        isObscured ? AppAssets.eye : AppAssets.eyeOff,
+        width: AppDimens.icon,
+        height: AppDimens.icon,
       ),
     );
   }
