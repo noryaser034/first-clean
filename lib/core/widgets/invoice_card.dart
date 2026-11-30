@@ -12,12 +12,14 @@ class InvoiceCard extends StatelessWidget {
     required this.subTotal,
     required this.discount,
     required this.total,
+    this.discountText,
     super.key,
   });
 
   final num subTotal;
   final num discount;
   final num total;
+  final String? discountText;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +37,7 @@ class InvoiceCard extends StatelessWidget {
           const SizedBox(height: AppDimens.s4),
           InvoiceRow(
             label: AppStrings.couponDiscount,
-            value: MoneyFormatter.discount(discount),
+            value: discountText ?? MoneyFormatter.discount(discount),
             valueColor: AppColors.success,
           ),
           const SizedBox(height: AppDimens.s8),

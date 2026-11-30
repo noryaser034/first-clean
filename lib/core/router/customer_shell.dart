@@ -6,16 +6,20 @@ import 'package:go_router/go_router.dart';
 class CustomerShell extends StatelessWidget {
   const CustomerShell({required this.shell, super.key});
 
+  static const _cartTab = 2;
+
   final StatefulNavigationShell shell;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: shell,
-      bottomNavigationBar: CustomerBottomNav(
-        currentIndex: shell.currentIndex,
-        onSelected: shell.selectTab,
-      ),
+      bottomNavigationBar: shell.currentIndex == _cartTab
+          ? null
+          : CustomerBottomNav(
+              currentIndex: shell.currentIndex,
+              onSelected: shell.selectTab,
+            ),
     );
   }
 }

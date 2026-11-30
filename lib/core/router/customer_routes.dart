@@ -4,7 +4,9 @@ import 'package:first_clean/core/router/fade_page.dart';
 import 'package:first_clean/core/router/navigator_keys.dart';
 import 'package:first_clean/core/router/placeholder_route.dart';
 import 'package:first_clean/core/router/routes.dart';
+import 'package:first_clean/features/addresses/presentation/pages/new_address_page.dart';
 import 'package:first_clean/features/auth/presentation/widgets/session_logout_button.dart';
+import 'package:first_clean/features/cart/presentation/pages/cart_page.dart';
 import 'package:first_clean/features/catalog/presentation/pages/home_page.dart';
 import 'package:first_clean/features/catalog/presentation/pages/item_page.dart';
 import 'package:go_router/go_router.dart';
@@ -42,27 +44,21 @@ final _orders = placeholderRoute(
   routes: [placeholderRoute(Routes.orderPath, AppStrings.orderDetails)],
 );
 
-final _cart = placeholderRoute(
-  Routes.cart,
-  AppStrings.cart,
-  routes: [
-    placeholderRoute(
-      Routes.cartNewAddressPath,
-      AppStrings.newAddress,
-      fullScreen: true,
-    ),
-  ],
+final _cart = GoRoute(
+  path: Routes.cart,
+  builder: (_, _) => const CartPage(),
+  routes: [_newAddress(Routes.cartNewAddressPath)],
 );
 
 final _profile = placeholderRoute(
   Routes.profile,
   AppStrings.profile,
   footer: const SessionLogoutButton(),
-  routes: [
-    placeholderRoute(
-      Routes.profileNewAddressPath,
-      AppStrings.newAddress,
-      fullScreen: true,
-    ),
-  ],
+  routes: [_newAddress(Routes.profileNewAddressPath)],
+);
+
+GoRoute _newAddress(String path) => GoRoute(
+  path: path,
+  parentNavigatorKey: NavigatorKeys.root,
+  builder: (_, _) => const NewAddressPage(),
 );

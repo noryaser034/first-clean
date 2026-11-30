@@ -17,6 +17,20 @@ import 'package:first_clean/core/network/refresh_interceptor.dart' as _i226;
 import 'package:first_clean/core/network/session_refresher.dart' as _i571;
 import 'package:first_clean/core/session/session_expiry.dart' as _i988;
 import 'package:first_clean/core/session/session_storage.dart' as _i453;
+import 'package:first_clean/features/addresses/data/datasources/addresses_remote_data_source.dart'
+    as _i776;
+import 'package:first_clean/features/addresses/data/repositories/addresses_repository_impl.dart'
+    as _i225;
+import 'package:first_clean/features/addresses/domain/repositories/addresses_repository.dart'
+    as _i96;
+import 'package:first_clean/features/addresses/domain/usecases/create_address.dart'
+    as _i867;
+import 'package:first_clean/features/addresses/domain/usecases/get_my_addresses.dart'
+    as _i301;
+import 'package:first_clean/features/addresses/presentation/cubits/addresses_cubit.dart'
+    as _i334;
+import 'package:first_clean/features/addresses/presentation/cubits/new_address_cubit.dart'
+    as _i386;
 import 'package:first_clean/features/auth/data/datasources/auth_remote_data_source.dart'
     as _i458;
 import 'package:first_clean/features/auth/data/repositories/auth_repository_impl.dart'
@@ -35,6 +49,8 @@ import 'package:first_clean/features/auth/presentation/cubits/session_cubit.dart
     as _i585;
 import 'package:first_clean/features/cart/presentation/cubits/cart_cubit.dart'
     as _i107;
+import 'package:first_clean/features/cart/presentation/cubits/checkout_cubit.dart'
+    as _i87;
 import 'package:first_clean/features/catalog/data/datasources/catalog_remote_data_source.dart'
     as _i242;
 import 'package:first_clean/features/catalog/data/repositories/catalog_repository_impl.dart'
@@ -51,6 +67,18 @@ import 'package:first_clean/features/catalog/presentation/cubits/home_cubit.dart
     as _i228;
 import 'package:first_clean/features/catalog/presentation/cubits/item_selection_cubit.dart'
     as _i67;
+import 'package:first_clean/features/orders/data/datasources/orders_remote_data_source.dart'
+    as _i393;
+import 'package:first_clean/features/orders/data/repositories/orders_repository_impl.dart'
+    as _i914;
+import 'package:first_clean/features/orders/domain/repositories/orders_repository.dart'
+    as _i1030;
+import 'package:first_clean/features/orders/domain/usecases/get_order_details.dart'
+    as _i116;
+import 'package:first_clean/features/orders/domain/usecases/place_order.dart'
+    as _i338;
+import 'package:first_clean/features/orders/presentation/cubits/order_details_cubit.dart'
+    as _i510;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart' as _i558;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:go_router/go_router.dart' as _i583;
@@ -115,14 +143,52 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i226.RefreshInterceptor>(),
       ),
     );
+    gh.lazySingleton<_i776.AddressesRemoteDataSource>(
+      () => _i776.AddressesRemoteDataSource(gh<_i361.Dio>()),
+    );
     gh.lazySingleton<_i458.AuthRemoteDataSource>(
       () => _i458.AuthRemoteDataSource(gh<_i361.Dio>()),
+    );
+    gh.lazySingleton<_i393.OrdersRemoteDataSource>(
+      () => _i393.OrdersRemoteDataSource(gh<_i361.Dio>()),
+    );
+    gh.lazySingleton<_i96.AddressesRepository>(
+      () =>
+          _i225.AddressesRepositoryImpl(gh<_i776.AddressesRemoteDataSource>()),
     );
     gh.lazySingleton<_i517.AuthRepository>(
       () => _i202.AuthRepositoryImpl(
         gh<_i458.AuthRemoteDataSource>(),
         gh<_i453.SessionStorage>(),
       ),
+    );
+    gh.lazySingleton<_i1030.OrdersRepository>(
+      () => _i914.OrdersRepositoryImpl(gh<_i393.OrdersRemoteDataSource>()),
+    );
+    gh.factory<_i116.GetOrderDetails>(
+      () => _i116.GetOrderDetails(gh<_i1030.OrdersRepository>()),
+    );
+    gh.factory<_i338.PlaceOrder>(
+      () => _i338.PlaceOrder(gh<_i1030.OrdersRepository>()),
+    );
+    gh.factory<_i867.CreateAddress>(
+      () => _i867.CreateAddress(gh<_i96.AddressesRepository>()),
+    );
+    gh.factory<_i301.GetMyAddresses>(
+      () => _i301.GetMyAddresses(gh<_i96.AddressesRepository>()),
+    );
+    gh.factoryParam<_i510.OrderDetailsCubit, int, dynamic>(
+      (_orderId, _) =>
+          _i510.OrderDetailsCubit(gh<_i116.GetOrderDetails>(), _orderId),
+    );
+    gh.factory<_i386.NewAddressCubit>(
+      () => _i386.NewAddressCubit(gh<_i867.CreateAddress>()),
+    );
+    gh.factory<_i87.CheckoutCubit>(
+      () => _i87.CheckoutCubit(gh<_i338.PlaceOrder>()),
+    );
+    gh.factory<_i334.AddressesCubit>(
+      () => _i334.AddressesCubit(gh<_i301.GetMyAddresses>()),
     );
     gh.factory<_i500.Login>(() => _i500.Login(gh<_i517.AuthRepository>()));
     gh.factory<_i540.Logout>(() => _i540.Logout(gh<_i517.AuthRepository>()));

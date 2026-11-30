@@ -16,7 +16,7 @@ class KitFields extends StatelessWidget {
         AppTextField(
           label: KitStrings.phone,
           hint: KitStrings.phoneValue,
-          trailingIcon: Icons.phone_iphone_rounded,
+          trailing: Icon(Icons.phone_iphone_rounded),
           isLatin: true,
           keyboardType: TextInputType.phone,
         ),

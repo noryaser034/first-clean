@@ -22,7 +22,6 @@ const _customerTitles = {
   Routes.cart: 'السلة',
   '/cart/address/new': 'عنوان جديد',
   '/profile/addresses/new': 'عنوان جديد',
-  '/order-success/104': 'طلبك اتسجّل بنجاح',
   Routes.orders: 'طلباتي',
   '/orders/104': 'تفاصيل الطلب',
   Routes.profile: 'حسابي',

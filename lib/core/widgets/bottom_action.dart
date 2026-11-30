@@ -1,0 +1,37 @@
+import 'dart:math';
+
+import 'package:first_clean/core/theme/app_dimens.dart';
+import 'package:flutter/widgets.dart';
+
+class BottomAction extends StatelessWidget {
+  const BottomAction({required this.action, required this.child, super.key});
+
+  final Widget action;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final inset = MediaQuery.viewPaddingOf(context).bottom;
+    return Column(
+      children: [
+        Expanded(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppDimens.screenPadding,
+            ),
+            child: child,
+          ),
+        ),
+        Padding(
+          padding: EdgeInsets.fromLTRB(
+            AppDimens.screenPadding,
+            AppDimens.s8,
+            AppDimens.screenPadding,
+            max(AppDimens.actionBottom, inset + AppDimens.s12),
+          ),
+          child: action,
+        ),
+      ],
+    );
+  }
+}

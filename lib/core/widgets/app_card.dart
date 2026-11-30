@@ -7,15 +7,21 @@ class AppCard extends StatelessWidget {
   const AppCard({
     required this.child,
     this.padding = const EdgeInsets.all(AppDimens.cardPadding),
+    this.borderRadius = AppRadius.card,
+    this.selectedBorderWidth = AppDimens.selectedBorderWidth,
     this.isSelected = false,
     this.onTap,
+    this.onLongPress,
     super.key,
   });
 
   final Widget child;
   final EdgeInsetsGeometry padding;
+  final BorderRadius borderRadius;
+  final double selectedBorderWidth;
   final bool isSelected;
   final VoidCallback? onTap;
+  final VoidCallback? onLongPress;
 
   @override
   Widget build(BuildContext context) {
@@ -23,16 +29,15 @@ class AppCard extends StatelessWidget {
       color: isSelected ? AppColors.primaryLight : AppColors.surface,
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
-        borderRadius: AppRadius.card,
+        borderRadius: borderRadius,
         side: BorderSide(
           color: isSelected ? AppColors.primary : AppColors.border,
-          width: isSelected
-              ? AppDimens.selectedBorderWidth
-              : AppDimens.borderWidth,
+          width: isSelected ? selectedBorderWidth : AppDimens.borderWidth,
         ),
       ),
       child: InkWell(
         onTap: onTap,
+        onLongPress: onLongPress,
         child: Padding(padding: padding, child: child),
       ),
     );

@@ -7,6 +7,10 @@ abstract final class AppAssets {
   static const cart = 'assets/icons/cart.svg';
   static const search = 'assets/icons/search.svg';
   static const clock = 'assets/icons/clock.svg';
+  static const ticket = 'assets/icons/ticket.svg';
+  static const calendar = 'assets/icons/calendar.svg';
+  static const location = 'assets/icons/location.svg';
+  static const check = 'assets/icons/check.svg';
   static const logoWhite = 'assets/icons/logo_white.svg';
 
   static const _shirt = 'assets/icons/shirt.svg';

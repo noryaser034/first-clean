@@ -1,4 +1,6 @@
 import 'package:first_clean/core/di/injection.dart';
+import 'package:first_clean/features/addresses/presentation/cubits/addresses_cubit.dart';
+import 'package:first_clean/features/addresses/presentation/widgets/addresses_session_guard.dart';
 import 'package:first_clean/features/auth/presentation/cubits/session_cubit.dart';
 import 'package:first_clean/features/cart/presentation/cubits/cart_cubit.dart';
 import 'package:first_clean/features/cart/presentation/widgets/cart_session_guard.dart';
@@ -18,8 +20,9 @@ class AppProviders extends StatelessWidget {
         BlocProvider.value(value: getIt<SessionCubit>()),
         BlocProvider(create: (_) => getIt<CatalogCubit>()..load()),
         BlocProvider(create: (_) => getIt<CartCubit>()),
+        BlocProvider(create: (_) => getIt<AddressesCubit>()),
       ],
-      child: CartSessionGuard(child: child),
+      child: CartSessionGuard(child: AddressesSessionGuard(child: child)),
     );
   }
 }

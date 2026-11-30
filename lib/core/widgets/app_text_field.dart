@@ -1,4 +1,3 @@
-import 'package:first_clean/core/theme/app_dimens.dart';
 import 'package:first_clean/core/theme/app_text_styles.dart';
 import 'package:first_clean/core/widgets/field_hint.dart';
 import 'package:first_clean/core/widgets/field_label.dart';
@@ -9,7 +8,7 @@ class AppTextField extends StatelessWidget {
     required this.label,
     this.controller,
     this.hint,
-    this.trailingIcon,
+    this.trailing,
     this.keyboardType,
     this.textInputAction,
     this.validator,
@@ -22,7 +21,7 @@ class AppTextField extends StatelessWidget {
   final String label;
   final TextEditingController? controller;
   final String? hint;
-  final IconData? trailingIcon;
+  final Widget? trailing;
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
   final FormFieldValidator<String>? validator;
@@ -32,7 +31,6 @@ class AppTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final icon = trailingIcon;
     return FieldLabel(
       label: label,
       child: TextFormField(
@@ -47,7 +45,7 @@ class AppTextField extends StatelessWidget {
         style: AppTextStyles.body,
         decoration: InputDecoration(
           hint: FieldHint.maybe(hint),
-          suffixIcon: icon == null ? null : Icon(icon, size: AppDimens.icon),
+          suffixIcon: trailing,
         ),
       ),
     );

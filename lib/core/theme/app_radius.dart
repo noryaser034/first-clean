@@ -14,6 +14,8 @@ abstract final class AppRadius {
   static const badge = BorderRadius.all(Radius.circular(12));
   static const button = BorderRadius.all(Radius.circular(14));
   static const card = BorderRadius.all(Radius.circular(16));
+  static const addressCard = BorderRadius.all(Radius.circular(14));
+  static const addressHero = BorderRadius.all(Radius.circular(18));
   static const banner = BorderRadius.all(Radius.circular(20));
   static const hero = BorderRadius.all(Radius.circular(24));
   static const searchField = BorderRadius.all(Radius.circular(14));

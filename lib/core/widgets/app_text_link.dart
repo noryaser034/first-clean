@@ -8,20 +8,22 @@ class AppTextLink extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.style,
+    this.color = AppColors.primary,
     super.key,
   });
 
   final String label;
   final VoidCallback? onPressed;
   final TextStyle? style;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
     return TextButton(
       onPressed: onPressed,
       style: TextButton.styleFrom(
-        foregroundColor: AppColors.primary,
-        disabledForegroundColor: AppColors.primary,
+        foregroundColor: color,
+        disabledForegroundColor: color,
         textStyle: style ?? AppTextStyles.bodySmallStrong,
         padding: EdgeInsets.zero,
         minimumSize: const Size(0, AppDimens.touchTarget),

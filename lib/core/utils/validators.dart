@@ -6,19 +6,19 @@ abstract final class Validators {
   static const _minPasswordLength = 8;
 
   static String? firstName(String? value) =>
-      _required(value, ValidationStrings.requiredFirstName);
+      filled(value, ValidationStrings.requiredFirstName);
 
   static String? lastName(String? value) =>
-      _required(value, ValidationStrings.requiredLastName);
+      filled(value, ValidationStrings.requiredLastName);
 
   static String? phone(String? value) =>
-      _required(value, ValidationStrings.requiredPhone) ??
+      filled(value, ValidationStrings.requiredPhone) ??
       (PhoneNumber.toLocal(value!) == null
           ? ValidationStrings.invalidPhone
           : null);
 
   static String? email(String? value) =>
-      _required(value, ValidationStrings.requiredEmail) ??
+      filled(value, ValidationStrings.requiredEmail) ??
       (LoginId.isEmail(value!) ? null : ValidationStrings.invalidEmail);
 
   static String? password(String? value) => value == null || value.isEmpty
@@ -41,6 +41,6 @@ abstract final class Validators {
   static String? terms(bool? accepted) =>
       accepted ?? false ? null : ValidationStrings.requiredTerms;
 
-  static String? _required(String? value, String message) =>
+  static String? filled(String? value, String message) =>
       value == null || value.trim().isEmpty ? message : null;
 }

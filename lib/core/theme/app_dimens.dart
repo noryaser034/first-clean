@@ -35,6 +35,7 @@ abstract final class AppDimens {
   static const fieldIconExtent = 48.0;
   static const buttonHeight = 56.0;
   static const buttonHeightDense = 54.0;
+  static const actionBottom = 36.0;
   static const logoutHeight = 46.0;
   static const badgeHeight = 24.0;
   static const tagHeight = 22.0;
