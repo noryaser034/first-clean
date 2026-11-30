@@ -20,6 +20,8 @@ class SectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final action = actionLabel;
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.baseline,
+      textBaseline: TextBaseline.alphabetic,
       children: [
         Expanded(
           child: Text(

@@ -7,12 +7,27 @@ abstract final class TokenClaims {
     'http://schemas.microsoft.com/ws/2008/06/identity/claims/role',
   ];
 
+  static const _firstNameClaims = [
+    'given_name',
+    'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/givenname',
+  ];
+
   static UserRole? role(String token) {
     final claims = JwtDecoder.tryDecode(token);
     if (claims == null) return null;
     return _roleClaims
         .map((claim) => UserRole.fromApi(_firstValue(claims[claim])))
         .nonNulls
+        .firstOrNull;
+  }
+
+  static String? firstName(String token) {
+    final claims = JwtDecoder.tryDecode(token);
+    if (claims == null) return null;
+    return _firstNameClaims
+        .map((claim) => _firstValue(claims[claim])?.trim())
+        .nonNulls
+        .where((name) => name.isNotEmpty)
         .firstOrNull;
   }
 

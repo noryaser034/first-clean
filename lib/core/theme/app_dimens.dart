@@ -20,6 +20,8 @@ abstract final class AppDimens {
   static const borderWidth = 1.0;
   static const fieldBorderWidth = 1.2;
   static const focusedBorderWidth = 1.5;
+  static const selectedBorderWidth = 1.8;
+  static const highlightBorderWidth = 2.0;
   static const radioBorderWidth = 2.0;
 
   static const touchTarget = 48.0;
@@ -27,6 +29,7 @@ abstract final class AppDimens {
   static const labelGap = 5.0;
   static const fieldHeight = 46.0;
   static const fieldVerticalPadding = 11.75;
+  static const searchVerticalPadding = 12.75;
   static const fieldHorizontalPadding = 11.0;
   static const fieldCaretMargin = 4.0;
   static const fieldIconExtent = 48.0;
@@ -43,6 +46,8 @@ abstract final class AppDimens {
   static const stepperWidth = 104.0;
   static const stepperHeight = 36.0;
   static const radioSize = 22.0;
+  static const radioCardStart = 15.0;
+  static const radioCardGap = 9.0;
   static const radioDot = 11.0;
   static const menuRowHeight = 48.0;
   static const statsCardHeight = 82.0;

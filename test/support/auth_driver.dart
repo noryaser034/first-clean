@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'catalog_fixtures.dart';
 import 'fake_adapter.dart';
 import 'fake_token.dart';
 
@@ -20,6 +21,7 @@ FakeAdapter configureFakeBackend() {
     AuthApi.registerPath: (status: 200, body: {'isSuccess': true}),
   });
   getIt<Dio>().httpClientAdapter = adapter;
+  useCatalog();
   return adapter;
 }
 

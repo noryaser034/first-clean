@@ -10,6 +10,9 @@ abstract final class AppSnackBar {
   static void success(BuildContext context, String message) =>
       _show(context, message, AppColors.success);
 
+  static void dismiss(BuildContext context) =>
+      ScaffoldMessenger.of(context).removeCurrentSnackBar();
+
   static void _show(BuildContext context, String message, Color color) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()

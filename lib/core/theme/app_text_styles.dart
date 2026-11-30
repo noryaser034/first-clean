@@ -16,6 +16,7 @@ abstract final class AppTextStyles {
   static final h1Large = _bold(26);
   static final h1 = _bold(24);
   static final h2 = _bold(22);
+  static final totalAmount = _bold(22).copyWith(height: 1.2);
   static final stat = _bold(20);
   static final profileName = _bold(19);
   static final h3 = _bold(18);

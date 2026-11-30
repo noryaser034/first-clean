@@ -1,9 +1,12 @@
 import 'package:first_clean/core/config/app_strings.dart';
 import 'package:first_clean/core/router/customer_shell.dart';
 import 'package:first_clean/core/router/fade_page.dart';
+import 'package:first_clean/core/router/navigator_keys.dart';
 import 'package:first_clean/core/router/placeholder_route.dart';
 import 'package:first_clean/core/router/routes.dart';
 import 'package:first_clean/features/auth/presentation/widgets/session_logout_button.dart';
+import 'package:first_clean/features/catalog/presentation/pages/home_page.dart';
+import 'package:first_clean/features/catalog/presentation/pages/item_page.dart';
 import 'package:go_router/go_router.dart';
 
 final customerShellRoute = StatefulShellRoute.indexedStack(
@@ -19,14 +22,16 @@ final customerShellRoute = StatefulShellRoute.indexedStack(
   ],
 );
 
-final _home = placeholderRoute(
-  Routes.home,
-  AppStrings.home,
+final _home = GoRoute(
+  path: Routes.home,
+  builder: (_, _) => const HomePage(),
   routes: [
-    placeholderRoute(
-      Routes.itemPath,
-      AppStrings.itemServices,
-      fullScreen: true,
+    GoRoute(
+      path: Routes.itemPath,
+      parentNavigatorKey: NavigatorKeys.root,
+      builder: (_, state) => ItemPage(
+        itemId: int.tryParse(state.pathParameters[Routes.itemIdParam] ?? ''),
+      ),
     ),
   ],
 );

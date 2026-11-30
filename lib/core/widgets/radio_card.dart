@@ -30,14 +30,16 @@ class RadioCard extends StatelessWidget {
     return AppCard(
       isSelected: isSelected,
       onTap: onTap,
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppDimens.s14,
-        vertical: AppDimens.s12,
+      padding: EdgeInsetsDirectional.fromSTEB(
+        AppDimens.radioCardStart,
+        AppDimens.s10,
+        trailing == null ? AppDimens.s14 : AppDimens.s20,
+        AppDimens.s10,
       ),
       child: Row(
         children: [
           RadioMark(isSelected: isSelected),
-          const SizedBox(width: AppDimens.s10),
+          const SizedBox(width: AppDimens.radioCardGap),
           Expanded(
             child: TitleSubtitle(
               title: title,

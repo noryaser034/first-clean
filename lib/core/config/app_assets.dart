@@ -4,6 +4,9 @@ abstract final class AppAssets {
   static const lock = 'assets/icons/lock.svg';
   static const eye = 'assets/icons/eye.svg';
   static const eyeOff = 'assets/icons/eye_off.svg';
+  static const cart = 'assets/icons/cart.svg';
+  static const search = 'assets/icons/search.svg';
+  static const clock = 'assets/icons/clock.svg';
   static const logoWhite = 'assets/icons/logo_white.svg';
 
   static const _shirt = 'assets/icons/shirt.svg';

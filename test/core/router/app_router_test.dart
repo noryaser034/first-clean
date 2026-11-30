@@ -6,17 +6,19 @@ import 'package:first_clean/core/widgets/admin_bottom_nav.dart';
 import 'package:first_clean/core/widgets/customer_bottom_nav.dart';
 import 'package:first_clean/features/auth/presentation/pages/login_page.dart';
 import 'package:first_clean/features/auth/presentation/pages/register_page.dart';
+import 'package:first_clean/features/catalog/presentation/pages/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../support/catalog_fixtures.dart';
 import '../../support/fake_token.dart';
 import '../../support/stored_values.dart';
 
 const _customerTitles = {
-  Routes.home: 'الرئيسية',
-  '/home/item/1': 'اختار الخدمة',
+  '/home/item/1': 'قميص',
+  '/home/item/99': 'اختار الخدمة',
   Routes.cart: 'السلة',
   '/cart/address/new': 'عنوان جديد',
   '/profile/addresses/new': 'عنوان جديد',
@@ -38,7 +40,10 @@ const _adminTitles = {
 };
 
 void main() {
-  setUp(configureDependencies);
+  setUp(() {
+    configureDependencies();
+    useCatalog();
+  });
   tearDown(getIt.reset);
 
   Future<void> open(WidgetTester tester, [String? token]) async {
@@ -83,6 +88,7 @@ void main() {
   testWidgets('customer lands on home and cannot open admin', (tester) async {
     await open(tester, fakeToken('User'));
     final nav = find.byType(CustomerBottomNav);
+    expect(find.byType(HomePage), findsOneWidget);
     expect(nav, findsOneWidget);
     expect(Directionality.of(tester.element(nav)), TextDirection.rtl);
     await visit(tester, Routes.adminUsers);

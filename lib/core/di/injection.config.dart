@@ -33,6 +33,24 @@ import 'package:first_clean/features/auth/presentation/cubits/auth_cubit.dart'
     as _i359;
 import 'package:first_clean/features/auth/presentation/cubits/session_cubit.dart'
     as _i585;
+import 'package:first_clean/features/cart/presentation/cubits/cart_cubit.dart'
+    as _i107;
+import 'package:first_clean/features/catalog/data/datasources/catalog_remote_data_source.dart'
+    as _i242;
+import 'package:first_clean/features/catalog/data/repositories/catalog_repository_impl.dart'
+    as _i379;
+import 'package:first_clean/features/catalog/domain/entities/item.dart'
+    as _i1039;
+import 'package:first_clean/features/catalog/domain/repositories/catalog_repository.dart'
+    as _i902;
+import 'package:first_clean/features/catalog/domain/usecases/get_items.dart'
+    as _i786;
+import 'package:first_clean/features/catalog/presentation/cubits/catalog_cubit.dart'
+    as _i455;
+import 'package:first_clean/features/catalog/presentation/cubits/home_cubit.dart'
+    as _i228;
+import 'package:first_clean/features/catalog/presentation/cubits/item_selection_cubit.dart'
+    as _i67;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart' as _i558;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:go_router/go_router.dart' as _i583;
@@ -46,6 +64,8 @@ extension GetItInjectableX on _i174.GetIt {
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final registerModule = _$RegisterModule();
+    gh.factory<_i107.CartCubit>(() => _i107.CartCubit());
+    gh.factory<_i228.HomeCubit>(() => _i228.HomeCubit());
     gh.lazySingleton<_i558.FlutterSecureStorage>(
       () => registerModule.secureStorage,
     );
@@ -67,11 +87,24 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i988.SessionExpiry>(),
       ),
     );
+    gh.lazySingleton<_i242.CatalogRemoteDataSource>(
+      () =>
+          _i242.CatalogRemoteDataSource(gh<_i361.Dio>(instanceName: 'bareDio')),
+    );
+    gh.factoryParam<_i67.ItemSelectionCubit, _i1039.Item, dynamic>(
+      (item, _) => _i67.ItemSelectionCubit(item),
+    );
+    gh.lazySingleton<_i902.CatalogRepository>(
+      () => _i379.CatalogRepositoryImpl(gh<_i242.CatalogRemoteDataSource>()),
+    );
     gh.lazySingleton<_i226.RefreshInterceptor>(
       () => _i226.RefreshInterceptor(
         gh<_i571.SessionRefresher>(),
         gh<_i361.Dio>(instanceName: 'bareDio'),
       ),
+    );
+    gh.factory<_i786.GetItems>(
+      () => _i786.GetItems(gh<_i902.CatalogRepository>()),
     );
     gh.lazySingleton<_i361.Dio>(
       () => registerModule.dio(
@@ -81,6 +114,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i458.AuthRemoteDataSource>(
       () => _i458.AuthRemoteDataSource(gh<_i361.Dio>()),
+    );
+    gh.factory<_i455.CatalogCubit>(
+      () => _i455.CatalogCubit(gh<_i786.GetItems>()),
     );
     gh.lazySingleton<_i517.AuthRepository>(
       () => _i202.AuthRepositoryImpl(

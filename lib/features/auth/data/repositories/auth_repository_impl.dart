@@ -61,6 +61,11 @@ class AuthRepositoryImpl implements AuthRepository {
 
   Session? _toSession(StoredSession stored) {
     final role = TokenClaims.role(stored.accessToken);
-    return role == null ? null : Session(role: role, phone: stored.phone);
+    if (role == null) return null;
+    return Session(
+      role: role,
+      phone: stored.phone,
+      firstName: TokenClaims.firstName(stored.accessToken),
+    );
   }
 }

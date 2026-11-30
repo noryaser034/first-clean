@@ -27,7 +27,7 @@ class AppCard extends StatelessWidget {
         side: BorderSide(
           color: isSelected ? AppColors.primary : AppColors.border,
           width: isSelected
-              ? AppDimens.focusedBorderWidth
+              ? AppDimens.selectedBorderWidth
               : AppDimens.borderWidth,
         ),
       ),
