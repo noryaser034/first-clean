@@ -28,6 +28,7 @@ ios/Flutter/Generated.xcconfig
 ios/Flutter/flutter_export_environment.sh
 
 # Secrets - never commit
+test_accounts.local.md
 .env
 .env.*
 !.env.example

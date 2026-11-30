@@ -20,5 +20,6 @@ abstract final class AuthStrings {
   static const loginLink = 'سجّل دخول';
 
   static const invalidCredentials = 'رقم الموبايل أو كلمة السر غلط';
+  static const phoneTaken = 'رقم الموبايل ده عنده حساب بالفعل';
   static const accountCreated = 'حسابك اتعمل، سجّل دخولك';
 }

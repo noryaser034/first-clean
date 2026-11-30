@@ -43,6 +43,19 @@ void main() {
     expect(find.byType(RegisterPage), findsNothing);
   });
 
+  testWidgets('a taken phone never mentions the email', (tester) async {
+    adapter.replies[AuthApi.registerPath] = (
+      status: 400,
+      body: {'message': 'Email already exists'},
+    );
+    await openRegister(tester);
+    await fill(tester, registerValues);
+    await tester.tap(find.byType(AppCheckboxRow));
+    await submit(tester);
+    expect(find.text(AuthStrings.phoneTaken), findsOneWidget);
+    expect(find.textContaining('mail'), findsNothing);
+  });
+
   testWidgets('register falls back to login', (tester) async {
     adapter.replies[AuthApi.loginPath] = (status: 400, body: 'Not active');
     await openRegister(tester);

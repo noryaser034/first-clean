@@ -28,25 +28,28 @@ void main() {
   }
 
   test('login stores both tokens and the phone', () async {
-    final token = fakeToken('SuperAdmin');
-    final tokens = {'accessToken': token, 'refreshToken': 'r'};
-    final wrapped = {'isSuccess': true, 'data': tokens};
-    for (final body in [tokens, wrapped]) {
-      final adapter = FakeAdapter({
-        AuthApi.loginPath: (status: 200, body: body),
-      });
-      final result = await build(adapter).login(credentials);
-      const session = Session(role: UserRole.superAdmin, phone: _phone);
-      expect(result, const Right<Failure, Session>(session));
-      final stored = await storage.read();
-      expect(stored?.accessToken, token);
-      expect(stored?.refreshToken, 'r');
-      expect(stored?.phone, _phone);
-      expect(adapter.sent[AuthApi.loginPath], {
-        'email': _phone,
-        'passwordHash': 'secret12',
-      });
-    }
+    final token = fakeToken('SuperAdmin', name: 'نور');
+    final adapter = FakeAdapter({
+      AuthApi.loginPath: (
+        status: 200,
+        body: loginBody(token, refreshToken: 'r'),
+      ),
+    });
+    final result = await build(adapter).login(credentials);
+    const session = Session(
+      role: UserRole.superAdmin,
+      phone: _phone,
+      firstName: 'نور',
+    );
+    expect(result, const Right<Failure, Session>(session));
+    final stored = await storage.read();
+    expect(stored?.accessToken, token);
+    expect(stored?.refreshToken, 'r');
+    expect(stored?.phone, _phone);
+    expect(adapter.sent[AuthApi.loginPath], {
+      'email': '$_phone@firstclean.app',
+      'passwordHash': 'secret12',
+    });
   });
 
   test('login maps the plain text rejection', () async {
@@ -61,7 +64,7 @@ void main() {
 
   test('login rejects unusable tokens without storing them', () async {
     for (final token in [fakeToken('Driver'), 'garbage']) {
-      final reply = (status: 200, body: {'accessToken': token});
+      final reply = (status: 200, body: loginBody(token));
       final result = await build(FakeAdapter({AuthApi.loginPath: reply}))
           .login(credentials);
       expect(result.isLeft(), isTrue);

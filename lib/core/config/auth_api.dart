@@ -1,24 +1,27 @@
+import 'package:first_clean/core/session/user_role.dart';
+
 abstract final class AuthApi {
   static const loginPath = '/api/Auth/Login';
   static const registerPath = '/api/Auth/registered';
   static const refreshPath = '/api/Auth/RefreshAccessToken';
 
+  static const data = 'data';
   static const accessToken = 'accessToken';
   static const refreshToken = 'refreshToken';
-  static const role = 'role';
 
-  static const _loginPhone = 'email';
+  static const _email = 'email';
   static const _loginPassword = 'passwordHash';
-  static const _refreshPhone = 'email';
   static const _firstName = 'firstName';
   static const _lastName = 'lastName';
-  static const _registerPhone = 'phoneNumber';
-  static const _registerPassword = 'password';
+  static const _phone = 'phoneNumber';
+  static const _password = 'password';
+  static const _role = 'role';
+  static const _emailDomain = 'firstclean.app';
 
   static Map<String, String> login({
     required String phone,
     required String password,
-  }) => {_loginPhone: _phoneValue(phone), _loginPassword: password};
+  }) => {_email: _emailOf(phone), _loginPassword: password};
 
   static Map<String, String> register({
     required String firstName,
@@ -28,14 +31,16 @@ abstract final class AuthApi {
   }) => {
     _firstName: firstName,
     _lastName: lastName,
-    _registerPhone: _phoneValue(phone),
-    _registerPassword: password,
+    _phone: phone,
+    _password: password,
+    _email: _emailOf(phone),
+    _role: UserRole.user.apiName,
   };
 
   static Map<String, String> refresh({
     required String phone,
     required String token,
-  }) => {_refreshPhone: _phoneValue(phone), refreshToken: token};
+  }) => {_email: _emailOf(phone), refreshToken: token};
 
-  static String _phoneValue(String localPhone) => localPhone;
+  static String _emailOf(String localPhone) => '$localPhone@$_emailDomain';
 }

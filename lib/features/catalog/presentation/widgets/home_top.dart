@@ -1,3 +1,4 @@
+import 'package:first_clean/core/config/app_config.dart';
 import 'package:first_clean/core/config/app_strings.dart';
 import 'package:first_clean/core/theme/app_dimens.dart';
 import 'package:first_clean/core/widgets/app_search_field.dart';
@@ -22,8 +23,10 @@ class HomeTop extends StatelessWidget {
         const SizedBox(height: AppDimens.s14),
         AppSearchField(hint: CatalogStrings.searchHint, onChanged: home.search),
         const SizedBox(height: AppDimens.s16),
-        const PromoBanner(),
-        const SizedBox(height: AppDimens.s12),
+        if (AppConfig.showPromoBanner) ...const [
+          PromoBanner(),
+          SizedBox(height: AppDimens.s12),
+        ],
         SectionHeader(
           title: AppStrings.items,
           isLarge: true,

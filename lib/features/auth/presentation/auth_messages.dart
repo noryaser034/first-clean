@@ -4,6 +4,7 @@ import 'package:first_clean/features/auth/presentation/auth_strings.dart';
 abstract final class AuthMessages {
   static const _serverMessages = {
     'Invalid credentials': AuthStrings.invalidCredentials,
+    'Email already exists': AuthStrings.phoneTaken,
   };
 
   static String of(Failure failure) => switch (failure) {

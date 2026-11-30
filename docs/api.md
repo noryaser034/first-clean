@@ -581,3 +581,22 @@
 - POST /api/Admin/Orders/CreateOfflineOrder     (Admin, SuperAdmin)
 - GET  /api/Admin/Persons/GetAll                (Admin, SuperAdmin)
 - GET  /api/Admin/Persons/GetById/{personId}    (Admin, SuperAdmin)
+
+====================================================================
+Live server notes (verified 2026-11-30, these win over the text above)
+====================================================================
+- POST /api/Auth/registered: firstName, lastName, phoneNumber, password, email, role.
+  Only role "User" was accepted, "Admin" returns 400 "Invalid role".
+  A taken phone returns 400 {"message": "Email already exists"}.
+- POST /api/Auth/Login: {email, passwordHash}. Returns {isSuccess, data, errorCode, message};
+  data = personID, firstName, lastName, email, role, accessToken, refreshToken.
+  Wrong login returns 400 text/plain "Invalid credentials".
+- POST /api/Auth/RefreshAccessToken: {email, refreshToken}. data = accessToken, refreshToken (rotated).
+- JWT: first name in http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name,
+  role in http://schemas.microsoft.com/ws/2008/06/identity/claims/role.
+- The app builds the email from the phone: 01XXXXXXXXX@firstclean.app.
+- Addresses/Create: landmark must be "" when empty, null returns 400 (validation errors).
+- Orders/Create: couponCode must be "" when empty, null returns 400 (validation errors).
+- Orders/Create: itemServiceID 0 returns 400 "Invalid item", IDs 1 and 2 work.
+- statusName is Arabic on the customer endpoints (statusID 1 = "جاري الاستلام").
+- Validation errors are problem+json with "errors" and no "message". A 401 has an empty body.

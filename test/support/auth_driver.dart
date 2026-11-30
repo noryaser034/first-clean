@@ -17,7 +17,7 @@ FakeAdapter configureFakeBackend() {
   FlutterSecureStorage.setMockInitialValues({});
   configureDependencies();
   final adapter = FakeAdapter({
-    AuthApi.loginPath: (status: 200, body: {'accessToken': fakeToken('User')}),
+    AuthApi.loginPath: (status: 200, body: loginBody(fakeToken('User'))),
     AuthApi.registerPath: (status: 200, body: {'isSuccess': true}),
   });
   getIt<Dio>().httpClientAdapter = adapter;

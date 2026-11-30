@@ -9,8 +9,9 @@ abstract class AuthTokens with _$AuthTokens {
       _AuthTokens;
 
   factory AuthTokens.fromBody(Object? body) => switch (body) {
-    {'data': final Map<String, dynamic> data} => AuthTokens._fromMap(data),
-    final Map<String, dynamic> tokens => AuthTokens._fromMap(tokens),
+    {AuthApi.data: final Map<String, dynamic> data} => AuthTokens._fromMap(
+      data,
+    ),
     _ => throw const FormatException(),
   };
 

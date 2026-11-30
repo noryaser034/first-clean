@@ -8,8 +8,8 @@ abstract final class TokenClaims {
   ];
 
   static const _firstNameClaims = [
-    'given_name',
-    'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/givenname',
+    'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name',
+    'name',
   ];
 
   static UserRole? role(String token) {

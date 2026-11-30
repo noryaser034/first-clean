@@ -2,8 +2,6 @@ import 'package:dio/dio.dart';
 import 'package:first_clean/core/config/auth_api.dart';
 import 'package:first_clean/core/network/envelope.dart';
 import 'package:first_clean/core/session/auth_tokens.dart';
-import 'package:first_clean/core/session/user_role.dart';
-import 'package:first_clean/features/auth/data/role_rejection.dart';
 import 'package:first_clean/features/auth/domain/entities/credentials.dart';
 import 'package:first_clean/features/auth/domain/entities/registration.dart';
 import 'package:injectable/injectable.dart';
@@ -22,21 +20,15 @@ class AuthRemoteDataSource {
     return AuthTokens.fromBody(body);
   }
 
-  Future<void> register(Registration registration) async {
-    final json = AuthApi.register(
+  Future<void> register(Registration registration) => _post(
+    AuthApi.registerPath,
+    AuthApi.register(
       firstName: registration.firstName,
       lastName: registration.lastName,
       phone: registration.phone,
       password: registration.password,
-    );
-    try {
-      await _post(AuthApi.registerPath, json);
-    } on DioException catch (error) {
-      if (!RoleRejection.matches(error)) rethrow;
-      json[AuthApi.role] = UserRole.user.apiName;
-      await _post(AuthApi.registerPath, json);
-    }
-  }
+    ),
+  );
 
   Future<Object?> _post(String path, Map<String, String> json) async {
     final response = await _dio.post<Object?>(path, data: json);

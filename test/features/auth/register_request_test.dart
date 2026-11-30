@@ -13,6 +13,8 @@ const _body = {
   'lastName': 'علي',
   'phoneNumber': '01012345678',
   'password': 'secret12',
+  'email': '01012345678@firstclean.app',
+  'role': 'User',
 };
 
 void main() {
@@ -29,37 +31,20 @@ void main() {
     );
   }
 
-  test('sends no role and no email', () async {
+  test('sends the generated email and the User role', () async {
     await build((_) => (status: 200, body: {'isSuccess': true}))
         .register(registration);
     expect(sent, [_body]);
   });
 
-  test('sends User only after the server asks for a role', () async {
-    final required = {
-      'errors': {
-        'Role': ['The Role field is required.'],
-      },
-    };
-    await build(
-      (body) => body.containsKey('role')
-          ? (status: 200, body: {'isSuccess': true})
-          : (status: 400, body: required),
-    ).register(registration);
-    expect(sent, [
-      _body,
-      {..._body, 'role': 'User'},
-    ]);
-  });
-
   test('other rejections are not retried', () async {
     final source = build(
-      (_) => (status: 400, body: {'message': 'Phone exists'}),
+      (_) => (status: 400, body: {'message': 'Email already exists'}),
     );
     final result = await guard(() => source.register(registration));
     expect(
       result.getLeft().toNullable(),
-      const Failure.api(serverMessage: 'Phone exists'),
+      const Failure.api(serverMessage: 'Email already exists'),
     );
     expect(sent, hasLength(1));
   });

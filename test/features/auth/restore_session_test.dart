@@ -35,6 +35,13 @@ void main() {
     );
   });
 
+  test('reads the first name', () async {
+    final restored = await restore(
+      storedValues(fakeToken('User', name: 'محمد')),
+    );
+    expect(restored?.firstName, 'محمد');
+  });
+
   test('an expired token survives only with a refresh token', () async {
     final token = fakeToken('User', lifetime: expired);
     expect(await restore(storedValues(token)), session(UserRole.user));

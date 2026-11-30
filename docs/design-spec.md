@@ -33,7 +33,7 @@ Every screen has a reference image in `docs/screens/`. The full board is `docs/f
 | Ironing | قيد الكي | purple | purpleLight |
 | Ready | جاهز | warning | warningLight |
 | Delivered | تم التسليم | success | successLight |
-Unknown names: show the English name with textMuted / greyLight.
+Unknown names: show the name as sent with textMuted / greyLight. The live server sends some names in Arabic already.
 
 Roles: `User` → عميل (primary / primaryLight) · `Admin` → أدمن (purple / purpleLight) · `SuperAdmin` → سوبر أدمن (warning / warningLight).
 
@@ -117,7 +117,7 @@ Redirect logic: no token → `/login` · role User → `/home` · role Admin/Sup
 | 20 | Admin profile | `/admin/profile` (tab 5) | 20-admin-profile | counts from GetAll |
 
 ## Screen behaviour
-- **Home**: greeting with first name, cart icon with count badge, search filters items locally, promo banner, 3-column item grid (icon tile, name, "من {min price} ج"). Tap → item page.
+- **Home**: greeting with first name, cart icon with count badge, search filters items locally, promo banner (hidden until `AppConfig.showPromoBanner` is true), 3-column item grid (icon tile, name, "من {min price} ج"). Tap → item page.
 - **Item page**: big icon hero, services as selectable cards (radio, name, "جاهز خلال {days}", price), quantity stepper (min 1), bottom panel with total + longest duration + "أضف للسلة". Cart key = `itemServiceID`.
 - **Cart**: cart lines (icon, name, "{service} · {qty} × {price} ج", line total, swipe or long-press to remove), address radio cards from GetMyAddresses + "عنوان جديد" link, coupon field with apply/cancel states, estimate invoice, "تأكيد الطلب". On success clear cart and go to success with the server totals. Show API 400 messages in Arabic: Address not found / One or more items are not available / Invalid or expired coupon.
 - **Add address**: area, street, building + apartment (half-width pair), phone, landmark (optional). After create → refetch addresses and select the newest.
@@ -138,11 +138,12 @@ Redirect logic: no token → `/login` · role User → `/home` · role Admin/Sup
 - Register = first name, last name, phone number, password (+ confirm). **No email. No OTP**
 - Login = phone number + password. Phone field has a fixed `+20` prefix box; send the number as the backend expects (confirm format with backend)
 - No forgot-password screen for now
-- Swagger today still uses email (`POST /api/Auth/Login` {email, passwordHash}, `POST /api/Auth/registered` with email and role, `RefreshAccessToken` {email, refreshToken}). The backend is changing these to phone. Keep all field names in one data model + endpoints file so the switch is a one-file change
-- The app never sends `role` on register (or always sends `User` if the backend still requires it)
+- The backend stays email based. `auth_api.dart` builds the internal email `<01XXXXXXXXX>@firstclean.app` for register, login and refresh. The user never sees it
+- The app always sends role `User` on register
 
 ## Known API gaps (build UI, keep action disabled, report them)
-- Auth by phone is pending on the backend (see above)
+- The server rejects `Admin` registration, so admin accounts must be created on the backend
+- `itemServiceID` 0 is rejected by Orders/Create ("Invalid item")
 - No coupons list endpoint
 - No profile update / change password endpoints
 - No endpoint for offline customer info (only `customerID`)

@@ -24,7 +24,7 @@ void main() {
     expect(refreshes, 1);
     expect(expirations, 0);
     expect(adapter.sent[AuthApi.refreshPath], {
-      'email': '01012345678',
+      'email': '01012345678@firstclean.app',
       'refreshToken': 'refresh-1',
     });
     final stored = await storage.read();

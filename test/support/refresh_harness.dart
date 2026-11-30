@@ -12,7 +12,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'fake_adapter.dart';
 import 'stored_values.dart';
 
-const renewed = {'accessToken': 'new', 'refreshToken': 'refresh-2'};
+const renewed = {
+  'isSuccess': true,
+  'data': {'accessToken': 'new', 'refreshToken': 'refresh-2'},
+};
 
 late int expirations;
 late int refreshes;
