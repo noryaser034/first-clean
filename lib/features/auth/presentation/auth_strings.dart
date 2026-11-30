@@ -12,6 +12,8 @@ abstract final class AuthStrings {
   static const lastName = 'الاسم الأخير';
   static const phone = 'رقم الموبايل';
   static const email = 'البريد الإلكتروني';
+  static const useEmail = 'الدخول بالبريد الإلكتروني';
+  static const usePhone = 'الدخول برقم الموبايل';
   static const password = 'كلمة السر';
   static const confirmPassword = 'تأكيد كلمة السر';
   static const passwordHint = 'اكتب كلمة السر';

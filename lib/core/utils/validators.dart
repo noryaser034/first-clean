@@ -17,11 +17,9 @@ abstract final class Validators {
           ? ValidationStrings.invalidPhone
           : null);
 
-  static String? login(String? value) =>
-      _required(value, ValidationStrings.requiredPhone) ??
-      (LoginId.normalize(value!) == null
-          ? ValidationStrings.invalidPhone
-          : null);
+  static String? email(String? value) =>
+      _required(value, ValidationStrings.requiredEmail) ??
+      (LoginId.isEmail(value!) ? null : ValidationStrings.invalidEmail);
 
   static String? password(String? value) => value == null || value.isEmpty
       ? ValidationStrings.requiredPassword

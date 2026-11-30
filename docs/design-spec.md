@@ -140,7 +140,7 @@ Redirect logic: no token → `/login` · role User → `/home` · role Admin/Sup
 - No forgot-password screen for now
 - The backend stays email based. `auth_api.dart` builds the internal email `<01XXXXXXXXX>@firstclean.invalid` for register, login and refresh. The user never sees it
 - The app always sends role `User` on register
-- Login also accepts an email: any "@" or letter hides the +20 box and the text is sent as the email as-is
+- Login defaults to the phone keypad. The link under the field (13/700 primary) toggles email mode: email keyboard, mail icon, no +20 box, text sent as the email as-is. Any "@" or letter switches to email mode automatically. Toggling clears the field
 
 ## Known API gaps (build UI, keep action disabled, report them)
 - The server rejects `Admin` registration, so admin accounts must be created on the backend

@@ -17,18 +17,16 @@ void main() {
   setUp(() => adapter = configureFakeBackend());
   tearDown(getIt.reset);
 
-  testWidgets('typing an email hides the country code', (tester) async {
+  testWidgets('pasting an email switches the mode', (tester) async {
     await open(tester);
-    final field = find.byType(TextFormField).first;
-    expect(find.byType(CountryCodeBox), findsOneWidget);
-    await tester.enterText(field, 'admin@mail.com');
+    await tester.enterText(find.byType(TextFormField).first, 'admin@mail.com');
     await tester.pump();
     expect(find.byType(CountryCodeBox), findsNothing);
-    expect(find.text(AuthStrings.email), findsOneWidget);
-    expect(tester.testTextInput.hasAnyClients, isTrue);
-    await tester.enterText(field, '010');
-    await tester.pump();
+    expect(find.text('admin@mail.com'), findsOneWidget);
+    await tester.tap(find.text(AuthStrings.usePhone));
+    await tester.pumpAndSettle();
     expect(find.byType(CountryCodeBox), findsOneWidget);
+    expect(find.text('admin@mail.com'), findsNothing);
   });
 
   testWidgets('an admin signs in with an email', (tester) async {

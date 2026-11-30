@@ -1,0 +1,1 @@
+enum LoginMode { phone, email }

@@ -8,14 +8,14 @@ void main() {
     for (final input in ['Admin@Mail.com', 'admin', '123@', 'نور']) {
       expect(LoginId.isEmail(input), isTrue, reason: input);
       expect(LoginId.normalize(' $input '), input);
-      expect(Validators.login(input), isNull);
+      expect(Validators.email(input), isNull);
     }
   });
 
   test('digits mean a phone', () {
     expect(LoginId.normalize('+20 101 234 5678'), '01012345678');
     expect(LoginId.normalize('٠١٠١٢٣٤٥٦٧٨'), '01012345678');
-    expect(Validators.login('010'), ValidationStrings.invalidPhone);
-    expect(Validators.login(' '), ValidationStrings.requiredPhone);
+    expect(Validators.email('010'), ValidationStrings.invalidEmail);
+    expect(Validators.email(' '), ValidationStrings.requiredEmail);
   });
 }
