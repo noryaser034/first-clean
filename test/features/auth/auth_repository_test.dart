@@ -48,8 +48,8 @@ void main() {
     expect(stored?.refreshToken, 'r');
     expect(stored?.login, _phone);
     expect(adapter.sent[AuthApi.loginPath], {
-      'email': '$_phone@firstclean.invalid',
-      'passwordHash': 'secret12',
+      'phoneNumber': _phone,
+      'password': 'secret12',
     });
   });
 

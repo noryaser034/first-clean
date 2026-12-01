@@ -12,8 +12,8 @@ class AdminBackend {
   final orders = [
     orderJson(101, 210, 4, 'تم التسليم', person: 12),
     orderJson(102, 60, 1, 'جاري الاستلام', customer: 7),
-    orderJson(103, 145, 3, 'جاهز', person: 12),
-    orderJson(104, 58.5, 2, 'جاري التنفيذ', person: 12),
+    orderJson(103, 145, 3, 'جاري التسليم', person: 12),
+    orderJson(104, 58.5, 2, 'تم الاستلام بواسطة المغسلة', person: 12),
     orderJson(105, 80, 1, 'جاري الاستلام', customer: 8),
   ];
   final addresses = [addressJson(5)];
@@ -50,15 +50,15 @@ class AdminBackend {
     Endpoints.adminOrders => orders,
     Endpoints.adminOrderStatuses => statusesJson([
       'جاري الاستلام',
-      'جاري التنفيذ',
-      'جاهز',
+      'تم الاستلام بواسطة المغسلة',
+      'جاري التسليم',
       'تم التسليم',
     ]),
     Endpoints.adminItemStatuses => statusesJson([
-      'جاري الاستلام',
       'قيد الغسيل',
-      'قيد الكي',
-      'جاهز',
+      'تم الغسيل',
+      'تم الكي',
+      'تم الانتهاء',
     ]),
     Endpoints.adminCreateOfflineOrder => {
       'orderID': 105,

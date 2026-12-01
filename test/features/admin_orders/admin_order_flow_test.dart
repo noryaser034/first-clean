@@ -83,8 +83,8 @@ void main() {
     await open(tester);
     await visit(tester, Routes.adminOrder(104));
     final loads = backend.count(Endpoints.adminOrders);
-    await choose(tester, 0, 'جاهز');
-    expect(shown(tester, 0), 'جاهز');
+    await choose(tester, 0, 'جاري التسليم');
+    expect(shown(tester, 0), 'جاري التسليم');
     expect(backend.sentTo(Endpoints.adminUpdateOrderStatus), {
       'orderID': 104,
       'statusID': 3,
@@ -98,15 +98,15 @@ void main() {
       ..failing.add(Endpoints.adminUpdateItemStatus);
     await open(tester);
     await visit(tester, Routes.adminOrder(104));
-    await choose(tester, 1, 'قيد الكي');
-    expect(shown(tester, 1), 'قيد الكي');
+    await choose(tester, 1, 'تم الكي');
+    expect(shown(tester, 1), 'تم الكي');
     expect(tester.widget<StatusSelect>(select(1)).onSelected, isNull);
     expect(tester.widget<StatusSelect>(select(2)).onSelected, isNotNull);
     backend.gate!.complete();
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     expect(shown(tester, 1), 'قيد الغسيل');
-    expect(shown(tester, 2), 'جاهز');
+    expect(shown(tester, 2), 'تم الانتهاء');
     expect(find.text(AppStrings.serverError), findsOneWidget);
     expect(backend.sentTo(Endpoints.adminUpdateItemStatus), {
       'orderItemID': 201,

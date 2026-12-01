@@ -11,7 +11,7 @@ abstract final class AuthApi {
   static const lastName = 'lastName';
 
   static const _email = 'email';
-  static const _loginPassword = 'passwordHash';
+  static const _loginPassword = 'password';
   static const _firstName = 'firstName';
   static const _phone = 'phoneNumber';
   static const _password = 'password';
@@ -21,7 +21,7 @@ abstract final class AuthApi {
   static Map<String, String> login({
     required String login,
     required String password,
-  }) => {_email: _emailOf(login), _loginPassword: password};
+  }) => {_phone: login, _loginPassword: password};
 
   static Map<String, String> register({
     required String firstName,

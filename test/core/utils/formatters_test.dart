@@ -37,12 +37,12 @@ void main() {
   });
 
   test('statuses map by English and Arabic names', () {
-    expect(StatusMapper.style('Washing').label, 'قيد الغسيل');
     expect(StatusMapper.style('قيد الغسيل').foreground, AppColors.info);
+    expect(StatusMapper.style('تم الكي').foreground, AppColors.purple);
     expect(StatusMapper.style('تم التسليم').background, AppColors.successLight);
     final pickup = StatusMapper.style('جاري الاستلام');
     expect(pickup.label, 'جاري الاستلام');
-    expect(pickup.foreground, StatusMapper.style('Pending').foreground);
+    expect(pickup.foreground, AppColors.textMuted);
     expect(StatusMapper.style('Lost').label, 'Lost');
     expect(StatusMapper.style('Lost').foreground, AppColors.textMuted);
   });

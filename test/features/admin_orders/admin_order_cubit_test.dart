@@ -34,11 +34,11 @@ void main() {
 
   test('changes the order at once and keeps it after success', () async {
     final done = cubit.changeStatus(readyStatus);
-    expect(status(), 'جاهز');
+    expect(status(), 'جاري التسليم');
     expect(loaded().isOrderPending, isTrue);
     repository.orderReplies.single.complete(const Right(unit));
     await done;
-    expect(status(), 'جاهز');
+    expect(status(), 'جاري التسليم');
     expect(loaded().isOrderPending, isFalse);
     expect(loaded().actionFailure, isNull);
   });
@@ -71,7 +71,7 @@ void main() {
     repository.itemReplies[201]!.complete(const Left(Failure.server()));
     await first;
     expect(item(201), 'جاري الاستلام');
-    expect(item(202), 'جاهز');
+    expect(item(202), 'جاري التسليم');
     expect(loaded().pendingItems, isEmpty);
     expect(loaded().actionFailure, const Failure.server());
   });
@@ -84,7 +84,7 @@ void main() {
     await change;
     repository.details!.complete(const Right(orderSheetDetails));
     await refresh;
-    expect(item(201), 'جاهز');
+    expect(item(201), 'جاري التسليم');
   });
 
   test('shows the order without statuses when they fail', () async {

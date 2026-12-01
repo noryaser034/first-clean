@@ -17,6 +17,16 @@ The APK is signed with the **debug** keystore (see APP-4); a real release must
 be signed with an upload/release key. Keep the `build/debug-info` symbols to
 de-obfuscate future crash traces, and never commit them.
 
+## Re-verified 2026-12-01 (after the phone-auth backend migration)
+
+- BE-1 (no HTTPS): **still open** — port 443 still resets the connection.
+- BE-4 (`Admin/Items/*` open without a token): **still open** — Create / CreateService /
+  UpdateService / Delete still return 400 (not 401) with no token; `Coupons/Create` and the
+  admin GETs still return 401. The migration did not restore `[Authorize]` on the item endpoints.
+- Login now takes `{phoneNumber, password}` (was `{email, passwordHash}`); this is a contract
+  change, not a security change. Admin and customer auth were exercised live with the real
+  accounts and behave as expected (User→/home, Admin→/admin/orders by JWT role).
+
 ## Summary
 
 | # | Finding | Severity | Where | Status |

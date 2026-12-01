@@ -65,7 +65,7 @@ Map<String, Object?> orderDetailsJson(int id, {int? person, int? customer}) => {
   'discountAmount': 6.5,
   'totalAmount': 58.5,
   'statusID': 2,
-  'statusName': 'جاري التنفيذ',
+  'statusName': 'تم الاستلام بواسطة المغسلة',
   'items': [
     orderItemJson(
       201,
@@ -83,7 +83,7 @@ Map<String, Object?> orderDetailsJson(int id, {int? person, int? customer}) => {
       1,
       15,
       '2026-11-29T12:00:00',
-      'جاهز',
+      'تم الانتهاء',
     ),
   ],
 };

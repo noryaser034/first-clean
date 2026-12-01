@@ -588,17 +588,20 @@ Live server notes (verified 2026-11-30, these win over the text above)
 - POST /api/Auth/registered: firstName, lastName, phoneNumber, password, email, role.
   Only role "User" was accepted, "Admin" returns 400 "Invalid role".
   A taken phone returns 400 {"message": "Email already exists"}.
-- POST /api/Auth/Login: {email, passwordHash}. Returns {isSuccess, data, errorCode, message};
+- POST /api/Auth/Login: {phoneNumber, passwordHash} (changed 2026-12-01; was {email, passwordHash}).
+  Send the plain phone in phoneNumber and the plain password in passwordHash.
+  Returns {isSuccess, data, errorCode, message};
   data = personID, firstName, lastName, email, role, accessToken, refreshToken.
   Wrong login returns 400 text/plain "Invalid credentials".
 - POST /api/Auth/RefreshAccessToken: {email, refreshToken}. data = accessToken, refreshToken (rotated).
+  Still keyed by email, so the app keeps building the internal email for refresh only.
 - JWT: first name in http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name,
   role in http://schemas.microsoft.com/ws/2008/06/identity/claims/role.
-- The app always builds the email from the phone: 01XXXXXXXXX@firstclean.invalid. Accounts with any other email cannot sign in to the app.
+- Login is by phone now; the app builds the internal email 01XXXXXXXXX@firstclean.invalid only for register and refresh. Accounts registered through the app carry that email.
 - Addresses/Create: landmark must be "" when empty, null returns 400 (validation errors).
 - Orders/Create: couponCode must be "" when empty, null returns 400 (validation errors).
 - Orders/Create: itemServiceID 0 returns 400 "Invalid item", IDs 1 and 2 work.
-- statusName is Arabic on the customer endpoints (statusID 1 = "جاري الاستلام").
+- statusName is Arabic on every endpoint. Order statuses (1..4): جاري الاستلام, تم الاستلام بواسطة المغسلة, جاري التسليم, تم التسليم. Item statuses (1..4): قيد الغسيل, تم الغسيل, تم الكي, تم الانتهاء (verified live 2026-12-01). UpdateStatus/UpdateItemStatus fields are unchanged (orderID|orderItemID + statusID).
 - Validation errors are problem+json with "errors" and no "message". A 401 has an empty body.
 - Dates have no timezone and follow the server clock, assumed Central European Time (UTC+1, UTC+2 from the last Sunday of March to the last Sunday of October). Only UTC+1 in winter is verified. The app reads and writes them only through `ServerDate` in `core/utils`, which converts to the device local time.
 - GetAllStatuses and GetAllItemStatuses return 403 for a User token. GetDetails of an unknown order returns 400 "Order not found".

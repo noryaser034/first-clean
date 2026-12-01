@@ -55,7 +55,7 @@ void main() {
     ]) {
       expect(find.text(text), findsOneWidget, reason: text);
     }
-    expect(find.text('جاري التنفيذ'), findsNWidgets(3));
+    expect(find.text('تم الاستلام بواسطة المغسلة'), findsNWidgets(3));
     expect(find.byType(ItemDelivery), findsOneWidget);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();

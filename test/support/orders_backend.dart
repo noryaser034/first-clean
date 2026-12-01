@@ -15,7 +15,7 @@ Map<String, Object?> orderJson(int id, double total, String status) => {
 final fullDetailsJson = {
   ...receiptJson,
   'statusID': 2,
-  'statusName': 'InProgress',
+  'statusName': 'تم الاستلام بواسطة المغسلة',
   'items': [
     {
       'orderItemID': 201,
@@ -25,7 +25,7 @@ final fullDetailsJson = {
       'unitPrice': 25,
       'subTotal': 50,
       'expectedDeliveryDate': '2026-11-30T12:00:00',
-      'statusName': 'Washing',
+      'statusName': 'قيد الغسيل',
     },
     {
       'orderItemID': 202,
@@ -42,7 +42,7 @@ final fullDetailsJson = {
 class OrdersBackend {
   List<Object?> orders = [
     orderJson(98, 120, 'تم التسليم'),
-    orderJson(104, 58.5, 'InProgress'),
+    orderJson(104, 58.5, 'تم الاستلام بواسطة المغسلة'),
     orderJson(91, 1061.5, 'جاري الاستلام'),
   ];
   final addresses = [addressJson(5), addressJson(3, landmark: 'مترو')];

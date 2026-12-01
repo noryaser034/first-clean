@@ -12,5 +12,5 @@ class AdminOrderStats {
   final int online;
 
   static bool _isPending(AdminOrderSummary order) =>
-      StatusMapper.apiName(order.statusName) == StatusMapper.pending;
+      StatusMapper.apiName(order.statusName) == StatusMapper.firstOrderStage;
 }

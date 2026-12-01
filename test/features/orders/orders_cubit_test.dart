@@ -20,7 +20,7 @@ class _FakeRepository extends Fake implements OrdersRepository {
 }
 
 OrderSummary _order(int id) =>
-    OrderSummary(orderID: id, totalAmount: 10, statusName: 'Pending');
+    OrderSummary(orderID: id, totalAmount: 10, statusName: 'جاري الاستلام');
 
 void main() {
   late _FakeRepository repository;

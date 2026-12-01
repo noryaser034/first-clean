@@ -3,40 +3,36 @@ import 'package:first_clean/core/utils/arabic_text.dart';
 import 'package:first_clean/core/utils/label_style.dart';
 
 abstract final class StatusMapper {
-  static const pending = 'Pending';
-  static const inProgress = 'InProgress';
-  static const washing = 'Washing';
-  static const ironing = 'Ironing';
-  static const ready = 'Ready';
-  static const delivered = 'Delivered';
+  static const receiving = 'receiving';
+  static const atLaundry = 'atLaundry';
+  static const delivering = 'delivering';
+  static const delivered = 'delivered';
+  static const washing = 'washing';
+  static const washed = 'washed';
+  static const ironed = 'ironed';
+  static const finished = 'finished';
 
-  static const _pickup = 'جاري الاستلام';
+  static const firstOrderStage = receiving;
 
   static const _unknown = LabelStyle(
-    label: 'قيد الانتظار',
+    label: '',
     foreground: AppColors.textMuted,
     background: AppColors.greyLight,
   );
 
   static const _styles = {
-    pending: _unknown,
-    inProgress: LabelStyle(
-      label: 'جاري التنفيذ',
+    receiving: LabelStyle(
+      label: 'جاري الاستلام',
+      foreground: AppColors.textMuted,
+      background: AppColors.greyLight,
+    ),
+    atLaundry: LabelStyle(
+      label: 'تم الاستلام بواسطة المغسلة',
       foreground: AppColors.primary,
       background: AppColors.primaryLight,
     ),
-    washing: LabelStyle(
-      label: 'قيد الغسيل',
-      foreground: AppColors.info,
-      background: AppColors.infoLight,
-    ),
-    ironing: LabelStyle(
-      label: 'قيد الكي',
-      foreground: AppColors.purple,
-      background: AppColors.purpleLight,
-    ),
-    ready: LabelStyle(
-      label: 'جاهز',
+    delivering: LabelStyle(
+      label: 'جاري التسليم',
       foreground: AppColors.warning,
       background: AppColors.warningLight,
     ),
@@ -45,12 +41,31 @@ abstract final class StatusMapper {
       foreground: AppColors.success,
       background: AppColors.successLight,
     ),
+    washing: LabelStyle(
+      label: 'قيد الغسيل',
+      foreground: AppColors.info,
+      background: AppColors.infoLight,
+    ),
+    washed: LabelStyle(
+      label: 'تم الغسيل',
+      foreground: AppColors.primary,
+      background: AppColors.primaryLight,
+    ),
+    ironed: LabelStyle(
+      label: 'تم الكي',
+      foreground: AppColors.purple,
+      background: AppColors.purpleLight,
+    ),
+    finished: LabelStyle(
+      label: 'تم الانتهاء',
+      foreground: AppColors.success,
+      background: AppColors.successLight,
+    ),
   };
 
   static final _arabicNames = {
     for (final MapEntry(key: name, value: style) in _styles.entries)
       ArabicText.normalize(style.label): name,
-    ArabicText.normalize(_pickup): pending,
   };
 
   static String? apiName(String statusName) => _styles.containsKey(statusName)
@@ -59,5 +74,5 @@ abstract final class StatusMapper {
 
   static LabelStyle style(String statusName) =>
       _styles[statusName] ??
-      (_styles[apiName(statusName)] ?? _unknown).withLabel(statusName);
+      (_styles[apiName(statusName)] ?? _unknown.withLabel(statusName));
 }

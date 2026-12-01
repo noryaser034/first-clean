@@ -39,7 +39,7 @@ const orderSheetDetails = AdminOrderDetails(
   ],
 );
 
-const readyStatus = OrderStatus(statusID: 4, statusName: 'جاهز');
+const readyStatus = OrderStatus(statusID: 3, statusName: 'جاري التسليم');
 
 class FakeAdminOrders extends Fake implements AdminOrdersRepository {
   final orderReplies = <Completer<Either<Failure, Unit>>>[];

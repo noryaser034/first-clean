@@ -24,16 +24,24 @@ Every screen has a reference image in `docs/screens/`. The full board is `docs/f
 | purple / purpleLight | `#7C4DDB` / `#EEE7FB` | ironing, Admin role |
 | danger / dangerLight | `#D64545` / `#FDECEC` | delete, cancel, logout |
 
-## Status mapping (API `statusName` → Arabic label → fg / bg)
-| API | Arabic | fg | bg |
-|---|---|---|---|
-| Pending | قيد الانتظار | textMuted | greyLight |
-| InProgress | جاري التنفيذ | primary | primaryLight |
-| Washing | قيد الغسيل | info | infoLight |
-| Ironing | قيد الكي | purple | purpleLight |
-| Ready | جاهز | warning | warningLight |
-| Delivered | تم التسليم | success | successLight |
-Unknown names: show the name as sent with textMuted / greyLight. Arabic names keep their own label and take the matching colors (`جاري الاستلام` → Pending).
+## Status mapping (live: API `statusName` is Arabic on every endpoint)
+Order-level statuses (GET Admin/Orders/GetAllStatuses, and the customer order status):
+| statusID | Arabic | fg / bg |
+|---|---|---|
+| 1 | جاري الاستلام | textMuted / greyLight |
+| 2 | تم الاستلام بواسطة المغسلة | primary / primaryLight |
+| 3 | جاري التسليم | warning / warningLight |
+| 4 | تم التسليم | success / successLight |
+
+Item-level statuses (GET Admin/Orders/GetAllItemStatuses, and each order item):
+| statusID | Arabic | fg / bg |
+|---|---|---|
+| 1 | قيد الغسيل | info / infoLight |
+| 2 | تم الغسيل | primary / primaryLight |
+| 3 | تم الكي | purple / purpleLight |
+| 4 | تم الانتهاء | success / successLight |
+
+The customer order-details stepper uses the four order statuses in order (1→4). Unknown names show as sent with textMuted / greyLight. `StatusMapper` keys on the Arabic name (normalised).
 
 Roles: `User` → عميل (primary / primaryLight) · `Admin` → أدمن (purple / purpleLight) · `SuperAdmin` → سوبر أدمن (warning / warningLight).
 

@@ -4,6 +4,19 @@ Everything on the admin side was built against a fake backend that follows `docs
 
 Server: `http://firstclean.runasp.net`
 
+## Live run — 2026-12-01 (admin personID 7, "Ahmed")
+
+Ran top to bottom with the real admin account. Backend had been reset (0 items, 0 orders, old test customers dead), so a fresh customer `01000000150` ("Test Customer") was registered and a `Test item` + `Wash` service created to have something orderable.
+
+- **Auth**: login is `{phoneNumber, password}` (the server rejects `passwordHash` with 400 "The Password field is required"). Admin role=Admin → `/admin/orders`; customer role=User → `/home`.
+- **Statuses**: order (1..4) جاري الاستلام / تم الاستلام بواسطة المغسلة / جاري التسليم / تم التسليم; item (1..4) قيد الغسيل / تم الغسيل / تم الكي / تم الانتهاء. `StatusMapper` and the stepper now use these.
+- **Order status change** (#7): UpdateStatus and UpdateItemStatus both 200; the change showed in admin and customer GetDetails. Only test orders #7/#8 were touched.
+- **Items**: Create `Test item` ✓, CreateService ✓, UpdateService ✓, Delete ✓ (deleted item still shows its name in order #7). "قميص" does not exist to read (catalog was empty).
+- **Coupon**: `TEST1`, Percentage 10, maxUses 1, expiry 2026-12-02 → created ✓.
+- **Offline order**: `Test Offline` → #8, customerID 0 ✓.
+- **Users**: Persons/GetAll returned the 3 accounts; admin email is null, phone shows.
+- **Security**: `Admin/Items/*` still answer 400 without a token (BE-4 open); HTTPS still down (BE-1).
+
 ## 0. Before you start
 - [ ] The backend creates an account with role `Admin`, email `01XXXXXXXXX@firstclean.invalid` and a known password. The app cannot register admins, and any other email cannot sign in to the app
 - [ ] Put the phone and password in `test_accounts.local.md` (git-ignored). Never commit them

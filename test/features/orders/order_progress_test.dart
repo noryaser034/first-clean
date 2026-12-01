@@ -13,13 +13,10 @@ void main() {
 
   test('places english and arabic statuses on the path', () {
     for (final (name, expected) in [
-      ('Pending', [current, upcoming, upcoming, upcoming]),
       ('جاري الاستلام', [current, upcoming, upcoming, upcoming]),
-      ('InProgress', [done, current, upcoming, upcoming]),
-      ('جاري التنفيذ', [done, current, upcoming, upcoming]),
-      ('Washing', [done, current, upcoming, upcoming]),
-      ('جاهز', [done, done, current, upcoming]),
-      ('Delivered', [done, done, done, done]),
+      ('تم الاستلام بواسطة المغسلة', [done, current, upcoming, upcoming]),
+      ('جاري التسليم', [done, done, current, upcoming]),
+      ('تم التسليم', [done, done, done, done]),
     ]) {
       expect(kinds(OrderProgress(name)), expected, reason: name);
     }
@@ -28,7 +25,7 @@ void main() {
   test('keeps every step grey for an unknown status', () {
     final progress = OrderProgress('Lost');
     expect(kinds(progress), everyElement(upcoming));
-    expect(progress.label(0), 'قيد الانتظار');
+    expect(progress.label(0), 'جاري الاستلام');
   });
 
   test('labels the current step with the name the API sent', () {

@@ -36,14 +36,14 @@ void main() {
     await tester.tap(find.text(AppStrings.offline).first);
     await tester.pump();
     expect(shown(tester), [105, 102]);
-    await tester.ensureVisible(find.widgetWithText(AppChip, 'جاهز'));
+    await tester.ensureVisible(find.widgetWithText(AppChip, 'تم التسليم'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(AppChip, 'جاهز'));
+    await tester.tap(find.widgetWithText(AppChip, 'تم التسليم'));
     await tester.pump();
     expect(find.text(AdminOrderStrings.noMatchTitle), findsOneWidget);
     await tester.tap(find.text(AdminOrderStrings.all));
     await tester.pump();
-    expect(shown(tester), [103]);
+    expect(shown(tester), [101]);
     await tester.ensureVisible(find.text(AdminOrderStrings.allStatuses));
     await tester.pumpAndSettle();
     await tester.tap(find.text(AdminOrderStrings.allStatuses));

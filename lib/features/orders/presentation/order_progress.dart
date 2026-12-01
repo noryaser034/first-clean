@@ -9,18 +9,16 @@ class OrderProgress {
   static const _unknown = -1;
 
   static const _path = [
-    StatusMapper.pending,
-    StatusMapper.inProgress,
-    StatusMapper.ready,
+    StatusMapper.receiving,
+    StatusMapper.atLaundry,
+    StatusMapper.delivering,
     StatusMapper.delivered,
   ];
 
   static const _positions = {
-    StatusMapper.pending: 0,
-    StatusMapper.inProgress: 1,
-    StatusMapper.washing: 1,
-    StatusMapper.ironing: 1,
-    StatusMapper.ready: 2,
+    StatusMapper.receiving: 0,
+    StatusMapper.atLaundry: 1,
+    StatusMapper.delivering: 2,
     StatusMapper.delivered: 3,
   };
 

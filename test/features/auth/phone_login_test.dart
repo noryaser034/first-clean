@@ -47,8 +47,8 @@ void main() {
     await submit(tester);
     expect(find.byType(AdminBottomNav), findsOneWidget);
     expect(adapter.sent[AuthApi.loginPath], {
-      'email': '01012345678@firstclean.invalid',
-      'passwordHash': 'secret12',
+      'phoneNumber': '01012345678',
+      'password': 'secret12',
     });
   });
 
