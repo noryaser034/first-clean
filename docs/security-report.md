@@ -22,6 +22,7 @@ de-obfuscate future crash traces, and never commit them.
 | # | Finding | Severity | Where | Status |
 |---|---|---|---|---|
 | BE-1 | No HTTPS; all traffic (JWT, password) is cleartext | **Critical** | Backend | Open — needs backend |
+| BE-4 | `Admin/Items/*` write endpoints need no authentication | **Critical** | Backend | Open — needs backend |
 | BE-2 | No login rate limiting or lockout | **High** | Backend | Open — needs backend |
 | APP-1 | Release build not obfuscated / not minified | Medium | App | Fixed |
 | APP-2 | `allowBackup` defaulted to true | Medium | App | Fixed |
@@ -37,6 +38,8 @@ Secure by design, confirmed during the review (no change needed):
 
 - Admin GET endpoints return **401** without a token and **403** with a
   customer token — role-based access is enforced server-side (checks #8, #9).
+  Note: this holds for the admin **read** endpoints and for
+  `Admin/Coupons/Create`, but **not** for the `Admin/Items/*` writes — see BE-4.
 - A customer cannot read another customer's order; the server answers
   `400 "Order not found"` (check #10).
 - Address lists are scoped per user — no cross-user leakage.
@@ -71,6 +74,37 @@ http   root     -> 404 (server reachable, cleartext only)
 Fix (backend): serve TLS (the host supports Let's Encrypt-style certs), force
 HTTP→HTTPS redirect, and enable HSTS. Then APP-3 can be reversed: drop the
 cleartext exception on both platforms and use `https://`.
+
+### BE-4 — Item-management endpoints need no authentication · Critical
+
+Called with **no token**, every `Admin/Items/*` write endpoint reaches the
+app's own validation or business logic instead of being rejected at the door. A
+protected endpoint answers `401`; these do not.
+
+```
+POST Admin/Items/Create         {}                               -> 400  ItemName required
+POST Admin/Items/CreateService  {itemID:999999,serviceName:""...} -> 400  Service name is required
+PUT  Admin/Items/UpdateService  {itemServiceID:999999,...}        -> 400  Failed to update item service
+PUT  Admin/Items/Delete/999999  (empty body)                      -> 400  Failed to delete item
+POST Admin/Coupons/Create       {}                               -> 401  (protected — the baseline)
+GET  Admin/Orders/GetAll        (no token)                        -> 401  (protected — the baseline)
+```
+
+The probes used empty bodies and a non-existent id (999999), so validation
+rejected them and **no data was created, changed or deleted**. But the `400`
+responses prove the auth gate is absent: a well-formed body would succeed. An
+unauthenticated attacker could create, rename, re-price or delete catalogue
+items and services, directly changing what every customer sees and is charged.
+
+Only the `Admin/Items/*` family is affected; `Admin/Coupons/Create`, the admin
+GET endpoints and the order endpoints all return `401` without a token. This
+matches the API doc, which marks these four as `[Authorize]` "معلق مؤقتاً"
+(temporarily suspended).
+
+Fix (backend): restore the `[Authorize(Roles = "Admin,SuperAdmin")]` attribute
+on `Create`, `CreateService`, `UpdateService` and `Delete` in the items
+controller. The app already sends the bearer token on these calls, so no app
+change is needed.
 
 ### BE-2 — No brute-force protection on login · High
 
