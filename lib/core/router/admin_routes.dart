@@ -3,6 +3,7 @@ import 'package:first_clean/core/router/admin_shell.dart';
 import 'package:first_clean/core/router/admin_user_route.dart';
 import 'package:first_clean/core/router/fade_page.dart';
 import 'package:first_clean/core/router/navigator_keys.dart';
+import 'package:first_clean/core/router/profile_details_route.dart';
 import 'package:first_clean/core/router/routes.dart';
 import 'package:first_clean/features/admin_coupons/presentation/pages/coupon_page.dart';
 import 'package:first_clean/features/admin_items/presentation/pages/admin_items_page.dart';
@@ -41,6 +42,7 @@ final adminShellRoute = StatefulShellRoute.indexedStack(
         GoRoute(
           path: Routes.adminProfile,
           builder: (_, _) => const AdminProfilePage(),
+          routes: [profileDetailsRoute()],
         ),
       ],
     ),

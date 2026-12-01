@@ -11,7 +11,6 @@ abstract final class AdminUserDimens {
   static const accountGap = 15.0;
   static const badgePadding = 16.75;
   static const groupTop = 19.0;
-  static const contactRow = 48.0;
   static const addressTile = 36.0;
   static const addressBottom = 10.0;
   static const addressTextTop = 1.0;

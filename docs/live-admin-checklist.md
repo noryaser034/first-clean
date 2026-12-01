@@ -163,7 +163,7 @@ Write the exact names. Any name the mapper does not know stays grey, and an unkn
 - [ ] Name, phone and the role badge (أدمن or سوبر أدمن) are right
 - [ ] كل الطلبات, قيد الانتظار and أونلاين equal the orders screen
 - [ ] The three shortcuts open their tabs
-- [ ] بياناتي الشخصية and تغيير كلمة السر do nothing. There is no settings section
+- [ ] بياناتي الشخصية opens a read-only page with the name and phone. تغيير كلمة السر is hidden. There is no settings section
 - [ ] Change an order's status, come back → the stats follow
 - [ ] Log out → login screen
 

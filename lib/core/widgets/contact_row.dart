@@ -2,7 +2,6 @@ import 'package:first_clean/core/theme/app_colors.dart';
 import 'package:first_clean/core/theme/app_dimens.dart';
 import 'package:first_clean/core/theme/app_text_styles.dart';
 import 'package:first_clean/core/widgets/svg_icon.dart';
-import 'package:first_clean/features/admin_users/presentation/admin_user_dimens.dart';
 import 'package:flutter/widgets.dart';
 
 class ContactRow extends StatelessWidget {
@@ -14,7 +13,7 @@ class ContactRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      constraints: const BoxConstraints(minHeight: AdminUserDimens.contactRow),
+      constraints: const BoxConstraints(minHeight: AppDimens.contactRow),
       padding: const EdgeInsets.symmetric(horizontal: AppDimens.cardPadding),
       child: Row(
         children: [

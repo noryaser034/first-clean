@@ -3,7 +3,7 @@ import 'package:first_clean/core/config/endpoints.dart';
 import 'package:first_clean/core/di/injection.dart';
 import 'package:first_clean/core/router/routes.dart';
 import 'package:first_clean/features/admin_users/presentation/admin_user_strings.dart';
-import 'package:first_clean/features/admin_users/presentation/widgets/contact_row.dart';
+import 'package:first_clean/core/widgets/contact_row.dart';
 import 'package:first_clean/features/admin_users/presentation/widgets/person_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';

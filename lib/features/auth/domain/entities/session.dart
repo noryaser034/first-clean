@@ -14,8 +14,7 @@ abstract class Session with _$Session {
     String? lastName,
   }) = _Session;
 
-  String get displayName {
-    final name = [?firstName, ?lastName].join(' ').trim();
-    return name.isEmpty ? login : name;
-  }
+  String get fullName => [?firstName, ?lastName].join(' ').trim();
+
+  String get displayName => fullName.isEmpty ? login : fullName;
 }

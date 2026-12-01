@@ -29,8 +29,9 @@ void main() {
     expect(find.widgetWithText(LabelBadge, 'أدمن'), findsOneWidget);
     final stats = tester.widgetList<StatCell>(find.byType(StatCell));
     expect([for (final cell in stats) cell.entry.value], ['5', '2', '3']);
-    expect(find.byType(MenuRow), findsNWidgets(5));
+    expect(find.byType(MenuRow), findsNWidgets(4));
     expect(find.text('الإعدادات'), findsNothing);
+    expect(find.text('تغيير كلمة السر'), findsNothing);
   });
 
   testWidgets('the shortcuts open their tabs', (tester) async {
@@ -70,6 +71,7 @@ void main() {
       Routes.adminUsers,
       Routes.adminUser(12),
       Routes.adminProfile,
+      Routes.adminProfileDetails,
     ]) {
       await visit(tester, route);
       expect(tester.takeException(), isNull, reason: route);

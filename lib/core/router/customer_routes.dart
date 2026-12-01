@@ -2,6 +2,7 @@ import 'package:first_clean/core/router/customer_shell.dart';
 import 'package:first_clean/core/router/fade_page.dart';
 import 'package:first_clean/core/router/navigator_keys.dart';
 import 'package:first_clean/core/router/order_details_route.dart';
+import 'package:first_clean/core/router/profile_details_route.dart';
 import 'package:first_clean/core/router/routes.dart';
 import 'package:first_clean/features/addresses/presentation/pages/new_address_page.dart';
 import 'package:first_clean/features/cart/presentation/pages/cart_page.dart';
@@ -55,6 +56,7 @@ final _profile = GoRoute(
   path: Routes.profile,
   builder: (_, _) => const ProfilePage(),
   routes: [
+    profileDetailsRoute(),
     GoRoute(
       path: Routes.profileAddressesPath,
       parentNavigatorKey: NavigatorKeys.root,

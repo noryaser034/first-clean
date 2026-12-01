@@ -107,6 +107,7 @@ Redirect logic: no token → `/login` · role User → `/home` · role Admin/Sup
 | 10 | My orders | `/orders` (tab 2) | 10-customer-my-orders | GET User/Orders/GetMyOrders |
 | 11 | Order details | `/orders/:orderId` | 11-customer-order-details | GET User/Orders/GetDetails/{id} |
 | 12 | Customer profile | `/profile` (tab 4) | 12-customer-profile | addresses + orders counts |
+| 12b | Profile details | `/profile/details` and `/admin/profile/details` | none, styled as the contact card of 19 | session only |
 | 13 | Admin orders | `/admin/orders` (tab 1) | 13-admin-orders | GET Admin/Orders/GetAll · GetAllStatuses |
 | 14 | Admin order details | `/admin/orders/:orderId` | 14-admin-order-details | GetDetails · UpdateStatus · UpdateItemStatus · GetAllItemStatuses · Persons/GetById |
 | 15 | Offline order | `/admin/orders/offline` | 15-admin-offline-order | POST Admin/Orders/CreateOfflineOrder |
@@ -124,7 +125,7 @@ Redirect logic: no token → `/login` · role User → `/home` · role Admin/Sup
 - **Order success**: check icon, order number, subtotal, discount, total, two buttons.
 - **My orders**: cards (icon tile, "طلب #{id}", "الإجمالي {total} ج", status badge, chevron). Pull to refresh.
 - **Order details**: order status card, horizontal stepper of order statuses, one card per order item (group): icon, "{item} · {service}", "{qty} × {unitPrice} = {subTotal}", expected delivery date, status badge. Invoice card.
-- **Customer profile**: blue header (avatar initial, name, phone), stats (orders count, active orders, total spent from GetMyOrders), menu sections الحساب and الإعدادات (اللغة only), logout.
+- **Customer profile**: blue header (avatar initial, name, phone), stats (orders count, active orders, total spent from GetMyOrders), menu sections الحساب and الإعدادات (اللغة only), logout. بياناتي الشخصية opens a read-only card with the name and phone. تغيير كلمة السر is hidden until the API supports it.
 - **Admin orders**: title + counts, search, segmented الكل/أونلاين/أوفلاين (personID ≠ null → online, customerID ≠ null → offline), status chips from GetAllStatuses, order cards (number, source tag, total, status badge), FAB "أوردر أوفلاين".
 - **Admin order details**: source tag in app bar, customer card (online → Persons/GetById(personID); offline → show "عميل أوفلاين #{customerID}"), order status select (UpdateStatus), one card per order item with its own status select (UpdateItemStatus) — status changes for the whole group, invoice card. Optimistic update with rollback on failure.
 - **Offline order**: full name (required), phone + address (optional, half-width pair), item + service dropdowns from Items/GetAll with "إضافة", added lines with delete, estimate total + note that the server computes the final total, "إنشاء الأوردر".
@@ -132,7 +133,7 @@ Redirect logic: no token → `/login` · role User → `/home` · role Admin/Sup
 - **Create coupon**: code, type segmented نسبة ٪ / مبلغ ثابت (Percentage/Fixed), value (≤100 for percentage), max uses (optional), expiry date picker (optional, future only), info box, "إنشاء الكوبون".
 - **Users**: search, chips الكل/عملاء/أدمن, user cards (avatar initial, full name, phone, email, role badge, chevron). The internal `@firstclean.invalid` email is never shown; the phone takes its place.
 - **User details**: avatar, name, role badge, account id, contact card, addresses list.
-- **Admin profile**: blue header with role badge, stats (all orders, pending, online), menu sections الحساب and المغسلة (shortcuts to items, coupons, users), logout. No settings section.
+- **Admin profile**: blue header with role badge, stats (all orders, pending, online), menu sections الحساب and المغسلة (shortcuts to items, coupons, users), logout. No settings section. Same بياناتي الشخصية page and no تغيير كلمة السر.
 
 ## Auth decision (product owner)
 - Register = first name, last name, phone number, password (+ confirm). **No email. No OTP**

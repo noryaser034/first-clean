@@ -17,16 +17,16 @@ class AccountMenu extends StatelessWidget {
     return MenuGroup(
       title: ProfileStrings.account,
       rows: [
-        const MenuRow(icon: AppAssets.user, title: ProfileStrings.personalInfo),
+        MenuRow(
+          icon: AppAssets.user,
+          title: ProfileStrings.personalInfo,
+          onTap: () => context.go(Routes.profileDetails),
+        ),
         MenuRow(
           icon: AppAssets.location,
           title: ProfileStrings.addresses,
           value: _count(context.watch<AddressesCubit>().state),
           onTap: () => context.go(Routes.profileAddresses),
-        ),
-        const MenuRow(
-          icon: AppAssets.lock,
-          title: ProfileStrings.changePassword,
         ),
       ],
     );

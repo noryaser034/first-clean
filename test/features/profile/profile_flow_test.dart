@@ -49,20 +49,15 @@ void main() {
 
   testWidgets('keeps actions without an API disabled', (tester) async {
     await openProfile(tester);
-    for (final title in [
-      ProfileStrings.personalInfo,
-      ProfileStrings.changePassword,
-      ProfileStrings.language,
-    ]) {
-      final row = tester.widget<MenuRow>(find.widgetWithText(MenuRow, title));
-      expect(row.onTap, isNull, reason: title);
-    }
+    final language = find.widgetWithText(MenuRow, ProfileStrings.language);
+    expect(tester.widget<MenuRow>(language).onTap, isNull);
+    expect(find.text('تغيير كلمة السر'), findsNothing);
   });
 
   testWidgets('has no notification settings', (tester) async {
     await openProfile(tester);
     expect(find.text('الإشعارات'), findsNothing);
-    expect(find.byType(MenuRow), findsNWidgets(4));
+    expect(find.byType(MenuRow), findsNWidgets(3));
   });
 
   testWidgets('opens the addresses and the new address form', (tester) async {
@@ -98,7 +93,11 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await openProfile(tester);
     tester.view.physicalSize = const Size(320, 568);
-    for (final route in [Routes.profile, Routes.profileAddresses]) {
+    for (final route in [
+      Routes.profile,
+      Routes.profileDetails,
+      Routes.profileAddresses,
+    ]) {
       getIt<GoRouter>().go(route);
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull, reason: route);

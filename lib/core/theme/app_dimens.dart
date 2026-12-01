@@ -72,6 +72,7 @@ abstract final class AppDimens {
   static const avatar = 72.0;
 
   static const iconTileSmall = 32.0;
+  static const contactRow = 48.0;
   static const iconTile = 48.0;
   static const iconTileLarge = 80.0;
   static const iconMedium = 20.0;
