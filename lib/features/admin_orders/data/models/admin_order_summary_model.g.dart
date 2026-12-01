@@ -13,8 +13,8 @@ _AdminOrderSummaryModel _$AdminOrderSummaryModelFromJson(
   totalAmount: (json['totalAmount'] as num).toDouble(),
   statusID: (json['statusID'] as num?)?.toInt() ?? 0,
   statusName: json['statusName'] as String? ?? '',
-  personID: (json['personID'] as num?)?.toInt(),
-  customerID: (json['customerID'] as num?)?.toInt(),
+  personID: const OptionalId().fromJson(json['personID'] as num?),
+  customerID: const OptionalId().fromJson(json['customerID'] as num?),
 );
 
 Map<String, dynamic> _$AdminOrderSummaryModelToJson(
@@ -24,6 +24,6 @@ Map<String, dynamic> _$AdminOrderSummaryModelToJson(
   'totalAmount': instance.totalAmount,
   'statusID': instance.statusID,
   'statusName': instance.statusName,
-  'personID': instance.personID,
-  'customerID': instance.customerID,
+  'personID': const OptionalId().toJson(instance.personID),
+  'customerID': const OptionalId().toJson(instance.customerID),
 };

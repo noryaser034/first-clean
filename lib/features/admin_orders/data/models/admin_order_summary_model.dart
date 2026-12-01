@@ -1,3 +1,4 @@
+import 'package:first_clean/core/utils/optional_id.dart';
 import 'package:first_clean/features/admin_orders/domain/entities/admin_order_summary.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
@@ -13,8 +14,8 @@ abstract class AdminOrderSummaryModel with _$AdminOrderSummaryModel {
     required double totalAmount,
     @Default(0) int statusID,
     @Default('') String statusName,
-    int? personID,
-    int? customerID,
+    @OptionalId() int? personID,
+    @OptionalId() int? customerID,
   }) = _AdminOrderSummaryModel;
 
   factory AdminOrderSummaryModel.fromJson(Map<String, dynamic> json) =>

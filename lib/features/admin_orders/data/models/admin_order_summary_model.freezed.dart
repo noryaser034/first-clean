@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AdminOrderSummaryModel {
 
- int get orderID; double get totalAmount; int get statusID; String get statusName; int? get personID; int? get customerID;
+ int get orderID; double get totalAmount; int get statusID; String get statusName;@OptionalId() int? get personID;@OptionalId() int? get customerID;
 /// Create a copy of AdminOrderSummaryModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -54,7 +54,7 @@ abstract mixin class $AdminOrderSummaryModelCopyWith<$Res>  {
   factory $AdminOrderSummaryModelCopyWith(AdminOrderSummaryModel value, $Res Function(AdminOrderSummaryModel) _then) = _$AdminOrderSummaryModelCopyWithImpl;
 @useResult
 $Res call({
- int orderID, double totalAmount, int statusID, String statusName, int? personID, int? customerID
+ int orderID, double totalAmount, int statusID, String statusName,@OptionalId() int? personID,@OptionalId() int? customerID
 });
 
 
@@ -164,7 +164,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int orderID,  double totalAmount,  int statusID,  String statusName,  int? personID,  int? customerID)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int orderID,  double totalAmount,  int statusID,  String statusName, @OptionalId()  int? personID, @OptionalId()  int? customerID)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AdminOrderSummaryModel() when $default != null:
 return $default(_that.orderID,_that.totalAmount,_that.statusID,_that.statusName,_that.personID,_that.customerID);case _:
@@ -185,7 +185,7 @@ return $default(_that.orderID,_that.totalAmount,_that.statusID,_that.statusName,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int orderID,  double totalAmount,  int statusID,  String statusName,  int? personID,  int? customerID)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int orderID,  double totalAmount,  int statusID,  String statusName, @OptionalId()  int? personID, @OptionalId()  int? customerID)  $default,) {final _that = this;
 switch (_that) {
 case _AdminOrderSummaryModel():
 return $default(_that.orderID,_that.totalAmount,_that.statusID,_that.statusName,_that.personID,_that.customerID);case _:
@@ -205,7 +205,7 @@ return $default(_that.orderID,_that.totalAmount,_that.statusID,_that.statusName,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int orderID,  double totalAmount,  int statusID,  String statusName,  int? personID,  int? customerID)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int orderID,  double totalAmount,  int statusID,  String statusName, @OptionalId()  int? personID, @OptionalId()  int? customerID)?  $default,) {final _that = this;
 switch (_that) {
 case _AdminOrderSummaryModel() when $default != null:
 return $default(_that.orderID,_that.totalAmount,_that.statusID,_that.statusName,_that.personID,_that.customerID);case _:
@@ -220,15 +220,15 @@ return $default(_that.orderID,_that.totalAmount,_that.statusID,_that.statusName,
 @JsonSerializable()
 
 class _AdminOrderSummaryModel extends AdminOrderSummaryModel {
-  const _AdminOrderSummaryModel({required this.orderID, required this.totalAmount, this.statusID = 0, this.statusName = '', this.personID, this.customerID}): super._();
+  const _AdminOrderSummaryModel({required this.orderID, required this.totalAmount, this.statusID = 0, this.statusName = '', @OptionalId() this.personID, @OptionalId() this.customerID}): super._();
   factory _AdminOrderSummaryModel.fromJson(Map<String, dynamic> json) => _$AdminOrderSummaryModelFromJson(json);
 
 @override final  int orderID;
 @override final  double totalAmount;
 @override@JsonKey() final  int statusID;
 @override@JsonKey() final  String statusName;
-@override final  int? personID;
-@override final  int? customerID;
+@override@OptionalId() final  int? personID;
+@override@OptionalId() final  int? customerID;
 
 /// Create a copy of AdminOrderSummaryModel
 /// with the given fields replaced by the non-null parameter values.
@@ -265,7 +265,7 @@ abstract mixin class _$AdminOrderSummaryModelCopyWith<$Res> implements $AdminOrd
   factory _$AdminOrderSummaryModelCopyWith(_AdminOrderSummaryModel value, $Res Function(_AdminOrderSummaryModel) _then) = __$AdminOrderSummaryModelCopyWithImpl;
 @override @useResult
 $Res call({
- int orderID, double totalAmount, int statusID, String statusName, int? personID, int? customerID
+ int orderID, double totalAmount, int statusID, String statusName,@OptionalId() int? personID,@OptionalId() int? customerID
 });
 
 

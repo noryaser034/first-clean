@@ -1,3 +1,4 @@
+import 'package:first_clean/core/utils/optional_id.dart';
 import 'package:first_clean/features/admin_orders/domain/entities/admin_order_details.dart';
 import 'package:first_clean/features/orders/data/models/order_item_model.dart';
 import 'package:first_clean/features/orders/domain/entities/order_receipt.dart';
@@ -17,8 +18,8 @@ abstract class AdminOrderDetailsModel with _$AdminOrderDetailsModel {
     required double totalAmount,
     @Default('') String statusName,
     @Default(<OrderItemModel>[]) List<OrderItemModel> items,
-    int? personID,
-    int? customerID,
+    @OptionalId() int? personID,
+    @OptionalId() int? customerID,
   }) = _AdminOrderDetailsModel;
 
   factory AdminOrderDetailsModel.fromJson(Map<String, dynamic> json) =>

@@ -36,7 +36,7 @@ Check the status code, every field name, and which optional fields are `null`, `
 
 | Done | Request | What to check |
 |---|---|---|
-| [ ] | `get /api/Admin/Orders/GetAll` | `personID` / `customerID`: the unused one is `null`, not `0`. If it is `0`, every offline order looks online. Total type, order, number of rows |
+| [ ] | `get /api/Admin/Orders/GetAll` | `personID` / `customerID`: the unused one is `null` or `0` (the app accepts both). Total type, order, number of rows |
 | [ ] | `get /api/Admin/Orders/GetAllStatuses` | IDs and exact names. Copy them into section 6 |
 | [ ] | `get /api/Admin/Orders/GetAllItemStatuses` | Same. Are IDs shared with the order statuses or separate? |
 | [ ] | `get /api/Admin/Orders/GetDetails/{online id}` | `personID` set, `items[]` fields, `expectedDeliveryDate` without a zone in server time |
