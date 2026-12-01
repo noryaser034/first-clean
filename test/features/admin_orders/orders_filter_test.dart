@@ -1,3 +1,4 @@
+import 'package:first_clean/features/admin_orders/data/models/admin_order_summary_model.dart';
 import 'package:first_clean/features/admin_orders/domain/entities/admin_order_summary.dart';
 import 'package:first_clean/features/admin_orders/presentation/cubits/order_source.dart';
 import 'package:first_clean/features/admin_orders/presentation/cubits/orders_filter_cubit.dart';
@@ -28,6 +29,25 @@ void main() {
       ids(const OrdersFilterState(source: OrderSource.offline, statusId: 2)),
       [204],
     );
+  });
+
+  test('an order with no personID is offline even when customerID is 0', () {
+    final order = AdminOrderSummaryModel.fromJson({
+      'orderID': 8,
+      'personID': null,
+      'customerID': 0,
+      'totalAmount': 25,
+      'statusID': 1,
+      'statusName': 'جاري الاستلام',
+    }).toEntity();
+    expect(order.isOnline, isFalse);
+    final offline = const OrdersFilterState(source: OrderSource.offline)
+        .apply([order])
+        .map((o) => o.orderID);
+    final online = const OrdersFilterState(source: OrderSource.online)
+        .apply([order]);
+    expect(offline, [8]);
+    expect(online, isEmpty);
   });
 
   test('searches by number in western and arabic digits', () {

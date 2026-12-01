@@ -27,6 +27,7 @@ void main() {
   for (final (person, customer, isOnline) in [
     (0, 7, false),
     (null, 7, false),
+    (null, 0, false),
     (12, 0, true),
     (12, null, true),
     (0, 0, false),

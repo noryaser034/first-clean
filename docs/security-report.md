@@ -34,6 +34,7 @@ de-obfuscate future crash traces, and never commit them.
 | BE-1 | No HTTPS; all traffic (JWT, password) is cleartext | **Critical** | Backend | Open — needs backend |
 | BE-4 | `Admin/Items/*` write endpoints need no authentication | **Critical** | Backend | Open — needs backend |
 | BE-2 | No login rate limiting or lockout | **High** | Backend | Open — needs backend |
+| BE-5 | `LoginWithGoogle` trusts the client-supplied `role` | **High** | Backend | Open — needs backend |
 | APP-1 | Release build not obfuscated / not minified | Medium | App | Fixed |
 | APP-2 | `allowBackup` defaulted to true | Medium | App | Fixed |
 | APP-3 | App sends credentials over cleartext HTTP | Medium | App | Mitigated¹ |
@@ -131,6 +132,29 @@ correct login right after: 200
 
 Fix (backend): per-account and per-IP rate limiting with backoff/lockout after
 a few failures, and a short artificial delay on failure.
+
+### BE-5 — LoginWithGoogle trusts the client-supplied role · High
+
+`POST /api/Auth/LoginWithGoogle` binds a required `role` field and never validates its
+value. With no token (2026-12-01):
+
+```
+{token:"invalid"}                 -> 400  "The Role field is required."
+{token:"invalid", role:"Banana"}  -> 200  inner: "JWT must consist of Header, Payload, and Signature"
+{token:"invalid", role:"Admin"}   -> 200  inner: same token error
+```
+
+The role is accepted from the client before the Google token is verified, and any string
+passes (even "Banana"). `POST /api/Auth/registered` rejects role "Admin" ("Invalid role"),
+but this endpoint does not. With a valid Google OAuth token, a client could ask for role
+"Admin" or "SuperAdmin" and be signed in / provisioned with it — a privilege-escalation
+path. We did not supply a valid Google token, so the escalation is inferred from the
+unvalidated role binding, not executed. The app does not use Google login, so this is
+backend-only.
+
+Fix (backend): never trust a client-supplied role on any auth endpoint. On Google login,
+assign "User" server-side or use the account's stored role, and validate `role` against an
+allowlist everywhere.
 
 ### BE-3 — Phone enumeration on registration · Low
 

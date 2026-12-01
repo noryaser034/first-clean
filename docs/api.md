@@ -595,6 +595,14 @@ Live server notes (verified 2026-11-30, these win over the text above)
   Wrong login returns 400 text/plain "Invalid credentials".
 - POST /api/Auth/RefreshAccessToken: {email, refreshToken}. data = accessToken, refreshToken (rotated).
   Still keyed by email, so the app keeps building the internal email for refresh only.
+  IMPORTANT (verified 2026-12-01): refresh only succeeds when {email} matches the account's
+  stored email. The admin account (personID 7) has email null and an empty JWT emailaddress
+  claim, so refresh returns 400 "Invalid refresh token" for any email the app can send
+  (constructed or empty). Customer refresh works because the constructed
+  <phone>@firstclean.invalid matches the registered email. Effect: when the admin access
+  token expires, the app cannot refresh and the admin is logged out. There is no app-only
+  fix while the admin has no server email; the proper fix is a backend one (give admins an
+  email, or let RefreshAccessToken accept phoneNumber / personID).
 - JWT: first name in http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name,
   role in http://schemas.microsoft.com/ws/2008/06/identity/claims/role.
 - Login is by phone now; the app builds the internal email 01XXXXXXXXX@firstclean.invalid only for register and refresh. Accounts registered through the app carry that email.
