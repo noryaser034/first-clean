@@ -51,6 +51,21 @@ Map<String, Object?> _item(
   'statusName': status,
 };
 
+Map<String, Object?> _person(
+  int id,
+  String first,
+  String last,
+  String phone,
+  String role,
+) => {
+  'personID': id,
+  'firstName': first,
+  'lastName': last,
+  'email': '$phone@firstclean.invalid',
+  'role': role,
+  'phoneNumber': phone,
+};
+
 class AdminBackend {
   final orders = [
     _order(101, 210, 4, 'تم التسليم', person: 12),
@@ -62,6 +77,7 @@ class AdminBackend {
   final addresses = [addressJson(5)];
   final requests = <(String, String, Object?)>[];
   final failing = <String>{};
+  final rejecting = <String, String>{};
   Completer<void>? gate;
   int personID = 12;
 
@@ -73,6 +89,17 @@ class AdminBackend {
     if (request.method == 'PUT') await gate?.future;
     if (failing.contains(path)) {
       return (status: 500, body: {'message': 'boom', 'innerException': ''});
+    }
+    if (rejecting[path] case final message?) {
+      return (
+        status: 400,
+        body: {
+          'isSuccess': false,
+          'data': null,
+          'errorCode': 'INVALID',
+          'message': message,
+        },
+      );
     }
     return (status: 200, body: envelope(_data(path)));
   }
@@ -96,13 +123,16 @@ class AdminBackend {
       'customerID': 8,
       'totalAmount': 75,
     },
+    Endpoints.adminPersons => [
+      _person(12, 'محمد', 'علي', '01012345678', 'User'),
+      {
+        ..._person(13, 'سارة', 'حسن', '01155554444', 'User'),
+        'email': 'sara@example.com',
+      },
+      _person(14, 'منى', 'السيد', '01011112222', 'Admin'),
+    ],
     '/api/Admin/Persons/GetById/12' => {
-      'personID': 12,
-      'firstName': 'محمد',
-      'lastName': 'علي',
-      'email': '01012345678@firstclean.invalid',
-      'role': 'User',
-      'phoneNumber': '01012345678',
+      ..._person(12, 'محمد', 'علي', '01012345678', 'User'),
       'addresses': addresses,
     },
     '/api/Admin/Orders/GetDetails/104' => _details(104, person: 12),

@@ -130,7 +130,7 @@ Redirect logic: no token → `/login` · role User → `/home` · role Admin/Sup
 - **Offline order**: full name (required), phone + address (optional, half-width pair), item + service dropdowns from Items/GetAll with "إضافة", added lines with delete, estimate total + note that the server computes the final total, "إنشاء الأوردر".
 - **Items & services**: add-item button, expandable item cards; expanded shows services (name, days, price, edit icon → bottom sheet for price + days → UpdateService), "+ إضافة خدمة للصنف ده" → bottom sheet (name, price, days → CreateService), delete item (confirm dialog → Delete).
 - **Create coupon**: code, type segmented نسبة ٪ / مبلغ ثابت (Percentage/Fixed), value (≤100 for percentage), max uses (optional), expiry date picker (optional, future only), info box, "إنشاء الكوبون".
-- **Users**: search, chips الكل/عملاء/أدمن, user cards (avatar initial, full name, phone, email, role badge, chevron).
+- **Users**: search, chips الكل/عملاء/أدمن, user cards (avatar initial, full name, phone, email, role badge, chevron). The internal `@firstclean.invalid` email is never shown; the phone takes its place.
 - **User details**: avatar, name, role badge, account id, contact card, addresses list.
 - **Admin profile**: blue header with role badge, stats (all orders, pending, online), menu sections الحساب and المغسلة (shortcuts to items, coupons, users), logout. No settings section.
 

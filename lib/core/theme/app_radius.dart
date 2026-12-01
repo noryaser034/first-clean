@@ -6,6 +6,8 @@ abstract final class AppRadius {
   static const iconTile = BorderRadius.all(Radius.circular(14));
   static const tag = BorderRadius.all(Radius.circular(11));
   static const segmentThumb = BorderRadius.all(Radius.circular(11));
+  static const segmentThumbDense = BorderRadius.all(Radius.circular(9));
+  static const sheet = BorderRadius.vertical(top: Radius.circular(24));
   static const segmentTrack = BorderRadius.all(Radius.circular(14));
   static const field = BorderRadius.all(Radius.circular(12));
   static const fieldInnerLeft = BorderRadius.horizontal(

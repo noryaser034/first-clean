@@ -1,9 +1,8 @@
 import 'package:first_clean/core/config/app_strings.dart';
 import 'package:first_clean/core/theme/app_colors.dart';
 import 'package:first_clean/core/theme/app_text_styles.dart';
-import 'package:first_clean/core/utils/status_mapper.dart';
 import 'package:first_clean/core/widgets/title_subtitle.dart';
-import 'package:first_clean/features/admin_orders/domain/entities/admin_order_summary.dart';
+import 'package:first_clean/features/admin_orders/presentation/admin_order_stats.dart';
 import 'package:first_clean/features/admin_orders/presentation/admin_order_strings.dart';
 import 'package:first_clean/features/admin_orders/presentation/cubits/admin_orders_cubit.dart';
 import 'package:first_clean/features/admin_orders/presentation/cubits/admin_orders_state.dart';
@@ -15,16 +14,15 @@ class AdminOrdersHeading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final orders = switch (context.watch<AdminOrdersCubit>().state) {
+    final stats = AdminOrderStats(switch (context
+        .watch<AdminOrdersCubit>()
+        .state) {
       AdminOrdersLoaded(:final overview) => overview.orders,
-      _ => const <AdminOrderSummary>[],
-    };
+      _ => const [],
+    });
     return TitleSubtitle(
       title: AppStrings.orders,
-      subtitle: AdminOrderStrings.counts(
-        orders.length,
-        orders.where(_isPending).length,
-      ),
+      subtitle: AdminOrderStrings.counts(stats.count, stats.pending),
       titleStyle: AppTextStyles.h1,
       subtitleStyle: AppTextStyles.bodyMeta.copyWith(
         color: AppColors.textMuted,
@@ -32,7 +30,4 @@ class AdminOrdersHeading extends StatelessWidget {
       spacing: 0,
     );
   }
-
-  bool _isPending(AdminOrderSummary order) =>
-      StatusMapper.apiName(order.statusName) == StatusMapper.pending;
 }

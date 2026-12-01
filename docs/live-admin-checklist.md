@@ -31,7 +31,7 @@ send() { curl -s -w '\n[%{http_code}]\n' -X "$1" "$B$2" -H "Authorization: Beare
 - [ ] حسابي tab → log out. Expected: login screen, and back does not return to the admin side
 - [ ] Sign in as the test customer. Expected: customer side, no admin data left from before
 
-## 2. Endpoints of the built screens
+## 2. Endpoints of screens 13, 14 and 15
 Check the status code, every field name, and which optional fields are `null`, `""` or missing.
 
 | Done | Request | What to check |
@@ -102,25 +102,72 @@ Write the exact names. Any name the mapper does not know stays grey, and an unkn
 - [ ] Update `lib/core/utils/status_mapper.dart` and `test/core/utils/formatters_test.dart`
 - [ ] Update the path in `lib/features/orders/presentation/order_progress.dart` if the real order statuses differ from Pending, InProgress, Ready, Delivered
 
-## 7. Endpoints of the screens still to build
-Run the requests now so the next phases start from real answers. Add the screen steps when each screen is built.
+## 7. Screen 16 — items and services
+| Done | Request | What to check |
+|---|---|---|
+| [ ] | `get /api/User/Items/GetAll` | Which services still have ID 0, and whether inactive items are hidden |
+| [ ] | `send POST /api/Admin/Items/Create '{"itemName":"صنف تجربة"}'` | 200, then the item is in GetAll with no services. A duplicate name's message |
+| [ ] | `send POST /api/Admin/Items/CreateService '{"itemID":ID,"serviceName":"خدمة تجربة","price":10,"durationDays":1}'` | 200. Does a new service still get ID 0? |
+| [ ] | Same with `"price":0`, `"price":-1`, `"durationDays":0`, `"itemID":999999` | Codes, and the 400 Result shape (`isSuccess`, `data`, `errorCode`, `message`). The app blocks the first three |
+| [ ] | `send PUT /api/Admin/Items/UpdateService '{"itemServiceID":ID,"price":12.5,"durationDays":2}'` | 200, decimals are kept |
+| [ ] | `send PUT /api/Admin/Items/UpdateService '{"itemServiceID":0,"price":15,"durationDays":1}'` | Is ID 0 accepted? The app lets the admin edit it, so write the answer here |
+| [ ] | `send PUT /api/Admin/Items/Delete/ID ''` | 200 with an empty body, as the app sends it. The item leaves GetAll |
+| [ ] | `send PUT /api/Admin/Items/Delete/999999 ''` | Code and message |
+| [ ] | All of the above without a token | Expected 401 after the backend enables `[Authorize]` |
 
-| Done | Screen | Request | What to check |
-|---|---|---|---|
-| [ ] | 16 | `send POST /api/Admin/Items/Create '{"itemName":"صنف تجربة"}'` | 200, and a duplicate name's message |
-| [ ] | 16 | `send POST /api/Admin/Items/CreateService '{"itemID":ID,"serviceName":"خدمة تجربة","price":10,"durationDays":1}'` | 200 and the 400 Result shape. Does a new service still get ID 0? |
-| [ ] | 16 | `send PUT /api/Admin/Items/UpdateService '{"itemServiceID":ID,"price":12,"durationDays":2}'` | 200 and the 400 Result shape |
-| [ ] | 16 | `send PUT /api/Admin/Items/Delete/ID '{}'` | 200, and the item leaves Items/GetAll. Old orders still show its name |
-| [ ] | 16 | The four above without a token | Expected 401 after the backend enables `[Authorize]` |
-| [ ] | 17 | `send POST /api/Admin/Coupons/Create '{"code":"TEST10","discountType":"Percentage","discountValue":10,"maxUses":1,"expiryDate":null}'` | 200. Is `null` accepted for `maxUses` and `expiryDate`? |
-| [ ] | 17 | Same code again, value 101, past date, type `Other` | Codes and messages |
-| [ ] | 17 | With `expiryDate` written by `ServerDate.format` | The coupon expires at the intended Egyptian time |
-| [ ] | 17 | Customer app: order with the new coupon, then again | Discount is right, and the second use is rejected |
-| [ ] | 18 | `get /api/Admin/Persons/GetAll` | Fields, roles spelled `User` / `Admin` / `SuperAdmin` |
-| [ ] | 19 | `get /api/Admin/Persons/GetById/{id with addresses}` | Address fields |
-| [ ] | 20 | `get /api/Admin/Orders/GetAll` | Counts for all, pending and online |
+- [ ] The first item opens by itself. Tapping another closes it. Tapping the open one closes it
+- [ ] The ID 0 service shows "رقم 0 · مخفية" here, and does not show in the customer app
+- [ ] + → empty name shows a message. A real name creates the item, closes the sheet and refreshes the list
+- [ ] Add a service with Arabic digits (`١٢٠٫٥`) → saved as 120.5
+- [ ] Edit price and days → the row updates, and the customer app shows the new price after a refresh
+- [ ] Delete → cancel keeps it, delete removes it from here and from the customer app
+- [ ] Open an old order that used the deleted item → its name still shows
+- [ ] Airplane mode + save → the message shows inside the sheet, and the typed values stay
+- [ ] After each action open the offline order screen. Expected: the pickers have the change
+- [ ] Order the edited service from the customer app → the server uses the new price
 
-## 8. After the run
+## 8. Screen 17 — new coupon
+| Done | Request | What to check |
+|---|---|---|
+| [ ] | `send POST /api/Admin/Coupons/Create '{"code":"TEST10","discountType":"Percentage","discountValue":10,"maxUses":1,"expiryDate":null}'` | 200. Is `null` accepted for `expiryDate`? |
+| [ ] | `send POST /api/Admin/Coupons/Create '{"code":"TEST5","discountType":"Fixed","discountValue":5,"maxUses":null,"expiryDate":"2030-12-31T22:59:59.000"}'` | 200. Is `null` accepted for `maxUses`? Are milliseconds accepted? |
+| [ ] | Same code again, value 101 with Percentage, a past date, type `Other` | Codes and messages. The app blocks 101 and past dates |
+| [ ] | The code in small letters on an order | Is the code case sensitive? The app sends it as typed |
+
+- [ ] Empty code, a code with spaces, value 0, 101٪ and uses 0 each show their message, and nothing is sent
+- [ ] 150 is blocked for نسبة and accepted for مبلغ ثابت
+- [ ] Create with code and value only → success message, and the form is empty again
+- [ ] Pick a date → the field shows it. Open it again → بدون تاريخ clears it, إلغاء keeps it
+- [ ] Past days cannot be picked
+- [ ] Create a coupon that expires today → it works until 23:59:59 Egypt time, and stops after it
+- [ ] Customer app: an order with TEST10 gets 10٪. A second order is rejected (max uses 1)
+- [ ] Customer app: an order with TEST5 gets 5 ج off. Check an order cheaper than 5 ج
+- [ ] Airplane mode + create → message, and the form keeps everything
+
+## 9. Screens 18 and 19 — users
+| Done | Request | What to check |
+|---|---|---|
+| [ ] | `get /api/Admin/Persons/GetAll` | Fields, which are `null` or `""`, roles spelled `User` / `Admin` / `SuperAdmin`, number of rows |
+| [ ] | `get /api/Admin/Persons/GetById/{id with addresses}` | Address fields, `landmark` as `""` |
+
+- [ ] الكل shows everyone, عملاء only `User`, أدمن both `Admin` and `SuperAdmin`. Each badge has its color
+- [ ] Search by part of a name (with and without hamza) and by part of a phone, in English and Arabic digits
+- [ ] `@firstclean.invalid` never appears on any screen. Only a real email shows
+- [ ] personID 2 (the old `@firstclean.app` account) shows its email, because only `@firstclean.invalid` is internal. Confirm this is fine
+- [ ] Open a customer → name, badge, account number, phone, and every address with its landmark and phone
+- [ ] Open a person without addresses → "مفيش عناوين مسجلة"
+- [ ] Open a person from an online order's customer → same name and phone
+- [ ] Missing person: `/admin/users/99999` shows the server message
+
+## 10. Screen 20 — admin profile
+- [ ] Name, phone and the role badge (أدمن or سوبر أدمن) are right
+- [ ] كل الطلبات, قيد الانتظار and أونلاين equal the orders screen
+- [ ] The three shortcuts open their tabs
+- [ ] بياناتي الشخصية and تغيير كلمة السر do nothing. There is no settings section
+- [ ] Change an order's status, come back → the stats follow
+- [ ] Log out → login screen
+
+## 11. After the run
 - [ ] Move every difference to `docs/api.md`
 - [ ] Ask the backend to remove the test orders, items and coupon
 - [ ] After 28 March 2027, place one order and check that `expectedDeliveryDate` is 2 hours ahead of UTC

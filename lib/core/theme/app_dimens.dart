@@ -45,6 +45,10 @@ abstract final class AppDimens {
   static const statusSelectHeightLarge = 48.0;
   static const statusDot = 10.0;
   static const segmentedHeight = 44.0;
+  static const segmentedHeightDense = 40.0;
+  static const headingTop = 13.0;
+  static const headingTopLarge = 10.0;
+  static const headingBottom = 15.0;
   static const stepperWidth = 104.0;
   static const stepperHeight = 36.0;
   static const radioSize = 22.0;

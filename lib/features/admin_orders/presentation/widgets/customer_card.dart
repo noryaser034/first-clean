@@ -1,7 +1,8 @@
 import 'package:first_clean/core/theme/app_dimens.dart';
+import 'package:first_clean/core/theme/app_text_styles.dart';
 import 'package:first_clean/core/widgets/app_card.dart';
+import 'package:first_clean/core/widgets/initial_avatar.dart';
 import 'package:first_clean/features/admin_orders/presentation/admin_order_dimens.dart';
-import 'package:first_clean/features/admin_orders/presentation/widgets/customer_avatar.dart';
 import 'package:first_clean/features/admin_orders/presentation/widgets/customer_text.dart';
 import 'package:flutter/widgets.dart';
 
@@ -33,7 +34,11 @@ class CustomerCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            CustomerAvatar(name: name),
+            InitialAvatar(
+              name: name,
+              size: AdminOrderDimens.customerAvatar,
+              style: AppTextStyles.h3,
+            ),
             const SizedBox(width: AppDimens.s10),
             Expanded(
               child: CustomerText(name: name, phone: phone, address: address),

@@ -4,7 +4,7 @@ abstract final class OfflineOrderStrings {
   static const _separator = ' · ';
 
   static const customer = 'بيانات العميل';
-  static const fullName = '* الاسم بالكامل';
+  static const fullName = 'الاسم بالكامل *';
   static const phone = 'الموبايل (اختياري)';
   static const address = 'العنوان (اختياري)';
   static const item = 'الصنف';

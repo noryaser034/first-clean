@@ -42,5 +42,12 @@ abstract final class AuthApi {
     required String token,
   }) => {_email: _emailOf(login), refreshToken: token};
 
+  static String? phoneOf(String email) {
+    const suffix = '@$_emailDomain';
+    return email.toLowerCase().endsWith(suffix)
+        ? email.substring(0, email.length - suffix.length)
+        : null;
+  }
+
   static String _emailOf(String phone) => '$phone@$_emailDomain';
 }

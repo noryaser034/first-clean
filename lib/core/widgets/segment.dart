@@ -8,26 +8,38 @@ class Segment extends StatelessWidget {
     required this.label,
     required this.isSelected,
     required this.onTap,
+    this.isDense = false,
     super.key,
   });
 
   final String label;
   final bool isSelected;
   final VoidCallback onTap;
+  final bool isDense;
 
-  TextStyle get _textStyle => isSelected
-      ? AppTextStyles.bodySmallStrong
-      : AppTextStyles.bodySmall.copyWith(color: AppColors.textMuted);
+  BorderRadius get _radius =>
+      isDense ? AppRadius.segmentThumbDense : AppRadius.segmentThumb;
+
+  TextStyle get _textStyle => switch ((isDense, isSelected)) {
+    (false, true) => AppTextStyles.bodySmallStrong,
+    (false, false) => AppTextStyles.bodySmall.copyWith(
+      color: AppColors.textMuted,
+    ),
+    (true, true) => AppTextStyles.labelStrong,
+    (true, false) => AppTextStyles.bodyMeta.copyWith(
+      color: AppColors.textMuted,
+    ),
+  };
 
   @override
   Widget build(BuildContext context) {
     return Material(
       color: isSelected ? AppColors.surface : AppColors.transparent,
-      borderRadius: AppRadius.segmentThumb,
+      borderRadius: _radius,
       child: InkWell(
         onTap: onTap,
-        borderRadius: AppRadius.segmentThumb,
-        child: Center(child: Text(label, style: _textStyle)),
+        borderRadius: _radius,
+        child: Center(child: Text(label, maxLines: 1, style: _textStyle)),
       ),
     );
   }

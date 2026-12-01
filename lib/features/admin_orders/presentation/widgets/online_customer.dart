@@ -21,8 +21,8 @@ class OnlineCustomer extends StatelessWidget {
           onTap: context.read<PersonCubit>().load,
         ),
         PersonLoaded(:final person) => CustomerCard(
-          name: person.fullName,
-          phone: person.phoneNumber,
+          name: person.displayName,
+          phone: person.phone,
           address: _address(person.addresses),
         ),
       },

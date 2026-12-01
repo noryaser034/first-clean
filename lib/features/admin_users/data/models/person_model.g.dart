@@ -8,11 +8,11 @@ part of 'person_model.dart';
 
 _PersonModel _$PersonModelFromJson(Map<String, dynamic> json) => _PersonModel(
   personID: (json['personID'] as num).toInt(),
-  firstName: json['firstName'] as String? ?? '',
-  lastName: json['lastName'] as String? ?? '',
-  email: json['email'] as String? ?? '',
-  role: json['role'] as String? ?? '',
-  phoneNumber: json['phoneNumber'] as String? ?? '',
+  firstName: json['firstName'] as String?,
+  lastName: json['lastName'] as String?,
+  email: json['email'] as String?,
+  role: json['role'] as String?,
+  phoneNumber: json['phoneNumber'] as String?,
   addresses:
       (json['addresses'] as List<dynamic>?)
           ?.map((e) => AddressModel.fromJson(e as Map<String, dynamic>))

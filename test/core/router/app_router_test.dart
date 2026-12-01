@@ -29,11 +29,7 @@ const _customerTitles = {
 const _adminTitles = {
   '/admin/orders/104': 'طلب #104',
   '/admin/orders/offline': 'أوردر أوفلاين جديد',
-  Routes.adminItems: 'الأصناف',
-  Routes.adminCoupons: 'كوبون جديد',
-  Routes.adminUsers: 'المستخدمين',
   '/admin/users/12': 'بيانات المستخدم',
-  Routes.adminProfile: 'حسابي',
 };
 
 void main() {

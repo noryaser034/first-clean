@@ -24,9 +24,13 @@ abstract final class AddressStrings {
   static String title(Address address) =>
       [address.area, address.streetName].join(_separator);
 
-  static String details(Address address) => [
+  static String building(Address address) => [
     '$_building ${address.buildingNumber}',
     '$_apartment ${address.apartmentNumber}',
+  ].join(_separator);
+
+  static String details(Address address) => [
+    building(address),
     if (address.landmark.isNotEmpty) address.landmark,
   ].join(_separator);
 }

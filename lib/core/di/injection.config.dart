@@ -31,6 +31,34 @@ import 'package:first_clean/features/addresses/presentation/cubits/addresses_cub
     as _i334;
 import 'package:first_clean/features/addresses/presentation/cubits/new_address_cubit.dart'
     as _i386;
+import 'package:first_clean/features/admin_coupons/data/datasources/coupons_remote_data_source.dart'
+    as _i158;
+import 'package:first_clean/features/admin_coupons/data/repositories/coupons_repository_impl.dart'
+    as _i639;
+import 'package:first_clean/features/admin_coupons/domain/repositories/coupons_repository.dart'
+    as _i441;
+import 'package:first_clean/features/admin_coupons/domain/usecases/create_coupon.dart'
+    as _i1011;
+import 'package:first_clean/features/admin_coupons/presentation/cubits/coupon_form_cubit.dart'
+    as _i121;
+import 'package:first_clean/features/admin_items/data/datasources/admin_items_remote_data_source.dart'
+    as _i21;
+import 'package:first_clean/features/admin_items/data/repositories/admin_items_repository_impl.dart'
+    as _i424;
+import 'package:first_clean/features/admin_items/domain/repositories/admin_items_repository.dart'
+    as _i87;
+import 'package:first_clean/features/admin_items/domain/usecases/create_item.dart'
+    as _i24;
+import 'package:first_clean/features/admin_items/domain/usecases/create_service.dart'
+    as _i422;
+import 'package:first_clean/features/admin_items/domain/usecases/delete_item.dart'
+    as _i14;
+import 'package:first_clean/features/admin_items/domain/usecases/update_service.dart'
+    as _i528;
+import 'package:first_clean/features/admin_items/presentation/cubits/admin_items_cubit.dart'
+    as _i686;
+import 'package:first_clean/features/admin_items/presentation/cubits/item_action_cubit.dart'
+    as _i219;
 import 'package:first_clean/features/admin_orders/data/datasources/admin_orders_remote_data_source.dart'
     as _i996;
 import 'package:first_clean/features/admin_orders/data/repositories/admin_orders_repository_impl.dart'
@@ -63,8 +91,14 @@ import 'package:first_clean/features/admin_users/domain/repositories/persons_rep
     as _i709;
 import 'package:first_clean/features/admin_users/domain/usecases/get_person.dart'
     as _i738;
+import 'package:first_clean/features/admin_users/domain/usecases/get_persons.dart'
+    as _i629;
 import 'package:first_clean/features/admin_users/presentation/cubits/person_cubit.dart'
     as _i820;
+import 'package:first_clean/features/admin_users/presentation/cubits/persons_cubit.dart'
+    as _i243;
+import 'package:first_clean/features/admin_users/presentation/cubits/persons_filter_cubit.dart'
+    as _i31;
 import 'package:first_clean/features/auth/data/datasources/auth_remote_data_source.dart'
     as _i458;
 import 'package:first_clean/features/auth/data/repositories/auth_repository_impl.dart'
@@ -84,7 +118,7 @@ import 'package:first_clean/features/auth/presentation/cubits/session_cubit.dart
 import 'package:first_clean/features/cart/presentation/cubits/cart_cubit.dart'
     as _i107;
 import 'package:first_clean/features/cart/presentation/cubits/checkout_cubit.dart'
-    as _i87;
+    as _i88;
 import 'package:first_clean/features/catalog/data/datasources/catalog_remote_data_source.dart'
     as _i242;
 import 'package:first_clean/features/catalog/data/repositories/catalog_repository_impl.dart'
@@ -93,6 +127,8 @@ import 'package:first_clean/features/catalog/domain/entities/item.dart'
     as _i1039;
 import 'package:first_clean/features/catalog/domain/repositories/catalog_repository.dart'
     as _i902;
+import 'package:first_clean/features/catalog/domain/usecases/get_all_items.dart'
+    as _i1072;
 import 'package:first_clean/features/catalog/domain/usecases/get_orderable_items.dart'
     as _i287;
 import 'package:first_clean/features/catalog/presentation/cubits/catalog_cubit.dart'
@@ -131,6 +167,7 @@ extension GetItInjectableX on _i174.GetIt {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final registerModule = _$RegisterModule();
     gh.factory<_i598.OrdersFilterCubit>(() => _i598.OrdersFilterCubit());
+    gh.factory<_i31.PersonsFilterCubit>(() => _i31.PersonsFilterCubit());
     gh.factory<_i107.CartCubit>(() => _i107.CartCubit());
     gh.factory<_i228.HomeCubit>(() => _i228.HomeCubit());
     gh.lazySingleton<_i558.FlutterSecureStorage>(
@@ -170,11 +207,17 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i361.Dio>(instanceName: 'bareDio'),
       ),
     );
+    gh.factory<_i1072.GetAllItems>(
+      () => _i1072.GetAllItems(gh<_i902.CatalogRepository>()),
+    );
     gh.factory<_i287.GetOrderableItems>(
       () => _i287.GetOrderableItems(gh<_i902.CatalogRepository>()),
     );
     gh.factory<_i455.CatalogCubit>(
       () => _i455.CatalogCubit(gh<_i287.GetOrderableItems>()),
+    );
+    gh.factory<_i686.AdminItemsCubit>(
+      () => _i686.AdminItemsCubit(gh<_i1072.GetAllItems>()),
     );
     gh.lazySingleton<_i361.Dio>(
       () => registerModule.dio(
@@ -184,6 +227,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i776.AddressesRemoteDataSource>(
       () => _i776.AddressesRemoteDataSource(gh<_i361.Dio>()),
+    );
+    gh.lazySingleton<_i158.CouponsRemoteDataSource>(
+      () => _i158.CouponsRemoteDataSource(gh<_i361.Dio>()),
+    );
+    gh.lazySingleton<_i21.AdminItemsRemoteDataSource>(
+      () => _i21.AdminItemsRemoteDataSource(gh<_i361.Dio>()),
     );
     gh.lazySingleton<_i996.AdminOrdersRemoteDataSource>(
       () => _i996.AdminOrdersRemoteDataSource(gh<_i361.Dio>()),
@@ -197,9 +246,15 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i393.OrdersRemoteDataSource>(
       () => _i393.OrdersRemoteDataSource(gh<_i361.Dio>()),
     );
+    gh.lazySingleton<_i441.CouponsRepository>(
+      () => _i639.CouponsRepositoryImpl(gh<_i158.CouponsRemoteDataSource>()),
+    );
     gh.lazySingleton<_i96.AddressesRepository>(
       () =>
           _i225.AddressesRepositoryImpl(gh<_i776.AddressesRemoteDataSource>()),
+    );
+    gh.factory<_i1011.CreateCoupon>(
+      () => _i1011.CreateCoupon(gh<_i441.CouponsRepository>()),
     );
     gh.lazySingleton<_i709.PersonsRepository>(
       () => _i212.PersonsRepositoryImpl(gh<_i662.PersonsRemoteDataSource>()),
@@ -233,8 +288,18 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i1030.OrdersRepository>(
       () => _i914.OrdersRepositoryImpl(gh<_i393.OrdersRemoteDataSource>()),
     );
+    gh.lazySingleton<_i87.AdminItemsRepository>(
+      () =>
+          _i424.AdminItemsRepositoryImpl(gh<_i21.AdminItemsRemoteDataSource>()),
+    );
+    gh.factory<_i121.CouponFormCubit>(
+      () => _i121.CouponFormCubit(gh<_i1011.CreateCoupon>()),
+    );
     gh.factory<_i738.GetPerson>(
       () => _i738.GetPerson(gh<_i709.PersonsRepository>()),
+    );
+    gh.factory<_i629.GetPersons>(
+      () => _i629.GetPersons(gh<_i709.PersonsRepository>()),
     );
     gh.factory<_i990.GetMyOrders>(
       () => _i990.GetMyOrders(gh<_i1030.OrdersRepository>()),
@@ -258,11 +323,14 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i386.NewAddressCubit>(
       () => _i386.NewAddressCubit(gh<_i867.CreateAddress>()),
     );
-    gh.factory<_i87.CheckoutCubit>(
-      () => _i87.CheckoutCubit(gh<_i338.PlaceOrder>()),
+    gh.factory<_i88.CheckoutCubit>(
+      () => _i88.CheckoutCubit(gh<_i338.PlaceOrder>()),
     );
     gh.factory<_i93.OfflineOrderCubit>(
       () => _i93.OfflineOrderCubit(gh<_i539.CreateOfflineOrder>()),
+    );
+    gh.factory<_i243.PersonsCubit>(
+      () => _i243.PersonsCubit(gh<_i629.GetPersons>()),
     );
     gh.factory<_i334.AddressesCubit>(
       () => _i334.AddressesCubit(gh<_i301.GetMyAddresses>()),
@@ -286,11 +354,31 @@ extension GetItInjectableX on _i174.GetIt {
         _orderId,
       ),
     );
+    gh.factory<_i24.CreateItem>(
+      () => _i24.CreateItem(gh<_i87.AdminItemsRepository>()),
+    );
+    gh.factory<_i422.CreateService>(
+      () => _i422.CreateService(gh<_i87.AdminItemsRepository>()),
+    );
+    gh.factory<_i14.DeleteItem>(
+      () => _i14.DeleteItem(gh<_i87.AdminItemsRepository>()),
+    );
+    gh.factory<_i528.UpdateService>(
+      () => _i528.UpdateService(gh<_i87.AdminItemsRepository>()),
+    );
     gh.factory<_i194.OrdersCubit>(
       () => _i194.OrdersCubit(gh<_i990.GetMyOrders>()),
     );
     gh.factory<_i68.AdminOrdersCubit>(
       () => _i68.AdminOrdersCubit(gh<_i894.GetAdminOrders>()),
+    );
+    gh.factory<_i219.ItemActionCubit>(
+      () => _i219.ItemActionCubit(
+        gh<_i24.CreateItem>(),
+        gh<_i422.CreateService>(),
+        gh<_i528.UpdateService>(),
+        gh<_i14.DeleteItem>(),
+      ),
     );
     gh.factory<_i359.AuthCubit>(
       () => _i359.AuthCubit(gh<_i500.Login>(), gh<_i913.Register>()),

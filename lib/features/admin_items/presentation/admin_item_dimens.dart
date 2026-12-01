@@ -1,0 +1,21 @@
+abstract final class AdminItemDimens {
+  static const addButton = 44.0;
+  static const addButtonTop = 18.0;
+  static const itemGap = 10.0;
+  static const expandedGap = 2.0;
+  static const tile = 48.0;
+  static const tileExpanded = 52.0;
+  static const rowHeight = 62.0;
+  static const headTop = 16.0;
+  static const headBottom = 14.0;
+  static const iconBox = 40.0;
+  static const editIcon = 18.0;
+  static const serviceTop = 7.0;
+  static const serviceRow = 44.0;
+  static const serviceNameFlex = 110;
+  static const serviceInfoFlex = 176;
+  static const addTop = 3.0;
+  static const addHeight = 32.0;
+  static const addBottom = 14.0;
+  static const serviceEnd = 3.0;
+}

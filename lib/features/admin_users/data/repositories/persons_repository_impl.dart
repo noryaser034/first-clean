@@ -13,6 +13,12 @@ class PersonsRepositoryImpl implements PersonsRepository {
   final PersonsRemoteDataSource _remote;
 
   @override
+  Future<Either<Failure, List<Person>>> getAll() => guard(() async {
+    final models = await _remote.getAll();
+    return [for (final model in models) model.toEntity()];
+  });
+
+  @override
   Future<Either<Failure, Person>> getById(int personId) =>
       guard(() async => (await _remote.getById(personId)).toEntity());
 }

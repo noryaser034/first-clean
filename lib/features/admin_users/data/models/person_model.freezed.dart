@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PersonModel {
 
- int get personID; String get firstName; String get lastName; String get email; String get role; String get phoneNumber; List<AddressModel> get addresses;
+ int get personID; String? get firstName; String? get lastName; String? get email; String? get role; String? get phoneNumber; List<AddressModel> get addresses;
 /// Create a copy of PersonModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -54,7 +54,7 @@ abstract mixin class $PersonModelCopyWith<$Res>  {
   factory $PersonModelCopyWith(PersonModel value, $Res Function(PersonModel) _then) = _$PersonModelCopyWithImpl;
 @useResult
 $Res call({
- int personID, String firstName, String lastName, String email, String role, String phoneNumber, List<AddressModel> addresses
+ int personID, String? firstName, String? lastName, String? email, String? role, String? phoneNumber, List<AddressModel> addresses
 });
 
 
@@ -71,15 +71,15 @@ class _$PersonModelCopyWithImpl<$Res>
 
 /// Create a copy of PersonModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? personID = null,Object? firstName = null,Object? lastName = null,Object? email = null,Object? role = null,Object? phoneNumber = null,Object? addresses = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? personID = null,Object? firstName = freezed,Object? lastName = freezed,Object? email = freezed,Object? role = freezed,Object? phoneNumber = freezed,Object? addresses = null,}) {
   return _then(PersonModel(
 personID: null == personID ? _self.personID : personID // ignore: cast_nullable_to_non_nullable
-as int,firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
-as String,lastName: null == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
-as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
-as String,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
-as String,phoneNumber: null == phoneNumber ? _self.phoneNumber : phoneNumber // ignore: cast_nullable_to_non_nullable
-as String,addresses: null == addresses ? _self.addresses : addresses // ignore: cast_nullable_to_non_nullable
+as int,firstName: freezed == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
+as String?,lastName: freezed == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
+as String?,email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+as String?,role: freezed == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
+as String?,phoneNumber: freezed == phoneNumber ? _self.phoneNumber : phoneNumber // ignore: cast_nullable_to_non_nullable
+as String?,addresses: null == addresses ? _self.addresses : addresses // ignore: cast_nullable_to_non_nullable
 as List<AddressModel>,
   ));
 }
@@ -165,7 +165,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int personID,  String firstName,  String lastName,  String email,  String role,  String phoneNumber,  List<AddressModel> addresses)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int personID,  String? firstName,  String? lastName,  String? email,  String? role,  String? phoneNumber,  List<AddressModel> addresses)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PersonModel() when $default != null:
 return $default(_that.personID,_that.firstName,_that.lastName,_that.email,_that.role,_that.phoneNumber,_that.addresses);case _:
@@ -186,7 +186,7 @@ return $default(_that.personID,_that.firstName,_that.lastName,_that.email,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int personID,  String firstName,  String lastName,  String email,  String role,  String phoneNumber,  List<AddressModel> addresses)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int personID,  String? firstName,  String? lastName,  String? email,  String? role,  String? phoneNumber,  List<AddressModel> addresses)  $default,) {final _that = this;
 switch (_that) {
 case _PersonModel():
 return $default(_that.personID,_that.firstName,_that.lastName,_that.email,_that.role,_that.phoneNumber,_that.addresses);case _:
@@ -206,7 +206,7 @@ return $default(_that.personID,_that.firstName,_that.lastName,_that.email,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int personID,  String firstName,  String lastName,  String email,  String role,  String phoneNumber,  List<AddressModel> addresses)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int personID,  String? firstName,  String? lastName,  String? email,  String? role,  String? phoneNumber,  List<AddressModel> addresses)?  $default,) {final _that = this;
 switch (_that) {
 case _PersonModel() when $default != null:
 return $default(_that.personID,_that.firstName,_that.lastName,_that.email,_that.role,_that.phoneNumber,_that.addresses);case _:
@@ -221,15 +221,15 @@ return $default(_that.personID,_that.firstName,_that.lastName,_that.email,_that.
 @JsonSerializable()
 
 class _PersonModel extends PersonModel {
-  const _PersonModel({required this.personID, this.firstName = '', this.lastName = '', this.email = '', this.role = '', this.phoneNumber = '',  List<AddressModel> addresses = const <AddressModel>[]}): _addresses = addresses,super._();
+  const _PersonModel({required this.personID, this.firstName, this.lastName, this.email, this.role, this.phoneNumber,  List<AddressModel> addresses = const <AddressModel>[]}): _addresses = addresses,super._();
   factory _PersonModel.fromJson(Map<String, dynamic> json) => _$PersonModelFromJson(json);
 
 @override final  int personID;
-@override@JsonKey() final  String firstName;
-@override@JsonKey() final  String lastName;
-@override@JsonKey() final  String email;
-@override@JsonKey() final  String role;
-@override@JsonKey() final  String phoneNumber;
+@override final  String? firstName;
+@override final  String? lastName;
+@override final  String? email;
+@override final  String? role;
+@override final  String? phoneNumber;
  final  List<AddressModel> _addresses;
 @override@JsonKey() List<AddressModel> get addresses {
   if (_addresses is EqualUnmodifiableListView) return _addresses;
@@ -273,7 +273,7 @@ abstract mixin class _$PersonModelCopyWith<$Res> implements $PersonModelCopyWith
   factory _$PersonModelCopyWith(_PersonModel value, $Res Function(_PersonModel) _then) = __$PersonModelCopyWithImpl;
 @override @useResult
 $Res call({
- int personID, String firstName, String lastName, String email, String role, String phoneNumber, List<AddressModel> addresses
+ int personID, String? firstName, String? lastName, String? email, String? role, String? phoneNumber, List<AddressModel> addresses
 });
 
 
@@ -290,15 +290,15 @@ class __$PersonModelCopyWithImpl<$Res>
 
 /// Create a copy of PersonModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? personID = null,Object? firstName = null,Object? lastName = null,Object? email = null,Object? role = null,Object? phoneNumber = null,Object? addresses = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? personID = null,Object? firstName = freezed,Object? lastName = freezed,Object? email = freezed,Object? role = freezed,Object? phoneNumber = freezed,Object? addresses = null,}) {
   return _then(_PersonModel(
 personID: null == personID ? _self.personID : personID // ignore: cast_nullable_to_non_nullable
-as int,firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
-as String,lastName: null == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
-as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
-as String,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
-as String,phoneNumber: null == phoneNumber ? _self.phoneNumber : phoneNumber // ignore: cast_nullable_to_non_nullable
-as String,addresses: null == addresses ? _self._addresses : addresses // ignore: cast_nullable_to_non_nullable
+as int,firstName: freezed == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
+as String?,lastName: freezed == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
+as String?,email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+as String?,role: freezed == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
+as String?,phoneNumber: freezed == phoneNumber ? _self.phoneNumber : phoneNumber // ignore: cast_nullable_to_non_nullable
+as String?,addresses: null == addresses ? _self._addresses : addresses // ignore: cast_nullable_to_non_nullable
 as List<AddressModel>,
   ));
 }

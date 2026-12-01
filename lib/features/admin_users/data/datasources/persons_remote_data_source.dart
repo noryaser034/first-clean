@@ -10,6 +10,16 @@ class PersonsRemoteDataSource {
 
   final Dio _dio;
 
+  Future<List<PersonModel>> getAll() async {
+    final response = await _dio.get<Map<String, dynamic>>(
+      Endpoints.adminPersons,
+    );
+    return ApiResponse.fromJson(
+      response.data!,
+      PersonModel.listFromJson,
+    ).requireData;
+  }
+
   Future<PersonModel> getById(int personId) async {
     final response = await _dio.get<Map<String, dynamic>>(
       Endpoints.adminPerson(personId),

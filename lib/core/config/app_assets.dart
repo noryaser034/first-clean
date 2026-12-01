@@ -8,6 +8,8 @@ abstract final class AppAssets {
   static const search = 'assets/icons/search.svg';
   static const clock = 'assets/icons/clock.svg';
   static const orders = 'assets/icons/orders.svg';
+  static const edit = 'assets/icons/edit.svg';
+  static const mail = 'assets/icons/mail.svg';
   static const delete = 'assets/icons/delete.svg';
   static const ticket = 'assets/icons/ticket.svg';
   static const calendar = 'assets/icons/calendar.svg';

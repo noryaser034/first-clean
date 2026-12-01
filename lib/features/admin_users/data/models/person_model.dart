@@ -11,24 +11,29 @@ abstract class PersonModel with _$PersonModel {
 
   const factory PersonModel({
     required int personID,
-    @Default('') String firstName,
-    @Default('') String lastName,
-    @Default('') String email,
-    @Default('') String role,
-    @Default('') String phoneNumber,
+    String? firstName,
+    String? lastName,
+    String? email,
+    String? role,
+    String? phoneNumber,
     @Default(<AddressModel>[]) List<AddressModel> addresses,
   }) = _PersonModel;
 
   factory PersonModel.fromJson(Map<String, dynamic> json) =>
       _$PersonModelFromJson(json);
 
+  static List<PersonModel> listFromJson(Object? json) => [
+    for (final person in json! as List<dynamic>)
+      PersonModel.fromJson(person as Map<String, dynamic>),
+  ];
+
   Person toEntity() => Person(
     personID: personID,
-    firstName: firstName,
-    lastName: lastName,
-    email: email,
-    role: role,
-    phoneNumber: phoneNumber,
+    firstName: firstName ?? '',
+    lastName: lastName ?? '',
+    email: email ?? '',
+    role: role ?? '',
+    phoneNumber: phoneNumber ?? '',
     addresses: [for (final address in addresses) address.toEntity()],
   );
 }

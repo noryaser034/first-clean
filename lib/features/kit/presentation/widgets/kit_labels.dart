@@ -20,7 +20,9 @@ class KitLabels extends StatelessWidget {
           for (final option in KitStatuses.options)
             StatusBadge(statusName: option.name),
         ]),
-        _wrap([for (final role in UserRole.values) RoleBadge(role: role)]),
+        _wrap([
+          for (final role in UserRole.values) RoleBadge(roleName: role.apiName),
+        ]),
         _wrap(const [SourceTag(isOnline: true), SourceTag(isOnline: false)]),
       ],
     );
