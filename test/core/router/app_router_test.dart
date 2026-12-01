@@ -27,8 +27,7 @@ const _customerTitles = {
 };
 
 const _adminTitles = {
-  Routes.adminOrders: 'الطلبات',
-  '/admin/orders/104': 'تفاصيل الطلب',
+  '/admin/orders/104': 'طلب #104',
   '/admin/orders/offline': 'أوردر أوفلاين جديد',
   Routes.adminItems: 'الأصناف',
   Routes.adminCoupons: 'كوبون جديد',

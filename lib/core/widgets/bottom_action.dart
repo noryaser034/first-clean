@@ -4,10 +4,16 @@ import 'package:first_clean/core/theme/app_dimens.dart';
 import 'package:flutter/widgets.dart';
 
 class BottomAction extends StatelessWidget {
-  const BottomAction({required this.action, required this.child, super.key});
+  const BottomAction({
+    required this.action,
+    required this.child,
+    this.bottom = AppDimens.actionBottom,
+    super.key,
+  });
 
   final Widget action;
   final Widget child;
+  final double bottom;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +33,7 @@ class BottomAction extends StatelessWidget {
             AppDimens.screenPadding,
             AppDimens.s8,
             AppDimens.screenPadding,
-            max(AppDimens.actionBottom, inset + AppDimens.s12),
+            max(bottom, inset + AppDimens.s12),
           ),
           child: action,
         ),

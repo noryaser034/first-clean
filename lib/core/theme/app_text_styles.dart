@@ -31,6 +31,9 @@ abstract final class AppTextStyles {
   static final rowTitle = _semiBold(14);
   static final label = _semiBold(13).copyWith(color: AppColors.textMuted);
 
+  static final captionLabel = _semiBold(12)
+      .copyWith(color: AppColors.textMuted);
+
   static final tagline = _regular(16);
   static final body = _regular(15);
   static final bodySmall = _regular(14);

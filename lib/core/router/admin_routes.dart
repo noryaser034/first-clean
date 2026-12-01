@@ -1,8 +1,12 @@
 import 'package:first_clean/core/config/app_strings.dart';
+import 'package:first_clean/core/router/admin_order_route.dart';
 import 'package:first_clean/core/router/admin_shell.dart';
 import 'package:first_clean/core/router/fade_page.dart';
+import 'package:first_clean/core/router/navigator_keys.dart';
 import 'package:first_clean/core/router/placeholder_route.dart';
 import 'package:first_clean/core/router/routes.dart';
+import 'package:first_clean/features/admin_orders/presentation/pages/admin_orders_page.dart';
+import 'package:first_clean/features/admin_orders/presentation/pages/offline_order_page.dart';
 import 'package:first_clean/features/auth/presentation/widgets/session_logout_button.dart';
 import 'package:go_router/go_router.dart';
 
@@ -32,20 +36,16 @@ final adminShellRoute = StatefulShellRoute.indexedStack(
   ],
 );
 
-final _orders = placeholderRoute(
-  Routes.adminOrders,
-  AppStrings.orders,
+final _orders = GoRoute(
+  path: Routes.adminOrders,
+  builder: (_, _) => const AdminOrdersPage(),
   routes: [
-    placeholderRoute(
-      Routes.offlineOrderPath,
-      AppStrings.offlineOrder,
-      fullScreen: true,
+    GoRoute(
+      path: Routes.offlineOrderPath,
+      parentNavigatorKey: NavigatorKeys.root,
+      builder: (_, _) => const OfflineOrderPage(),
     ),
-    placeholderRoute(
-      Routes.orderPath,
-      AppStrings.orderDetails,
-      fullScreen: true,
-    ),
+    adminOrderRoute,
   ],
 );
 

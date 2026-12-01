@@ -21,6 +21,8 @@ abstract final class AppRadius {
   static const searchField = BorderRadius.all(Radius.circular(14));
   static const countBadge = BorderRadius.all(Radius.circular(9));
   static const promoCode = BorderRadius.all(Radius.circular(13));
+  static const addLine = BorderRadius.all(Radius.circular(9));
+  static const fab = BorderRadius.all(Radius.circular(26));
   static const chip = BorderRadius.all(Radius.circular(16));
   static const stepper = BorderRadius.all(Radius.circular(18));
 }
