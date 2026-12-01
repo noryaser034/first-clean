@@ -27,6 +27,39 @@ de-obfuscate future crash traces, and never commit them.
   change, not a security change. Admin and customer auth were exercised live with the real
   accounts and behave as expected (User→/home, Admin→/admin/orders by JWT role).
 
+## Trade-off: stored password for persistent sessions (2026-12-01, by request)
+
+To meet the product rule "stay logged in until you log out yourself", the app now stores the
+login phone and **password** in `flutter_secure_storage` (iOS Keychain, Android
+Keystore-backed `EncryptedSharedPreferences`) and, when a token refresh fails, silently logs
+in again with them and retries. This is the only way to keep the **admin** signed in, because
+the backend's `RefreshAccessToken` is keyed by email and the admin has none (see api.md), so
+its refresh always fails.
+
+What this buys: sessions survive restarts and expiry with no re-typing, for every role.
+
+The cost, accepted on request:
+
+- A stored password is **reusable** and cannot be revoked server-side the way a refresh token
+  can. If an attacker extracts the device's secure storage (a rooted/jailbroken or malware-
+  infected device, or a forensic extraction), they get a credential that logs in until the
+  password is changed — worse than a stealable refresh token.
+- It is a second copy of the secret at rest. We reduce the blast radius with the rules below,
+  but we do not remove it.
+
+Mitigations in the app:
+
+- Stored only in the OS secure enclave, device-only (`first_unlock_this_device`), never in
+  shared prefs, logs, analytics or crash output. There is no logging interceptor.
+- Sent **only** to `POST /api/Auth/Login`, nowhere else.
+- **Deleted** on logout, on any non-connectivity login failure (e.g. wrong password), and when
+  a silent re-login is itself rejected.
+- Excluded from backups: Android `allowBackup=false` + data-extraction rules exclude the
+  store; iOS Keychain `ThisDeviceOnly` accessibility keeps it off iCloud/encrypted backups.
+
+The clean long-term fix is still backend-side (give admins an email, or let refresh accept
+phone/personID), which would let us drop the stored password entirely.
+
 ## Summary
 
 | # | Finding | Severity | Where | Status |

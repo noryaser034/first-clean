@@ -15,6 +15,7 @@ import 'package:first_clean/core/di/register_module.dart' as _i430;
 import 'package:first_clean/core/network/auth_interceptor.dart' as _i509;
 import 'package:first_clean/core/network/refresh_interceptor.dart' as _i226;
 import 'package:first_clean/core/network/session_refresher.dart' as _i571;
+import 'package:first_clean/core/session/credential_store.dart' as _i380;
 import 'package:first_clean/core/session/session_expiry.dart' as _i988;
 import 'package:first_clean/core/session/session_storage.dart' as _i453;
 import 'package:first_clean/features/addresses/data/datasources/addresses_remote_data_source.dart'
@@ -178,18 +179,14 @@ extension GetItInjectableX on _i174.GetIt {
       () => registerModule.bareDioClient,
       instanceName: 'bareDio',
     );
+    gh.lazySingleton<_i380.CredentialStore>(
+      () => _i380.CredentialStore(gh<_i558.FlutterSecureStorage>()),
+    );
     gh.lazySingleton<_i453.SessionStorage>(
       () => _i453.SessionStorage(gh<_i558.FlutterSecureStorage>()),
     );
     gh.lazySingleton<_i509.AuthInterceptor>(
       () => _i509.AuthInterceptor(gh<_i453.SessionStorage>()),
-    );
-    gh.lazySingleton<_i571.SessionRefresher>(
-      () => _i571.SessionRefresher(
-        gh<_i361.Dio>(instanceName: 'bareDio'),
-        gh<_i453.SessionStorage>(),
-        gh<_i988.SessionExpiry>(),
-      ),
     );
     gh.lazySingleton<_i242.CatalogRemoteDataSource>(
       () =>
@@ -197,6 +194,14 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factoryParam<_i67.ItemSelectionCubit, _i1039.Item, dynamic>(
       (item, _) => _i67.ItemSelectionCubit(item),
+    );
+    gh.lazySingleton<_i571.SessionRefresher>(
+      () => _i571.SessionRefresher(
+        gh<_i361.Dio>(instanceName: 'bareDio'),
+        gh<_i453.SessionStorage>(),
+        gh<_i988.SessionExpiry>(),
+        gh<_i380.CredentialStore>(),
+      ),
     );
     gh.lazySingleton<_i902.CatalogRepository>(
       () => _i379.CatalogRepositoryImpl(gh<_i242.CatalogRemoteDataSource>()),
@@ -249,6 +254,13 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i441.CouponsRepository>(
       () => _i639.CouponsRepositoryImpl(gh<_i158.CouponsRemoteDataSource>()),
     );
+    gh.lazySingleton<_i517.AuthRepository>(
+      () => _i202.AuthRepositoryImpl(
+        gh<_i458.AuthRemoteDataSource>(),
+        gh<_i453.SessionStorage>(),
+        gh<_i380.CredentialStore>(),
+      ),
+    );
     gh.lazySingleton<_i96.AddressesRepository>(
       () =>
           _i225.AddressesRepositoryImpl(gh<_i776.AddressesRemoteDataSource>()),
@@ -259,11 +271,13 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i709.PersonsRepository>(
       () => _i212.PersonsRepositoryImpl(gh<_i662.PersonsRemoteDataSource>()),
     );
-    gh.lazySingleton<_i517.AuthRepository>(
-      () => _i202.AuthRepositoryImpl(
-        gh<_i458.AuthRemoteDataSource>(),
-        gh<_i453.SessionStorage>(),
-      ),
+    gh.factory<_i500.Login>(() => _i500.Login(gh<_i517.AuthRepository>()));
+    gh.factory<_i540.Logout>(() => _i540.Logout(gh<_i517.AuthRepository>()));
+    gh.factory<_i913.Register>(
+      () => _i913.Register(gh<_i517.AuthRepository>()),
+    );
+    gh.factory<_i545.RestoreSession>(
+      () => _i545.RestoreSession(gh<_i517.AuthRepository>()),
     );
     gh.lazySingleton<_i882.AdminOrdersRepository>(
       () => _i537.AdminOrdersRepositoryImpl(
@@ -326,8 +340,18 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i88.CheckoutCubit>(
       () => _i88.CheckoutCubit(gh<_i338.PlaceOrder>()),
     );
+    gh.factory<_i359.AuthCubit>(
+      () => _i359.AuthCubit(gh<_i500.Login>(), gh<_i913.Register>()),
+    );
     gh.factory<_i93.OfflineOrderCubit>(
       () => _i93.OfflineOrderCubit(gh<_i539.CreateOfflineOrder>()),
+    );
+    gh.lazySingleton<_i585.SessionCubit>(
+      () => _i585.SessionCubit(
+        gh<_i545.RestoreSession>(),
+        gh<_i540.Logout>(),
+        gh<_i988.SessionExpiry>(),
+      ),
     );
     gh.factory<_i243.PersonsCubit>(
       () => _i243.PersonsCubit(gh<_i629.GetPersons>()),
@@ -337,14 +361,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factoryParam<_i820.PersonCubit, int, dynamic>(
       (_personId, _) => _i820.PersonCubit(gh<_i738.GetPerson>(), _personId),
-    );
-    gh.factory<_i500.Login>(() => _i500.Login(gh<_i517.AuthRepository>()));
-    gh.factory<_i540.Logout>(() => _i540.Logout(gh<_i517.AuthRepository>()));
-    gh.factory<_i913.Register>(
-      () => _i913.Register(gh<_i517.AuthRepository>()),
-    );
-    gh.factory<_i545.RestoreSession>(
-      () => _i545.RestoreSession(gh<_i517.AuthRepository>()),
     );
     gh.factoryParam<_i203.AdminOrderCubit, int, dynamic>(
       (_orderId, _) => _i203.AdminOrderCubit(
@@ -372,6 +388,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i68.AdminOrdersCubit>(
       () => _i68.AdminOrdersCubit(gh<_i894.GetAdminOrders>()),
     );
+    gh.lazySingleton<_i583.GoRouter>(
+      () => registerModule.router(gh<_i585.SessionCubit>()),
+    );
     gh.factory<_i219.ItemActionCubit>(
       () => _i219.ItemActionCubit(
         gh<_i24.CreateItem>(),
@@ -379,19 +398,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i528.UpdateService>(),
         gh<_i14.DeleteItem>(),
       ),
-    );
-    gh.factory<_i359.AuthCubit>(
-      () => _i359.AuthCubit(gh<_i500.Login>(), gh<_i913.Register>()),
-    );
-    gh.lazySingleton<_i585.SessionCubit>(
-      () => _i585.SessionCubit(
-        gh<_i545.RestoreSession>(),
-        gh<_i540.Logout>(),
-        gh<_i988.SessionExpiry>(),
-      ),
-    );
-    gh.lazySingleton<_i583.GoRouter>(
-      () => registerModule.router(gh<_i585.SessionCubit>()),
     );
     return this;
   }

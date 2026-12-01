@@ -3,6 +3,7 @@ import 'package:first_clean/core/config/auth_api.dart';
 import 'package:first_clean/core/network/bare_dio.dart';
 import 'package:first_clean/core/network/envelope.dart';
 import 'package:first_clean/core/session/auth_tokens.dart';
+import 'package:first_clean/core/session/credential_store.dart';
 import 'package:first_clean/core/session/session_expiry.dart';
 import 'package:first_clean/core/session/session_storage.dart';
 import 'package:first_clean/core/session/stored_session.dart';
@@ -10,13 +11,19 @@ import 'package:injectable/injectable.dart';
 
 @lazySingleton
 class SessionRefresher {
-  SessionRefresher(@bareDio this._dio, this._storage, this._expiry);
+  SessionRefresher(
+    @bareDio this._dio,
+    this._storage,
+    this._expiry,
+    this._credentials,
+  );
 
   static const _rejections = {400, 401, 403};
 
   final Dio _dio;
   final SessionStorage _storage;
   final SessionExpiry _expiry;
+  final CredentialStore _credentials;
   Future<String?>? _ongoing;
 
   Future<String?> refresh(String rejectedToken) =>
@@ -26,7 +33,7 @@ class SessionRefresher {
     final stored = await _storage.read();
     if (stored == null) return null;
     if (stored.accessToken != rejectedToken) return stored.accessToken;
-    final tokens = await _requestTokens(stored);
+    final tokens = await _requestTokens(stored) ?? await _reLogin();
     if (await _storage.read() != stored) return null;
     return tokens == null ? _expire(stored.login) : _save(stored, tokens);
   }
@@ -52,6 +59,26 @@ class SessionRefresher {
     }
   }
 
+  Future<AuthTokens?> _reLogin() async {
+    final credentials = await _credentials.read();
+    if (credentials == null) return null;
+    try {
+      final response = await _dio.post<Object?>(
+        AuthApi.loginPath,
+        data: AuthApi.login(
+          login: credentials.login,
+          password: credentials.password,
+        ),
+      );
+      return AuthTokens.fromBody(Envelope.accepted(response.data));
+    } on DioException catch (error) {
+      if (_isRejected(error)) await _credentials.clear();
+      return null;
+    } on Object {
+      return null;
+    }
+  }
+
   bool _isRejected(DioException error) =>
       _rejections.contains(error.response?.statusCode);
 
@@ -67,6 +94,7 @@ class SessionRefresher {
 
   Future<String?> _expire(String phone) async {
     await _storage.clear();
+    await _credentials.clear();
     _expiry.notifyExpired(phone: phone);
     return null;
   }

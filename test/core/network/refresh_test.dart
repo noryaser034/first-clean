@@ -44,10 +44,49 @@ void main() {
     });
   });
 
-  test('a rejected refresh logs out once', () async {
+  test('a failed refresh falls back to a silent re-login', () async {
+    setUpWith(
+      () async => (status: 400, body: {'isSuccess': false}),
+      saved: (login: '01012345678', password: 'secret12'),
+      accepted: {'Bearer fresh'},
+    );
+    final response = await dio.get<Map<String, dynamic>>('/a');
+    expect(response.data!['path'], '/a');
+    expect(refreshes, 1);
+    expect(relogins, 1);
+    expect(expirations, 0);
+    expect(adapter.sent[AuthApi.loginPath], {
+      'phoneNumber': '01012345678',
+      'password': 'secret12',
+    });
+    expect((await storage.read())?.accessToken, 'fresh');
+    expect(await credentials.read(), (
+      login: '01012345678',
+      password: 'secret12',
+    ));
+  });
+
+  test(
+    'a silent re-login with wrong credentials logs out and clears',
+    () async {
+      setUpWith(
+        () async => (status: 400, body: {'isSuccess': false}),
+        saved: (login: '01012345678', password: 'secret12'),
+        onLogin: () async => (status: 400, body: 'Invalid credentials'),
+      );
+      await expectFailure();
+      expect(relogins, 1);
+      expect(expirations, 1);
+      expect(await storage.read(), isNull);
+      expect(await credentials.read(), isNull);
+    },
+  );
+
+  test('a rejected refresh without saved credentials logs out once', () async {
     setUpWith(() async => (status: 400, body: {'isSuccess': false}));
     await Future.wait([expectFailure(), expectFailure()]);
     expect(await storage.read(), isNull);
+    expect(relogins, 0);
     expect(expirations, 1);
   });
 

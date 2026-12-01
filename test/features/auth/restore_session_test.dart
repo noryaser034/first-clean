@@ -1,3 +1,4 @@
+import 'package:first_clean/core/session/credential_store.dart';
 import 'package:dio/dio.dart';
 import 'package:first_clean/core/session/session_storage.dart';
 import 'package:first_clean/core/session/user_role.dart';
@@ -18,7 +19,11 @@ void main() {
 
   Future<Session?> restore(Map<String, String> stored) async {
     FlutterSecureStorage.setMockInitialValues(stored);
-    final repository = AuthRepositoryImpl(AuthRemoteDataSource(Dio()), storage);
+    final repository = AuthRepositoryImpl(
+      AuthRemoteDataSource(Dio()),
+      storage,
+      const CredentialStore(FlutterSecureStorage()),
+    );
     return (await repository.restoreSession()).toNullable()!.toNullable();
   }
 
