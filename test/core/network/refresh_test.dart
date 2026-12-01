@@ -32,18 +32,6 @@ void main() {
     expect(stored?.refreshToken, 'refresh-2');
   });
 
-  test('an email session refreshes with its own email', () async {
-    setUpWith(
-      () async => (status: 200, body: renewed),
-      stored: storedValues('old', login: 'admin@mail.com'),
-    );
-    await dio.get<Map<String, dynamic>>('/a');
-    expect(adapter.sent[AuthApi.refreshPath], {
-      'email': 'admin@mail.com',
-      'refreshToken': 'refresh-1',
-    });
-  });
-
   test('a rejected refresh logs out once', () async {
     setUpWith(() async => (status: 400, body: {'isSuccess': false}));
     await Future.wait([expectFailure(), expectFailure()]);

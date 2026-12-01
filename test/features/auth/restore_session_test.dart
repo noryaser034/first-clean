@@ -49,6 +49,12 @@ void main() {
     expect(await storage.read(), isNull);
   });
 
+  test('a session without a phone login is cleared', () async {
+    final stored = storedValues(fakeToken('Admin'), login: 'admin@mail.com');
+    expect(await restore(stored), isNull);
+    expect(await storage.read(), isNull);
+  });
+
   test('unreadable sessions are cleared', () async {
     expect(await restore(storedValues('garbage')), isNull);
     expect(await restore({SessionStorage.key: 'not json'}), isNull);

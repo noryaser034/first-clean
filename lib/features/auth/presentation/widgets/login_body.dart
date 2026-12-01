@@ -1,10 +1,8 @@
 import 'package:first_clean/core/theme/app_dimens.dart';
-import 'package:first_clean/features/auth/presentation/auth_dimens.dart';
 import 'package:first_clean/features/auth/presentation/auth_navigation.dart';
 import 'package:first_clean/features/auth/presentation/auth_strings.dart';
 import 'package:first_clean/features/auth/presentation/widgets/auth_heading.dart';
 import 'package:first_clean/features/auth/presentation/widgets/auth_switch_row.dart';
-import 'package:first_clean/features/auth/presentation/widgets/login_footer.dart';
 import 'package:first_clean/features/auth/presentation/widgets/login_form.dart';
 import 'package:first_clean/features/auth/presentation/widgets/login_header.dart';
 import 'package:flutter/widgets.dart';
@@ -49,9 +47,7 @@ class LoginBody extends StatelessWidget {
         linkLabel: AuthStrings.createAccountLink,
         onPressed: context.openRegister,
       ),
-      const Spacer(),
-      const LoginFooter(),
-      const SizedBox(height: AuthDimens.footerBottom),
+      const SizedBox(height: AppDimens.s24),
     ],
   );
 }

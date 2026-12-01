@@ -95,7 +95,6 @@
 <text x="3047.0" y="880.0" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">‏تسجيل الدخول</text>
 <text x="3117.0" y="956" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="14" font-weight="400" fill="#6B7785" text-anchor="middle">‏معندكش حساب؟</text>
 <text x="3007.0" y="956" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="14" font-weight="700" fill="#1E6FD9" text-anchor="middle">‏اعمل حساب جديد</text>
-<text x="3047.0" y="1084" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="12" font-weight="400" fill="#6B7785" text-anchor="middle">‏نفس الشاشة للعميل والأدمن</text>
 </g>
 <g id="S3 حساب جديد">
 <text x="2780" y="272" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="18" font-weight="700" fill="#16212B" text-anchor="end">‏3 · حساب جديد</text>
@@ -641,26 +640,18 @@
 <text x="388" y="1758" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="14" font-weight="600" fill="#16212B" text-anchor="end">‏تغيير كلمة السر</text>
 <path d="M125 1746 L119 1752 L125 1758" fill="none" stroke="#6B7785" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
 <text x="450" y="1802" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="14" font-weight="700" fill="#6B7785" text-anchor="end">‏الإعدادات</text>
-<rect x="100" y="1812" width="350" height="96" rx="16" fill="#FFFFFF" stroke="#E3E8ED" stroke-width="1"/>
+<rect x="100" y="1812" width="350" height="48" rx="16" fill="#FFFFFF" stroke="#E3E8ED" stroke-width="1"/>
 <rect x="400" y="1820" width="32" height="32" rx="10" fill="#E8F1FD"/>
 <g transform="translate(404,1824)">
-<path d="M6 17 V11 C6 4 18 4 18 11 V17 H6 Z M4 17 H20 M10 20 H14" fill="none" stroke="#1E6FD9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-</g>
-<text x="388" y="1842" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="14" font-weight="600" fill="#16212B" text-anchor="end">‏الإشعارات</text>
-<rect x="116" y="1823" width="44" height="26" rx="13" fill="#1E6FD9"/>
-<circle cx="147" cy="1836" r="10" fill="#FFFFFF"/>
-<line x1="116" y1="1860" x2="434" y2="1860" stroke="#E3E8ED"/>
-<rect x="400" y="1868" width="32" height="32" rx="10" fill="#E8F1FD"/>
-<g transform="translate(404,1872)">
 <circle cx="12" cy="12" r="9" fill="none" stroke="#1E6FD9" stroke-width="1.8"/>
 <path d="M3 12 H21 M12 3 C7 8 7 16 12 21 C17 16 17 8 12 3" fill="none" stroke="#1E6FD9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
 </g>
-<text x="388" y="1890" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="14" font-weight="600" fill="#16212B" text-anchor="end">‏اللغة</text>
-<path d="M125 1878 L119 1884 L125 1890" fill="none" stroke="#6B7785" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-<text x="138" y="1889" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="13" font-weight="400" fill="#6B7785" text-anchor="start">‏العربية</text>
-<rect x="100" y="1922" width="350" height="46" rx="14" fill="#FDECEC"/>
-<path d="M329.0 1937 H334.0 V1953 H329.0 M326.0 1941 L320.0 1945 L326.0 1949 M320.0 1945 H330.0" fill="none" stroke="#D64545" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-<text x="305.0" y="1951" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="15" font-weight="700" fill="#D64545" text-anchor="end">‏تسجيل الخروج</text>
+<text x="388" y="1842" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="14" font-weight="600" fill="#16212B" text-anchor="end">‏اللغة</text>
+<path d="M125 1830 L119 1836 L125 1842" fill="none" stroke="#6B7785" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<text x="138" y="1841" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="13" font-weight="400" fill="#6B7785" text-anchor="start">‏العربية</text>
+<rect x="100" y="1874" width="350" height="46" rx="14" fill="#FDECEC"/>
+<path d="M329.0 1889 H334.0 V1905 H329.0 M326.0 1893 L320.0 1897 L326.0 1901 M320.0 1897 H330.0" fill="none" stroke="#D64545" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<text x="305.0" y="1903" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="15" font-weight="700" fill="#D64545" text-anchor="end">‏تسجيل الخروج</text>
 <path d="M80 2064 H470 V2112 A36 36 0 0 1 434 2148 H116 A36 36 0 0 1 80 2112 Z" fill="#FFFFFF" stroke="#E3E8ED"/>
 <path d="M412 2087 L421 2079 L430 2087 M414 2085.5 V2097 H428 V2085.5 M419 2097 V2091 H423 V2097" fill="none" stroke="#6B7785" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
 <text x="421" y="2118" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="12" font-weight="400" fill="#6B7785" text-anchor="middle">‏الرئيسية</text>
@@ -1193,18 +1184,9 @@
 </g>
 <text x="388" y="2904" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="14" font-weight="600" fill="#16212B" text-anchor="end">‏المستخدمين</text>
 <path d="M125 2892 L119 2898 L125 2904" fill="none" stroke="#6B7785" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-<text x="450" y="2948" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="14" font-weight="700" fill="#6B7785" text-anchor="end">‏الإعدادات</text>
-<rect x="100" y="2958" width="350" height="48" rx="16" fill="#FFFFFF" stroke="#E3E8ED" stroke-width="1"/>
-<rect x="400" y="2966" width="32" height="32" rx="10" fill="#E8F1FD"/>
-<g transform="translate(404,2970)">
-<path d="M6 17 V11 C6 4 18 4 18 11 V17 H6 Z M4 17 H20 M10 20 H14" fill="none" stroke="#1E6FD9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-</g>
-<text x="388" y="2988" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="14" font-weight="600" fill="#16212B" text-anchor="end">‏إشعار بكل طلب جديد</text>
-<rect x="116" y="2969" width="44" height="26" rx="13" fill="#1E6FD9"/>
-<circle cx="147" cy="2982" r="10" fill="#FFFFFF"/>
-<rect x="100" y="3018" width="350" height="46" rx="14" fill="#FDECEC"/>
-<path d="M329.0 3033 H334.0 V3049 H329.0 M326.0 3037 L320.0 3041 L326.0 3045 M320.0 3041 H330.0" fill="none" stroke="#D64545" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-<text x="305.0" y="3047" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="15" font-weight="700" fill="#D64545" text-anchor="end">‏تسجيل الخروج</text>
+<rect x="100" y="2942" width="350" height="46" rx="14" fill="#FDECEC"/>
+<path d="M329.0 2957 H334.0 V2973 H329.0 M326.0 2961 L320.0 2965 L326.0 2969 M320.0 2965 H330.0" fill="none" stroke="#D64545" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<text x="305.0" y="2971" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="15" font-weight="700" fill="#D64545" text-anchor="end">‏تسجيل الخروج</text>
 <path d="M80 3078 H470 V3126 A36 36 0 0 1 434 3162 H116 A36 36 0 0 1 80 3126 Z" fill="#FFFFFF" stroke="#E3E8ED"/>
 <path d="M423 3093 H439 V3111 H423 Z M427 3098 H435 M427 3102 H435 M427 3106 H432" fill="none" stroke="#6B7785" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
 <text x="431" y="3132" font-family="Cairo, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif" font-size="11" font-weight="400" fill="#6B7785" text-anchor="middle">‏الطلبات</text>

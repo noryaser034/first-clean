@@ -1,5 +1,4 @@
 import 'package:first_clean/core/session/user_role.dart';
-import 'package:first_clean/core/utils/login_id.dart';
 
 abstract final class AuthApi {
   static const loginPath = '/api/Auth/Login';
@@ -43,13 +42,5 @@ abstract final class AuthApi {
     required String token,
   }) => {_email: _emailOf(login), refreshToken: token};
 
-  static String contact(String login) {
-    const suffix = '@$_emailDomain';
-    return login.endsWith(suffix)
-        ? login.substring(0, login.length - suffix.length)
-        : login;
-  }
-
-  static String _emailOf(String login) =>
-      LoginId.isEmail(login) ? login : '$login@$_emailDomain';
+  static String _emailOf(String phone) => '$phone@$_emailDomain';
 }

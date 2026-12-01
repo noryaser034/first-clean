@@ -594,7 +594,7 @@ Live server notes (verified 2026-11-30, these win over the text above)
 - POST /api/Auth/RefreshAccessToken: {email, refreshToken}. data = accessToken, refreshToken (rotated).
 - JWT: first name in http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name,
   role in http://schemas.microsoft.com/ws/2008/06/identity/claims/role.
-- The app builds the email from the phone: 01XXXXXXXXX@firstclean.invalid.
+- The app always builds the email from the phone: 01XXXXXXXXX@firstclean.invalid. Accounts with any other email cannot sign in to the app.
 - Addresses/Create: landmark must be "" when empty, null returns 400 (validation errors).
 - Orders/Create: couponCode must be "" when empty, null returns 400 (validation errors).
 - Orders/Create: itemServiceID 0 returns 400 "Invalid item", IDs 1 and 2 work.

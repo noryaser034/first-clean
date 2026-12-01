@@ -3,9 +3,8 @@ import 'package:first_clean/features/auth/presentation/auth_dimens.dart';
 import 'package:first_clean/features/auth/presentation/cubits/auth_cubit.dart';
 import 'package:first_clean/features/auth/presentation/login_controllers.dart';
 import 'package:first_clean/features/auth/presentation/widgets/auth_submit_button.dart';
-import 'package:first_clean/features/auth/presentation/widgets/login_field.dart';
-import 'package:first_clean/features/auth/presentation/widgets/login_mode_link.dart';
 import 'package:first_clean/features/auth/presentation/widgets/login_password_field.dart';
+import 'package:first_clean/features/auth/presentation/widgets/phone_field.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -39,8 +38,8 @@ class _LoginFormState extends State<LoginForm> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          LoginField(controllers: _controllers),
-          LoginModeLink(controllers: _controllers),
+          PhoneField(controller: _controllers.phone),
+          const SizedBox(height: AuthDimens.fieldGap),
           LoginPasswordField(
             controller: _controllers.password,
             onSubmitted: _submit,

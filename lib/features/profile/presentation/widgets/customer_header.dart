@@ -21,7 +21,7 @@ class CustomerHeader extends StatelessWidget {
     return ProfileHeader(
       title: AppStrings.profile,
       name: session?.displayName ?? '',
-      phone: session?.contact ?? '',
+      phone: session?.login ?? '',
       stats: const CustomerStats(),
     );
   }

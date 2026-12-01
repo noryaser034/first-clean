@@ -72,7 +72,7 @@ Line height 1.5. Money format: `58.50 ج` (drop `.00`: `65 ج`). Days: 1 → ي�
 ## Icons
 - Garments: `assets/icons/{shirt,dress,pants,suit,blanket,curtain}.svg` mapped by Arabic item name (قميص، فستان، بنطلون، بدلة، بطانية، ستارة); fallback = shirt
 - Logo: `assets/icons/logo.svg` (blue tile) and `logo_white.svg` (on blue)
-- UI icons: Material **outlined / rounded** icons with stroke look matching the images (home, receipt_long, shopping_cart, person, search, notifications, lock, mail, phone_iphone, location_on, calendar_today, edit, delete, add, chevron, language, logout, group, storefront, confirmation_number)
+- UI icons: Material **outlined / rounded** icons with stroke look matching the images (home, receipt_long, shopping_cart, person, search, lock, phone_iphone, location_on, calendar_today, edit, delete, add, chevron, language, logout, group, storefront, confirmation_number)
 
 
 ## Splash animation (total ≈ 1.8 s, then loops the dots until the session check ends)
@@ -124,7 +124,7 @@ Redirect logic: no token → `/login` · role User → `/home` · role Admin/Sup
 - **Order success**: check icon, order number, subtotal, discount, total, two buttons.
 - **My orders**: cards (icon tile, "طلب #{id}", "الإجمالي {total} ج", status badge, chevron). Pull to refresh.
 - **Order details**: order status card, horizontal stepper of order statuses, one card per order item (group): icon, "{item} · {service}", "{qty} × {unitPrice} = {subTotal}", expected delivery date, status badge. Invoice card.
-- **Customer profile**: blue header (avatar initial, name, phone), stats (orders count, active orders, total spent from GetMyOrders), menu sections, logout.
+- **Customer profile**: blue header (avatar initial, name, phone), stats (orders count, active orders, total spent from GetMyOrders), menu sections الحساب and الإعدادات (اللغة only), logout.
 - **Admin orders**: title + counts, search, segmented الكل/أونلاين/أوفلاين (personID ≠ null → online, customerID ≠ null → offline), status chips from GetAllStatuses, order cards (number, source tag, total, status badge), FAB "أوردر أوفلاين".
 - **Admin order details**: source tag in app bar, customer card (online → Persons/GetById(personID); offline → show "عميل أوفلاين #{customerID}"), order status select (UpdateStatus), one card per order item with its own status select (UpdateItemStatus) — status changes for the whole group, invoice card. Optimistic update with rollback on failure.
 - **Offline order**: full name (required), phone + address (optional, half-width pair), item + service dropdowns from Items/GetAll with "إضافة", added lines with delete, estimate total + note that the server computes the final total, "إنشاء الأوردر".
@@ -132,7 +132,7 @@ Redirect logic: no token → `/login` · role User → `/home` · role Admin/Sup
 - **Create coupon**: code, type segmented نسبة ٪ / مبلغ ثابت (Percentage/Fixed), value (≤100 for percentage), max uses (optional), expiry date picker (optional, future only), info box, "إنشاء الكوبون".
 - **Users**: search, chips الكل/عملاء/أدمن, user cards (avatar initial, full name, phone, email, role badge, chevron).
 - **User details**: avatar, name, role badge, account id, contact card, addresses list.
-- **Admin profile**: blue header with role badge, stats (all orders, pending, online), menu with shortcuts to items, coupons, users, logout.
+- **Admin profile**: blue header with role badge, stats (all orders, pending, online), menu sections الحساب and المغسلة (shortcuts to items, coupons, users), logout. No settings section.
 
 ## Auth decision (product owner)
 - Register = first name, last name, phone number, password (+ confirm). **No email. No OTP**
@@ -140,7 +140,11 @@ Redirect logic: no token → `/login` · role User → `/home` · role Admin/Sup
 - No forgot-password screen for now
 - The backend stays email based. `auth_api.dart` builds the internal email `<01XXXXXXXXX>@firstclean.invalid` for register, login and refresh. The user never sees it
 - The app always sends role `User` on register
-- Login defaults to the phone keypad. The link under the field (13/700 primary) toggles email mode: email keyboard, mail icon, no +20 box, text sent as the email as-is. Any "@" or letter switches to email mode automatically. Toggling clears the field
+- Login is phone only for customers and admins: no email field, link or mode. Letters and emails are rejected as an invalid phone. A stored session whose login is not a phone is dropped at startup
+- The login screen ends with the create-account row. There is no footer note
+
+## Notifications decision (product owner)
+- The backend has no notifications. The app shows no notification rows, switches or settings for customers or admins
 
 ## Known API gaps (build UI, keep action disabled, report them)
 - The server rejects `Admin` registration, so admin accounts must be created on the backend

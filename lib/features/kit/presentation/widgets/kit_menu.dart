@@ -1,9 +1,7 @@
 import 'package:first_clean/core/theme/app_dimens.dart';
-import 'package:first_clean/core/widgets/app_switch.dart';
 import 'package:first_clean/core/widgets/menu_group.dart';
 import 'package:first_clean/core/widgets/menu_row.dart';
 import 'package:first_clean/features/kit/presentation/kit_strings.dart';
-import 'package:first_clean/features/kit/presentation/widgets/kit_value.dart';
 import 'package:flutter/material.dart';
 
 class KitMenu extends StatelessWidget {
@@ -30,15 +28,6 @@ class KitMenu extends StatelessWidget {
           const MenuRow(
             icon: Icons.lock_outline_rounded,
             title: KitStrings.changePassword,
-          ),
-          MenuRow(
-            icon: Icons.notifications_outlined,
-            title: KitStrings.notifications,
-            trailing: KitValue<bool>(
-              initial: true,
-              builder: (value, onChanged) =>
-                  AppSwitch(value: value, onChanged: onChanged),
-            ),
           ),
         ],
       ),

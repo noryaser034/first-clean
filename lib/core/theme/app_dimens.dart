@@ -75,10 +75,6 @@ abstract final class AppDimens {
   static const iconMedium = 20.0;
   static const icon = 24.0;
   static const iconLarge = 40.0;
-  static const switchWidth = 44.0;
-  static const switchHeight = 26.0;
-  static const switchThumb = 20.0;
-  static const switchPadding = 3.0;
   static const loader = 32.0;
   static const loaderSmall = 22.0;
   static const loaderStroke = 2.5;

@@ -13,7 +13,6 @@ abstract final class AuthDimens {
   static const nameFieldGap = 2.0;
   static const loginButtonGap = 34.0;
   static const countryCodeWidth = 70.0;
-  static const footerBottom = 45.0;
 
   static const topCircleTop = 60.0;
   static const topCircleRight = -60.0;

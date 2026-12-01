@@ -3,6 +3,7 @@ import 'package:first_clean/core/error/guard.dart';
 import 'package:first_clean/core/session/session_storage.dart';
 import 'package:first_clean/core/session/stored_session.dart';
 import 'package:first_clean/core/session/token_claims.dart';
+import 'package:first_clean/core/utils/phone_number.dart';
 import 'package:first_clean/features/auth/data/datasources/auth_remote_data_source.dart';
 import 'package:first_clean/features/auth/domain/entities/credentials.dart';
 import 'package:first_clean/features/auth/domain/entities/registration.dart';
@@ -58,6 +59,7 @@ class AuthRepositoryImpl implements AuthRepository {
   });
 
   bool _isDead(StoredSession stored) =>
+      PhoneNumber.toLocal(stored.login) == null ||
       stored.refreshToken == null && TokenClaims.isExpired(stored.accessToken);
 
   Session? _toSession(StoredSession stored) {

@@ -40,7 +40,6 @@ abstract final class KitStrings {
   static const personalInfo = 'بياناتي الشخصية';
   static const addresses = 'عناويني';
   static const addressesCount = '2';
-  static const notifications = 'الإشعارات';
   static const changePassword = 'تغيير كلمة السر';
   static const emptyTitle = 'مفيش طلبات لسه';
   static const emptyMessage = 'أول طلب ليك هيظهر هنا';

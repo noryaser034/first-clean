@@ -10,7 +10,6 @@ class MenuRow extends StatelessWidget {
     required this.icon,
     required this.title,
     this.value,
-    this.trailing,
     this.onTap,
     super.key,
   });
@@ -18,10 +17,9 @@ class MenuRow extends StatelessWidget {
   final IconData icon;
   final String title;
   final String? value;
-  final Widget? trailing;
   final VoidCallback? onTap;
 
-  bool get _isDisabled => onTap == null && trailing == null;
+  bool get _isDisabled => onTap == null;
 
   @override
   Widget build(BuildContext context) {
@@ -29,16 +27,16 @@ class MenuRow extends StatelessWidget {
       onTap: onTap,
       child: Container(
         height: AppDimens.menuRowHeight,
-        padding: EdgeInsetsDirectional.only(
+        padding: const EdgeInsetsDirectional.only(
           start: AppDimens.s18,
-          end: trailing == null ? AppDimens.s10 : AppDimens.cardPadding,
+          end: AppDimens.s10,
         ),
         child: Row(
           children: [
             IconTile.small(icon: icon),
             const SizedBox(width: AppDimens.s12),
             Expanded(child: Text(title, style: _titleStyle)),
-            trailing ?? MenuRowTrailing(value: value),
+            MenuRowTrailing(value: value),
           ],
         ),
       ),

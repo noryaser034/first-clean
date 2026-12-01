@@ -52,12 +52,17 @@ void main() {
     for (final title in [
       ProfileStrings.personalInfo,
       ProfileStrings.changePassword,
-      ProfileStrings.notifications,
       ProfileStrings.language,
     ]) {
       final row = tester.widget<MenuRow>(find.widgetWithText(MenuRow, title));
       expect(row.onTap, isNull, reason: title);
     }
+  });
+
+  testWidgets('has no notification settings', (tester) async {
+    await openProfile(tester);
+    expect(find.text('الإشعارات'), findsNothing);
+    expect(find.byType(MenuRow), findsNWidgets(4));
   });
 
   testWidgets('opens the addresses and the new address form', (tester) async {
@@ -100,15 +105,8 @@ void main() {
     }
   });
 
-  test('hides the internal email from the customer', () {
-    for (final (login, contact) in [
-      ('01012345678@firstclean.invalid', '01012345678'),
-      ('01012345678', '01012345678'),
-      ('a@b.com', 'a@b.com'),
-    ]) {
-      final session = Session(role: UserRole.user, login: login);
-      expect(session.contact, contact);
-      expect(session.displayName, contact);
-    }
+  test('shows the phone when the name is unknown', () {
+    const session = Session(role: UserRole.user, login: '01012345678');
+    expect(session.displayName, '01012345678');
   });
 }

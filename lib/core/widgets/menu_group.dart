@@ -29,6 +29,7 @@ class MenuGroup extends StatelessWidget {
               for (final (index, row) in rows.indexed) ...[
                 if (index > 0)
                   const Divider(
+                    height: 0,
                     indent: AppDimens.cardPadding,
                     endIndent: AppDimens.cardPadding,
                   ),
