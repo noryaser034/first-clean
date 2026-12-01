@@ -1,0 +1,145 @@
+# Security review — First Clean
+
+Date: 2026-12-01. Scope: the Flutter app in this repo and the live API at
+`firstclean.runasp.net`. Live checks were read-only except the one order
+created for the access-control test (#10), which the task authorised.
+
+All testing used the project's own test accounts. No third-party systems were
+touched.
+
+## Build command from now on
+
+```
+flutter build apk --release --obfuscate --split-debug-info=build/debug-info
+```
+
+The APK is signed with the **debug** keystore (see APP-4); a real release must
+be signed with an upload/release key. Keep the `build/debug-info` symbols to
+de-obfuscate future crash traces, and never commit them.
+
+## Summary
+
+| # | Finding | Severity | Where | Status |
+|---|---|---|---|---|
+| BE-1 | No HTTPS; all traffic (JWT, password) is cleartext | **Critical** | Backend | Open — needs backend |
+| BE-2 | No login rate limiting or lockout | **High** | Backend | Open — needs backend |
+| APP-1 | Release build not obfuscated / not minified | Medium | App | Fixed |
+| APP-2 | `allowBackup` defaulted to true | Medium | App | Fixed |
+| APP-3 | App sends credentials over cleartext HTTP | Medium | App | Mitigated¹ |
+| APP-4 | Release APK signed with the debug key | Medium | App | Open — needs a release key |
+| BE-3 | Registration reveals whether a phone is taken | Low | Backend | Open — needs backend |
+| APP-5 | Old emulator bug-report blob is still in git history | Low | App | Accepted² |
+
+¹ The app can only use cleartext while the server offers no TLS (BE-1). Cleartext is already scoped to the one domain, so no other host can be reached in the clear.
+² Removed from the working tree; verified to contain no tokens, passwords or account data.
+
+Secure by design, confirmed during the review (no change needed):
+
+- Admin GET endpoints return **401** without a token and **403** with a
+  customer token — role-based access is enforced server-side (checks #8, #9).
+- A customer cannot read another customer's order; the server answers
+  `400 "Order not found"` (check #10).
+- Address lists are scoped per user — no cross-user leakage.
+- The router's role check is navigation-only; nothing in the app grants access
+  based on the locally decoded JWT role (check #5).
+- Tokens, the refresh token and passwords live only in
+  `flutter_secure_storage`; there is no logging interceptor and nothing prints
+  request bodies, headers or tokens (check #1).
+- No secret, password or test account is present in the code or anywhere in git
+  history; `test_accounts.local.md` is untracked and git-ignored (check #4).
+- `flutter pub outdated`: every direct dependency is current; the outdated
+  transitive packages are dev/build tooling with no known advisory (check #6).
+
+---
+
+## Backend findings
+
+### BE-1 — No HTTPS, everything in cleartext · Critical
+
+`https://firstclean.runasp.net/` resets the connection on port 443, with and
+without certificate validation, for the root, swagger and API paths. Only
+`http://` responds. Every request — the login `passwordHash`, the JWT access
+token, the refresh token, all personal data — crosses the network in plaintext.
+Anyone on the path (Wi-Fi, carrier, proxy) can read or replay them.
+
+```
+https  root     -> connection reset (ssl_verify not reached)
+https  swagger  -> connection reset
+http   root     -> 404 (server reachable, cleartext only)
+```
+
+Fix (backend): serve TLS (the host supports Let's Encrypt-style certs), force
+HTTP→HTTPS redirect, and enable HSTS. Then APP-3 can be reversed: drop the
+cleartext exception on both platforms and use `https://`.
+
+### BE-2 — No brute-force protection on login · High
+
+Ten wrong passwords for the test customer each returned `400 "Invalid
+credentials"` in ~0.3 s with no slowdown, and the correct password then
+succeeded immediately. There is no lockout, throttle, delay or CAPTCHA. Since
+the login identifier is the phone-derived email and passwords may be weak, an
+attacker can try unlimited guesses.
+
+```
+attempt 1..10: 400 Invalid credentials  (~0.30–0.42 s, flat)
+correct login right after: 200
+```
+
+Fix (backend): per-account and per-IP rate limiting with backoff/lockout after
+a few failures, and a short artificial delay on failure.
+
+### BE-3 — Phone enumeration on registration · Low
+
+Registering a phone that already exists returns a distinguishable error
+("Email already exists"), so an attacker can learn which phone numbers have
+accounts. Fix (backend): return a neutral message, or confirm out of band.
+
+---
+
+## App findings (fixed in this commit)
+
+### APP-1 — Release hardening · Medium → fixed
+
+The release build was neither obfuscated nor minified. Enabled R8
+(`isMinifyEnabled` + `isShrinkResources` with `proguard-rules.pro`) and
+documented `--obfuscate --split-debug-info`. The release APK now has a single
+merged, minified dex, and Dart symbols are split out. APK size 55.8 → 52.1 MB.
+
+### APP-2 — `allowBackup` · Medium → fixed
+
+`android:allowBackup` was unset, so it defaulted to true; Android could back up
+the app's data (including the secure-storage-backed files) via adb/cloud.
+Set `allowBackup="false"`, `fullBackupContent="false"` and a
+`data_extraction_rules.xml` that excludes shared prefs and files from
+cloud backup and device transfer.
+
+### APP-3 — Cleartext credentials · Medium → mitigated
+
+The app talks to the backend over `http://` because BE-1 leaves no choice. The
+cleartext permission is already correctly scoped — Android
+`network_security_config.xml` and iOS ATS each allow insecure loads only for
+`firstclean.runasp.net`, not globally — so no other host is reachable in the
+clear. This cannot be fully closed until BE-1 is fixed; once HTTPS is live,
+remove both exceptions and switch `AppConfig.baseUrl` to `https://`.
+
+### APP-4 — Debug signing key on release · Medium → open
+
+`android/app/build.gradle.kts` signs the release build with the debug keystore.
+It can't be published and offers no integrity guarantee. Create a release
+keystore, add it via `key.properties` (already git-ignored), and reference it
+from a `release` signing config.
+
+### APP-5 — Bug-report blob in git history · Low → accepted
+
+An emulator bug report was committed in `78ab333` and later removed from the
+tree and git-ignored. It was inspected and contains only Android system logs —
+no tokens, passwords, phone numbers or emails. It remains in history; purging it
+needs a force-push and is the user's call.
+
+---
+
+## Test data left on the backend
+
+These were created during the review and cannot be deleted (no delete
+endpoints): test customer `01000000102` (personID 5) with one address and
+order #6, plus orders #4 and #5 from the earlier customer `01000000101`.

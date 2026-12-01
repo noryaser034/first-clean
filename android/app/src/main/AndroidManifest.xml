@@ -2,6 +2,9 @@
     <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="First Clean"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:networkSecurityConfig="@xml/network_security_config"
         android:supportsRtl="true"
         android:name="${applicationName}"
