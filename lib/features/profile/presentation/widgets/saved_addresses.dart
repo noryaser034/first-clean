@@ -1,3 +1,4 @@
+import 'package:first_clean/core/config/app_assets.dart';
 import 'package:first_clean/core/theme/app_dimens.dart';
 import 'package:first_clean/core/widgets/empty_state.dart';
 import 'package:first_clean/features/addresses/domain/entities/address.dart';
@@ -14,7 +15,7 @@ class SavedAddresses extends StatelessWidget {
   Widget build(BuildContext context) {
     if (addresses.isEmpty) {
       return const EmptyState(
-        icon: Icons.location_on_outlined,
+        icon: AppAssets.location,
         title: AddressStrings.emptyTitle,
         message: AddressStrings.emptyMessage,
       );

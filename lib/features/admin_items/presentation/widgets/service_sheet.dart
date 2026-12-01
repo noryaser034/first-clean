@@ -47,6 +47,7 @@ class _ServiceSheetState extends State<ServiceSheet> {
           ? AdminItemStrings.newServiceTitle(widget.item.itemName)
           : AdminItemStrings.editTitle(service.serviceName),
       child: Form(
+        autovalidateMode: AutovalidateMode.onUserInteractionIfError,
         key: _formKey,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

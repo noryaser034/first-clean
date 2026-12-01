@@ -1,3 +1,4 @@
+import 'package:first_clean/core/config/app_assets.dart';
 import 'package:first_clean/core/theme/app_dimens.dart';
 import 'package:first_clean/core/widgets/menu_group.dart';
 import 'package:first_clean/core/widgets/menu_row.dart';
@@ -15,20 +16,17 @@ class KitMenu extends StatelessWidget {
         title: KitStrings.account,
         rows: [
           MenuRow(
-            icon: Icons.person_outline_rounded,
+            icon: AppAssets.user,
             title: KitStrings.personalInfo,
             onTap: () {},
           ),
           MenuRow(
-            icon: Icons.location_on_outlined,
+            icon: AppAssets.location,
             title: KitStrings.addresses,
             value: KitStrings.addressesCount,
             onTap: () {},
           ),
-          const MenuRow(
-            icon: Icons.lock_outline_rounded,
-            title: KitStrings.changePassword,
-          ),
+          const MenuRow(icon: AppAssets.lock, title: KitStrings.changePassword),
         ],
       ),
     );

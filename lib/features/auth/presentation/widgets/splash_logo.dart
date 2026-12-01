@@ -7,7 +7,10 @@ import 'package:flutter/widgets.dart';
 class SplashLogo extends StatelessWidget {
   const SplashLogo({required this.motion, super.key});
 
-  static final _scale = Tween<double>(begin: 0.5, end: 1);
+  static final _scale = Tween<double>(
+    begin: SplashMotion.logoScaleStart,
+    end: 1,
+  );
 
   final SplashMotion motion;
 

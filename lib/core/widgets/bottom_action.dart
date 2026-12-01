@@ -21,11 +21,16 @@ class BottomAction extends StatelessWidget {
     return Column(
       children: [
         Expanded(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppDimens.screenPadding,
+          child: LayoutBuilder(
+            builder: (_, constraints) => SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppDimens.screenPadding,
+              ),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: child,
+              ),
             ),
-            child: child,
           ),
         ),
         Padding(

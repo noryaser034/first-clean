@@ -3,6 +3,7 @@ import 'package:first_clean/core/theme/app_dimens.dart';
 import 'package:first_clean/core/widgets/garment_icon.dart';
 import 'package:first_clean/core/widgets/icon_tile.dart';
 import 'package:first_clean/core/widgets/section_header.dart';
+import 'package:first_clean/core/widgets/svg_icon.dart';
 import 'package:first_clean/features/kit/presentation/kit_strings.dart';
 import 'package:first_clean/features/kit/presentation/widgets/kit_section.dart';
 import 'package:flutter/material.dart';
@@ -27,8 +28,8 @@ class KitIcons extends StatelessWidget {
           children: [
             for (final name in KitStrings.garments)
               IconTile(child: GarmentIcon(itemName: name)),
-            const IconTile(child: Icon(Icons.receipt_long_outlined)),
-            IconTile.small(icon: Icons.location_on_outlined),
+            const IconTile(child: SvgIcon(AppAssets.orders)),
+            IconTile.small(icon: AppAssets.location),
             SvgPicture.asset(AppAssets.logo, width: AppDimens.iconTile),
             SvgPicture.asset(AppAssets.logoWhite, width: AppDimens.iconTile),
           ],

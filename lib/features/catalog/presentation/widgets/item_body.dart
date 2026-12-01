@@ -1,3 +1,4 @@
+import 'package:first_clean/core/config/app_assets.dart';
 import 'package:first_clean/core/widgets/empty_state.dart';
 import 'package:first_clean/core/widgets/error_state.dart';
 import 'package:first_clean/core/widgets/loading_state.dart';
@@ -28,14 +29,14 @@ class ItemBody extends StatelessWidget {
   Widget _loaded(Item? item) {
     if (item == null) {
       return const EmptyState(
-        icon: Icons.checkroom_outlined,
+        icon: AppAssets.shirt,
         title: CatalogStrings.missingItemTitle,
         message: CatalogStrings.missingItemMessage,
       );
     }
     if (item.services.isEmpty) {
       return const EmptyState(
-        icon: Icons.local_laundry_service_outlined,
+        icon: AppAssets.shirt,
         title: CatalogStrings.noServicesTitle,
         message: CatalogStrings.noServicesMessage,
       );

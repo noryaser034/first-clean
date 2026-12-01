@@ -1,8 +1,10 @@
+import 'package:first_clean/core/config/app_assets.dart';
 import 'package:first_clean/core/theme/app_colors.dart';
 import 'package:first_clean/core/theme/app_dimens.dart';
 import 'package:first_clean/core/theme/app_text_styles.dart';
 import 'package:first_clean/core/utils/money_formatter.dart';
 import 'package:first_clean/core/widgets/app_card.dart';
+import 'package:first_clean/core/widgets/svg_icon.dart';
 import 'package:first_clean/core/widgets/title_subtitle.dart';
 import 'package:first_clean/features/admin_items/presentation/admin_item_dimens.dart';
 import 'package:first_clean/features/admin_items/presentation/admin_item_strings.dart';
@@ -40,10 +42,7 @@ class CollapsedItemCard extends StatelessWidget {
                 spacing: AppDimens.s2,
               ),
             ),
-            const Icon(
-              Icons.keyboard_arrow_down_rounded,
-              color: AppColors.textMuted,
-            ),
+            const SvgIcon(AppAssets.chevronDown, color: AppColors.textMuted),
           ],
         ),
       ),

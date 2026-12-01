@@ -26,7 +26,7 @@ class KitSection extends StatelessWidget {
             padding: padding,
             child: SectionHeader(title: title, isLarge: true),
           ),
-          const SizedBox(height: AppDimens.sectionGap),
+          const SizedBox(height: AppDimens.s14),
           for (final child in children)
             Padding(
               padding: (isFullWidth ? EdgeInsets.zero : padding).copyWith(

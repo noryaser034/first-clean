@@ -1,5 +1,7 @@
+import 'package:first_clean/core/config/app_assets.dart';
 import 'package:first_clean/core/theme/app_colors.dart';
 import 'package:first_clean/core/theme/app_radius.dart';
+import 'package:first_clean/core/widgets/svg_icon.dart';
 import 'package:first_clean/features/admin_items/presentation/admin_item_dimens.dart';
 import 'package:first_clean/features/admin_items/presentation/admin_item_strings.dart';
 import 'package:first_clean/features/admin_items/presentation/item_modals.dart';
@@ -20,7 +22,9 @@ class AddItemButton extends StatelessWidget {
           onTap: () => ItemModals.newItem(context),
           child: const SizedBox.square(
             dimension: AdminItemDimens.addButton,
-            child: Icon(Icons.add_rounded, color: AppColors.surface),
+            child: Center(
+              child: SvgIcon(AppAssets.plus, color: AppColors.surface),
+            ),
           ),
         ),
       ),

@@ -1,4 +1,5 @@
 import 'package:first_clean/core/widgets/bottom_action.dart';
+import 'package:first_clean/core/widgets/loading_state.dart';
 import 'package:first_clean/features/cart/presentation/cubits/cart_cubit.dart';
 import 'package:first_clean/features/cart/presentation/cubits/checkout_cubit.dart';
 import 'package:first_clean/features/cart/presentation/widgets/cart_content.dart';
@@ -13,8 +14,8 @@ class CartBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final lines = context.select((CartCubit cart) => cart.state).lines;
-    if (lines.isEmpty) return const CartEmpty();
     final isBusy = context.select((CheckoutCubit cubit) => cubit.state.isBusy);
+    if (lines.isEmpty) return isBusy ? const LoadingState() : const CartEmpty();
     return BottomAction(
       action: ConfirmOrderButton(lines: lines),
       child: AbsorbPointer(

@@ -72,7 +72,7 @@ Line height 1.5. Money format: `58.50 ج` (drop `.00`: `65 ج`). Days: 1 → ي�
 ## Icons
 - Garments: `assets/icons/{shirt,dress,pants,suit,blanket,curtain}.svg` mapped by Arabic item name (قميص، فستان، بنطلون، بدلة، بطانية، ستارة); fallback = shirt
 - Logo: `assets/icons/logo.svg` (blue tile) and `logo_white.svg` (on blue)
-- UI icons: Material **outlined / rounded** icons with stroke look matching the images (home, receipt_long, shopping_cart, person, search, lock, phone_iphone, location_on, calendar_today, edit, delete, add, chevron, language, logout, group, storefront, confirmation_number)
+- UI icons: SVG files in `assets/icons` traced from `docs/full-design.svg` (24 × 24 box, stroke 1.8), drawn with `SvgIcon`. No Material icons
 
 
 ## Splash animation (total ≈ 1.8 s, then loops the dots until the session check ends)

@@ -36,6 +36,7 @@ class _NewAddressFormState extends State<NewAddressForm> {
     return BottomAction(
       action: SaveAddressButton(onPressed: _submit),
       child: Form(
+        autovalidateMode: AutovalidateMode.onUserInteractionIfError,
         key: _formKey,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

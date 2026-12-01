@@ -1,6 +1,8 @@
+import 'package:first_clean/core/config/app_assets.dart';
 import 'package:first_clean/core/config/app_strings.dart';
 import 'package:first_clean/core/theme/app_colors.dart';
 import 'package:first_clean/core/theme/app_dimens.dart';
+import 'package:first_clean/core/widgets/svg_icon.dart';
 import 'package:flutter/material.dart';
 
 class AppBackButton extends StatelessWidget {
@@ -17,10 +19,7 @@ class AppBackButton extends StatelessWidget {
         padding: EdgeInsets.zero,
         tooltip: AppStrings.back,
         color: AppColors.text,
-        icon: const Icon(
-          Icons.arrow_back_ios_new_rounded,
-          size: AppDimens.iconSmall,
-        ),
+        icon: const SvgIcon(AppAssets.back),
       ),
     );
   }

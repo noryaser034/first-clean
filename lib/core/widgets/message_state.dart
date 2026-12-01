@@ -3,6 +3,7 @@ import 'package:first_clean/core/theme/app_dimens.dart';
 import 'package:first_clean/core/theme/app_radius.dart';
 import 'package:first_clean/core/theme/app_text_styles.dart';
 import 'package:first_clean/core/widgets/icon_tile.dart';
+import 'package:first_clean/core/widgets/svg_icon.dart';
 import 'package:flutter/material.dart';
 
 class MessageState extends StatelessWidget {
@@ -14,7 +15,7 @@ class MessageState extends StatelessWidget {
     super.key,
   });
 
-  final IconData icon;
+  final String icon;
   final String title;
   final String message;
   final Widget? action;
@@ -31,7 +32,11 @@ class MessageState extends StatelessWidget {
             IconTile(
               size: AppDimens.iconTileLarge,
               borderRadius: AppRadius.iconTile,
-              child: Icon(icon, size: AppDimens.iconLarge),
+              child: SvgIcon(
+                icon,
+                size: AppDimens.iconLarge,
+                color: AppColors.primary,
+              ),
             ),
             const SizedBox(height: AppDimens.s16),
             Text(title, textAlign: TextAlign.center, style: AppTextStyles.h3),

@@ -14,7 +14,7 @@ class MenuRow extends StatelessWidget {
     super.key,
   });
 
-  final IconData icon;
+  final String icon;
   final String title;
   final String? value;
   final VoidCallback? onTap;

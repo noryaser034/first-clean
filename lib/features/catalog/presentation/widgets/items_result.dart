@@ -1,3 +1,4 @@
+import 'package:first_clean/core/config/app_assets.dart';
 import 'package:first_clean/core/widgets/empty_state.dart';
 import 'package:first_clean/features/catalog/domain/entities/item.dart';
 import 'package:first_clean/features/catalog/presentation/catalog_strings.dart';
@@ -11,7 +12,7 @@ class ItemsResult extends StatelessWidget {
 
   static const _noItems = SliverToBoxAdapter(
     child: EmptyState(
-      icon: Icons.checkroom_outlined,
+      icon: AppAssets.shirt,
       title: CatalogStrings.noItemsTitle,
       message: CatalogStrings.noItemsMessage,
     ),
@@ -19,7 +20,7 @@ class ItemsResult extends StatelessWidget {
 
   static const _noMatch = SliverToBoxAdapter(
     child: EmptyState(
-      icon: Icons.search_off_rounded,
+      icon: AppAssets.search,
       title: CatalogStrings.noMatchTitle,
       message: CatalogStrings.noMatchMessage,
     ),

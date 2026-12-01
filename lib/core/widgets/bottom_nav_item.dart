@@ -2,6 +2,7 @@ import 'package:first_clean/core/theme/app_colors.dart';
 import 'package:first_clean/core/theme/app_dimens.dart';
 import 'package:first_clean/core/theme/app_text_styles.dart';
 import 'package:first_clean/core/widgets/bottom_nav_entry.dart';
+import 'package:first_clean/core/widgets/svg_icon.dart';
 import 'package:flutter/material.dart';
 
 enum BottomNavLabelSize { regular, small }
@@ -41,7 +42,7 @@ class BottomNavItem extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(entry.icon, size: AppDimens.icon, color: _color),
+              SvgIcon(entry.icon, color: _color),
               const SizedBox(height: AppDimens.s4),
               Text(entry.label, maxLines: 1, style: _labelStyle),
             ],

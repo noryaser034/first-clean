@@ -15,7 +15,6 @@ abstract final class AppStrings {
   static const itemServices = 'اختار الخدمة';
   static const newAddress = 'عنوان جديد';
   static const orderSuccess = 'طلبك اتسجّل بنجاح';
-  static const orderDetails = 'تفاصيل الطلب';
   static const offlineOrder = 'أوردر أوفلاين جديد';
   static const newCoupon = 'كوبون جديد';
   static const userDetails = 'بيانات المستخدم';

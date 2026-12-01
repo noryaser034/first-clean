@@ -1,4 +1,5 @@
 import 'package:first_clean/core/widgets/circle_shape.dart';
+import 'package:first_clean/features/auth/presentation/splash_motion.dart';
 import 'package:flutter/widgets.dart';
 
 class SplashCircle extends StatelessWidget {
@@ -9,7 +10,10 @@ class SplashCircle extends StatelessWidget {
     super.key,
   });
 
-  static final _scale = Tween<double>(begin: 0.6, end: 1);
+  static final _scale = Tween<double>(
+    begin: SplashMotion.circleScaleStart,
+    end: 1,
+  );
 
   final Animation<double> animation;
   final double diameter;

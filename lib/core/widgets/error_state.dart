@@ -1,3 +1,4 @@
+import 'package:first_clean/core/config/app_assets.dart';
 import 'package:first_clean/core/config/app_strings.dart';
 import 'package:first_clean/core/widgets/message_state.dart';
 import 'package:first_clean/core/widgets/outline_button.dart';
@@ -12,7 +13,7 @@ class ErrorState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MessageState(
-      icon: Icons.error_outline_rounded,
+      icon: AppAssets.error,
       title: AppStrings.errorTitle,
       message: message,
       action: onRetry == null

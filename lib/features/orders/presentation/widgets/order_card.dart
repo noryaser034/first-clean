@@ -37,8 +37,8 @@ class OrderCard extends StatelessWidget {
             const SizedBox(width: AppDimens.s8),
             StatusBadge(statusName: order.statusName),
             const SizedBox(width: AppDimens.s4),
-            const Icon(
-              Icons.chevron_right_rounded,
+            const SvgIcon(
+              AppAssets.chevronEnd,
               size: AppDimens.icon,
               color: AppColors.textMuted,
             ),

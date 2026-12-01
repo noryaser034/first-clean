@@ -3,6 +3,7 @@ import 'package:first_clean/core/config/app_strings.dart';
 import 'package:first_clean/core/di/injection.dart';
 import 'package:first_clean/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
 
@@ -22,6 +23,8 @@ class FirstCleanApp extends StatelessWidget {
         supportedLocales: const [_arabic],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
         routerConfig: getIt<GoRouter>(),
+        builder: (_, child) =>
+            AnnotatedRegion(value: SystemUiOverlayStyle.dark, child: child!),
       ),
     );
   }

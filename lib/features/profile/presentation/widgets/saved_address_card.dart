@@ -1,3 +1,4 @@
+import 'package:first_clean/core/config/app_assets.dart';
 import 'package:first_clean/core/theme/app_dimens.dart';
 import 'package:first_clean/core/theme/app_radius.dart';
 import 'package:first_clean/core/theme/app_text_styles.dart';
@@ -25,7 +26,7 @@ class SavedAddressCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            IconTile.small(icon: Icons.location_on_outlined),
+            IconTile.small(icon: AppAssets.location),
             const SizedBox(width: AppDimens.s12),
             Expanded(
               child: TitleSubtitle(

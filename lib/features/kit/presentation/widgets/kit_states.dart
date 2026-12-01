@@ -1,3 +1,4 @@
+import 'package:first_clean/core/config/app_assets.dart';
 import 'package:first_clean/core/config/app_strings.dart';
 import 'package:first_clean/core/widgets/empty_state.dart';
 import 'package:first_clean/core/widgets/error_state.dart';
@@ -16,7 +17,7 @@ class KitStates extends StatelessWidget {
       children: [
         const LoadingState(),
         const EmptyState(
-          icon: Icons.receipt_long_outlined,
+          icon: AppAssets.orders,
           title: KitStrings.emptyTitle,
           message: KitStrings.emptyMessage,
         ),

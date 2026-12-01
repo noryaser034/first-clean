@@ -15,7 +15,6 @@ abstract final class AppDimens {
   static const screenPadding = 20.0;
   static const authPadding = 24.0;
   static const cardPadding = 16.0;
-  static const sectionGap = 14.0;
 
   static const borderWidth = 1.0;
   static const fieldBorderWidth = 1.2;
@@ -75,7 +74,6 @@ abstract final class AppDimens {
   static const iconTileSmall = 32.0;
   static const iconTile = 48.0;
   static const iconTileLarge = 80.0;
-  static const iconSmall = 18.0;
   static const iconMedium = 20.0;
   static const icon = 24.0;
   static const iconLarge = 40.0;

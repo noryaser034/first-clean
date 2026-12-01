@@ -1,7 +1,9 @@
+import 'package:first_clean/core/config/app_assets.dart';
 import 'package:first_clean/core/theme/app_colors.dart';
 import 'package:first_clean/core/theme/app_dimens.dart';
 import 'package:first_clean/core/theme/app_radius.dart';
 import 'package:first_clean/core/theme/app_text_styles.dart';
+import 'package:first_clean/core/widgets/svg_icon.dart';
 import 'package:flutter/material.dart';
 
 class AppSelectBox extends StatelessWidget {
@@ -32,10 +34,7 @@ class AppSelectBox extends StatelessWidget {
               style: AppTextStyles.rowTitle,
             ),
           ),
-          const Icon(
-            Icons.keyboard_arrow_down_rounded,
-            color: AppColors.textMuted,
-          ),
+          const SvgIcon(AppAssets.chevronDown, color: AppColors.textMuted),
         ],
       ),
     );

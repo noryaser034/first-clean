@@ -6,8 +6,6 @@ import 'package:flutter/widgets.dart';
 class SplashDots extends StatelessWidget {
   const SplashDots({required this.motion, super.key});
 
-  static const _restingOpacities = [1.0, 0.6, 0.3];
-
   final SplashMotion motion;
 
   @override
@@ -19,7 +17,7 @@ class SplashDots extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         spacing: AppDimens.s8,
         children: [
-          for (final (index, opacity) in _restingOpacities.indexed)
+          for (final (index, opacity) in SplashMotion.dotOpacities.indexed)
             SplashDot(loop: motion.loop, index: index, restingOpacity: opacity),
         ],
       ),

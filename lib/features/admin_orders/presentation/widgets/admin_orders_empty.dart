@@ -1,3 +1,4 @@
+import 'package:first_clean/core/config/app_assets.dart';
 import 'package:first_clean/core/widgets/empty_state.dart';
 import 'package:first_clean/features/admin_orders/presentation/admin_order_strings.dart';
 import 'package:flutter/material.dart';
@@ -9,7 +10,7 @@ class AdminOrdersEmpty extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => EmptyState(
-    icon: Icons.receipt_long_outlined,
+    icon: AppAssets.orders,
     title: hasOrders
         ? AdminOrderStrings.noMatchTitle
         : AdminOrderStrings.emptyTitle,

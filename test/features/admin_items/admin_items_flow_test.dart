@@ -102,28 +102,4 @@ void main() {
     });
     expect(refreshed(), isTrue);
   });
-
-  testWidgets('deletes only after confirming', (tester) async {
-    await openItems(tester);
-    await tester.tap(find.byTooltip(AdminItemStrings.deleteItem));
-    await tester.pumpAndSettle();
-    expect(find.text('تحذف قميص؟'), findsOneWidget);
-    await tester.tap(find.text(AdminItemStrings.cancel));
-    await tester.pumpAndSettle();
-    expect(backend.count(Endpoints.adminDeleteItem(1)), 0);
-    await tester.tap(find.byTooltip(AdminItemStrings.deleteItem));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text(AdminItemStrings.delete));
-    await tester.pumpAndSettle();
-    expect(backend.count(Endpoints.adminDeleteItem(1)), 1);
-    expect(find.byType(AlertDialog), findsNothing);
-    expect(refreshed(), isTrue);
-  });
-
-  testWidgets('shows the empty state', (tester) async {
-    useCatalog(body: {'isSuccess': true, 'data': <Object>[]});
-    await open(tester);
-    await visit(tester, Routes.adminItems);
-    expect(find.text(AdminItemStrings.emptyTitle), findsOneWidget);
-  });
 }

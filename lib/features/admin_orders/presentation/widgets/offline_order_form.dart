@@ -49,6 +49,7 @@ class _OfflineOrderFormState extends State<OfflineOrderForm> {
       bottom: AdminOrderDimens.actionBottom,
       action: CreateOfflineButton(onPressed: _submit),
       child: Form(
+        autovalidateMode: AutovalidateMode.onUserInteractionIfError,
         key: _formKey,
         child: OfflineOrderContent(
           controllers: _controllers,

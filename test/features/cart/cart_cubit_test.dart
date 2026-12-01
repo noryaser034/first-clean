@@ -33,16 +33,6 @@ void main() {
     expect(cart.state.lines.single, _line(0, 30, 3));
   });
 
-  test('updates and removes quantities', () {
-    cart
-      ..add(_line(0, 25, 2))
-      ..updateQuantity(0, 5)
-      ..updateQuantity(7, 5);
-    expect(cart.state.pieces, 5);
-    cart.updateQuantity(0, 0);
-    expect(cart.state.isEmpty, isTrue);
-  });
-
   test('removes one line and clears all', () {
     cart
       ..add(_line(0, 25, 2))

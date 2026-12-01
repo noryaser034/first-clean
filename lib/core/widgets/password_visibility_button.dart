@@ -16,15 +16,17 @@ class PasswordVisibilityButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return IconButton(
-      onPressed: onPressed,
-      padding: EdgeInsets.zero,
-      iconSize: AppDimens.icon,
-      tooltip: isObscured ? AppStrings.showPassword : AppStrings.hidePassword,
-      icon: SvgPicture.asset(
-        isObscured ? AppAssets.eye : AppAssets.eyeOff,
-        width: AppDimens.icon,
-        height: AppDimens.icon,
+    return ExcludeFocus(
+      child: IconButton(
+        onPressed: onPressed,
+        padding: EdgeInsets.zero,
+        iconSize: AppDimens.icon,
+        tooltip: isObscured ? AppStrings.showPassword : AppStrings.hidePassword,
+        icon: SvgPicture.asset(
+          isObscured ? AppAssets.eye : AppAssets.eyeOff,
+          width: AppDimens.icon,
+          height: AppDimens.icon,
+        ),
       ),
     );
   }

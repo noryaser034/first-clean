@@ -1,3 +1,4 @@
+import 'package:first_clean/core/config/app_assets.dart';
 import 'package:first_clean/core/config/app_strings.dart';
 import 'package:first_clean/core/theme/app_colors.dart';
 import 'package:first_clean/core/theme/app_dimens.dart';
@@ -37,7 +38,7 @@ class QuantityStepper extends StatelessWidget {
         child: Row(
           children: [
             StepperButton(
-              icon: Icons.add_rounded,
+              icon: AppAssets.plus,
               tooltip: AppStrings.increase,
               onTap: () => onChanged(quantity + 1),
             ),
@@ -47,7 +48,7 @@ class QuantityStepper extends StatelessWidget {
               ),
             ),
             StepperButton(
-              icon: Icons.remove_rounded,
+              icon: AppAssets.minus,
               tooltip: AppStrings.decrease,
               onTap: canDecrease ? () => onChanged(quantity - 1) : null,
             ),

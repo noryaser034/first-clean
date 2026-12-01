@@ -46,6 +46,7 @@ class _CouponFormState extends State<CouponForm> {
     return CouponListener(
       onSaved: _clear,
       child: Form(
+        autovalidateMode: AutovalidateMode.onUserInteractionIfError,
         key: _formKey,
         child: CouponContent(controllers: _controllers, onSubmit: _submit),
       ),

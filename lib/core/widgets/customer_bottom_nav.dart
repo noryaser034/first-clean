@@ -1,3 +1,4 @@
+import 'package:first_clean/core/config/app_assets.dart';
 import 'package:first_clean/core/config/app_strings.dart';
 import 'package:first_clean/core/widgets/bottom_nav_bar.dart';
 import 'package:first_clean/core/widgets/bottom_nav_entry.dart';
@@ -12,16 +13,10 @@ class CustomerBottomNav extends StatelessWidget {
   });
 
   static const _entries = [
-    BottomNavEntry(icon: Icons.home_outlined, label: AppStrings.home),
-    BottomNavEntry(
-      icon: Icons.receipt_long_outlined,
-      label: AppStrings.myOrders,
-    ),
-    BottomNavEntry(icon: Icons.shopping_cart_outlined, label: AppStrings.cart),
-    BottomNavEntry(
-      icon: Icons.person_outline_rounded,
-      label: AppStrings.profile,
-    ),
+    BottomNavEntry(icon: AppAssets.home, label: AppStrings.home),
+    BottomNavEntry(icon: AppAssets.orders, label: AppStrings.myOrders),
+    BottomNavEntry(icon: AppAssets.cart, label: AppStrings.cart),
+    BottomNavEntry(icon: AppAssets.user, label: AppStrings.profile),
   ];
 
   final int currentIndex;

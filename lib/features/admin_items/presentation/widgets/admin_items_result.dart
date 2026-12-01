@@ -1,3 +1,4 @@
+import 'package:first_clean/core/config/app_assets.dart';
 import 'package:first_clean/core/widgets/empty_state.dart';
 import 'package:first_clean/core/widgets/error_state.dart';
 import 'package:first_clean/core/widgets/loading_state.dart';
@@ -25,7 +26,7 @@ class AdminItemsResult extends StatelessWidget {
         AdminItemsLoaded(:final items) when items.isEmpty =>
           const SliverToBoxAdapter(
             child: EmptyState(
-              icon: Icons.checkroom_outlined,
+              icon: AppAssets.shirt,
               title: AdminItemStrings.emptyTitle,
               message: AdminItemStrings.emptyMessage,
             ),

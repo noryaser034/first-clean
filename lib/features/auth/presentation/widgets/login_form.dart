@@ -34,6 +34,7 @@ class _LoginFormState extends State<LoginForm> {
   @override
   Widget build(BuildContext context) {
     return Form(
+      autovalidateMode: AutovalidateMode.onUserInteractionIfError,
       key: _formKey,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

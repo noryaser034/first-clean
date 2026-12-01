@@ -15,12 +15,24 @@ abstract final class AppAssets {
   static const calendar = 'assets/icons/calendar.svg';
   static const location = 'assets/icons/location.svg';
   static const check = 'assets/icons/check.svg';
+  static const home = 'assets/icons/home.svg';
+  static const user = 'assets/icons/user.svg';
+  static const users = 'assets/icons/users.svg';
+  static const store = 'assets/icons/store.svg';
+  static const language = 'assets/icons/language.svg';
+  static const logout = 'assets/icons/logout.svg';
+  static const back = 'assets/icons/back.svg';
+  static const chevronEnd = 'assets/icons/chevron_end.svg';
+  static const chevronDown = 'assets/icons/chevron_down.svg';
+  static const plus = 'assets/icons/plus.svg';
+  static const minus = 'assets/icons/minus.svg';
+  static const close = 'assets/icons/close.svg';
+  static const error = 'assets/icons/error.svg';
+  static const shirt = 'assets/icons/shirt.svg';
   static const logoWhite = 'assets/icons/logo_white.svg';
 
-  static const _shirt = 'assets/icons/shirt.svg';
-
   static const _garments = {
-    'قميص': _shirt,
+    'قميص': shirt,
     'فستان': 'assets/icons/dress.svg',
     'بنطلون': 'assets/icons/pants.svg',
     'بدلة': 'assets/icons/suit.svg',
@@ -28,6 +40,5 @@ abstract final class AppAssets {
     'ستارة': 'assets/icons/curtain.svg',
   };
 
-  static String garment(String itemName) =>
-      _garments[itemName.trim()] ?? _shirt;
+  static String garment(String itemName) => _garments[itemName.trim()] ?? shirt;
 }

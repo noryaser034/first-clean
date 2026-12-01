@@ -1,6 +1,8 @@
+import 'package:first_clean/core/config/app_assets.dart';
 import 'package:first_clean/core/theme/app_colors.dart';
 import 'package:first_clean/core/theme/app_dimens.dart';
 import 'package:first_clean/core/theme/app_radius.dart';
+import 'package:first_clean/core/widgets/svg_icon.dart';
 import 'package:flutter/material.dart';
 
 class AppCheckboxMark extends StatelessWidget {
@@ -13,6 +15,7 @@ class AppCheckboxMark extends StatelessWidget {
     return Container(
       width: AppDimens.checkbox,
       height: AppDimens.checkbox,
+      alignment: Alignment.center,
       decoration: BoxDecoration(
         color: isChecked ? AppColors.primary : AppColors.surface,
         borderRadius: AppRadius.checkbox,
@@ -22,8 +25,8 @@ class AppCheckboxMark extends StatelessWidget {
         ),
       ),
       child: isChecked
-          ? const Icon(
-              Icons.check_rounded,
+          ? const SvgIcon(
+              AppAssets.check,
               size: AppDimens.s16,
               color: AppColors.surface,
             )

@@ -1,6 +1,8 @@
+import 'package:first_clean/core/config/app_assets.dart';
 import 'package:first_clean/core/theme/app_colors.dart';
 import 'package:first_clean/core/theme/app_dimens.dart';
 import 'package:first_clean/core/theme/app_text_styles.dart';
+import 'package:first_clean/core/widgets/svg_icon.dart';
 import 'package:flutter/material.dart';
 
 class MenuRowTrailing extends StatelessWidget {
@@ -20,8 +22,8 @@ class MenuRowTrailing extends StatelessWidget {
             style: AppTextStyles.bodyMeta.copyWith(color: AppColors.textMuted),
           ),
         const SizedBox(width: AppDimens.s4),
-        const Icon(
-          Icons.chevron_right_rounded,
+        const SvgIcon(
+          AppAssets.chevronEnd,
           size: AppDimens.icon,
           color: AppColors.textMuted,
         ),

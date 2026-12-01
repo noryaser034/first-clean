@@ -1,3 +1,4 @@
+import 'package:first_clean/core/config/app_assets.dart';
 import 'package:first_clean/core/config/app_strings.dart';
 import 'package:first_clean/core/router/routes.dart';
 import 'package:first_clean/core/widgets/menu_group.dart';
@@ -15,17 +16,17 @@ class LaundryMenu extends StatelessWidget {
       title: AdminProfileStrings.laundry,
       rows: [
         MenuRow(
-          icon: Icons.storefront_outlined,
+          icon: AppAssets.store,
           title: AdminProfileStrings.itemsAndServices,
           onTap: () => context.go(Routes.adminItems),
         ),
         MenuRow(
-          icon: Icons.confirmation_number_outlined,
+          icon: AppAssets.ticket,
           title: AppStrings.newCoupon,
           onTap: () => context.go(Routes.adminCoupons),
         ),
         MenuRow(
-          icon: Icons.group_outlined,
+          icon: AppAssets.users,
           title: AppStrings.users,
           onTap: () => context.go(Routes.adminUsers),
         ),

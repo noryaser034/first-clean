@@ -1,6 +1,7 @@
 import 'package:first_clean/core/theme/app_colors.dart';
 import 'package:first_clean/core/theme/app_dimens.dart';
 import 'package:first_clean/core/theme/app_radius.dart';
+import 'package:first_clean/core/widgets/svg_icon.dart';
 import 'package:flutter/material.dart';
 
 class IconTile extends StatelessWidget {
@@ -11,8 +12,8 @@ class IconTile extends StatelessWidget {
     super.key,
   });
 
-  IconTile.small({required IconData icon, super.key})
-    : child = Icon(icon),
+  IconTile.small({required String icon, super.key})
+    : child = SvgIcon(icon, color: AppColors.primary),
       size = AppDimens.iconTileSmall,
       borderRadius = AppRadius.iconTileSmall;
 
@@ -30,13 +31,7 @@ class IconTile extends StatelessWidget {
         color: AppColors.primaryLight,
         borderRadius: borderRadius,
       ),
-      child: IconTheme.merge(
-        data: const IconThemeData(
-          color: AppColors.primary,
-          size: AppDimens.icon,
-        ),
-        child: child,
-      ),
+      child: child,
     );
   }
 }

@@ -9,6 +9,10 @@ class SplashMotion {
   static const loopDuration = Duration(milliseconds: loopMs);
   static const floatStart = 1450 / introMs;
 
+  static const circleScaleStart = 0.6;
+  static const logoScaleStart = 0.5;
+  static const dotOpacities = [1.0, 0.6, 0.3];
+
   static const _circleDelaysMs = [0, 120, 240, 300];
   static const _circleMs = 400;
   static const _bubbleStartMs = 1100;

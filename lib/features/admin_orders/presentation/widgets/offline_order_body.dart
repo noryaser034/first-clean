@@ -1,3 +1,4 @@
+import 'package:first_clean/core/config/app_assets.dart';
 import 'package:first_clean/core/widgets/empty_state.dart';
 import 'package:first_clean/core/widgets/error_state.dart';
 import 'package:first_clean/core/widgets/loading_state.dart';
@@ -30,7 +31,7 @@ class OfflineOrderBody extends StatelessWidget {
 
   Widget _loaded(List<Item> items) => items.isEmpty
       ? const EmptyState(
-          icon: Icons.local_laundry_service_outlined,
+          icon: AppAssets.shirt,
           title: OfflineOrderStrings.noServicesTitle,
           message: OfflineOrderStrings.noServicesMessage,
         )

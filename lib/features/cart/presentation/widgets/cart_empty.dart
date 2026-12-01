@@ -1,3 +1,4 @@
+import 'package:first_clean/core/config/app_assets.dart';
 import 'package:first_clean/core/router/routes.dart';
 import 'package:first_clean/core/widgets/empty_state.dart';
 import 'package:first_clean/core/widgets/primary_button.dart';
@@ -11,7 +12,7 @@ class CartEmpty extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return EmptyState(
-      icon: Icons.shopping_cart_outlined,
+      icon: AppAssets.cart,
       title: CartStrings.emptyTitle,
       message: CartStrings.emptyMessage,
       action: PrimaryButton(

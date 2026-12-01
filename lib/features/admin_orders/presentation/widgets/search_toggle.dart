@@ -32,7 +32,7 @@ class SearchToggle extends StatelessWidget {
             dimension: AdminOrderDimens.searchButton,
             child: Center(
               child: isSearching
-                  ? const Icon(Icons.close_rounded, color: AppColors.text)
+                  ? const SvgIcon(AppAssets.close, color: AppColors.text)
                   : const SvgIcon(AppAssets.search, color: AppColors.text),
             ),
           ),

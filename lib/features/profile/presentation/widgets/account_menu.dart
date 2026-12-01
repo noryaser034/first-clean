@@ -1,3 +1,4 @@
+import 'package:first_clean/core/config/app_assets.dart';
 import 'package:first_clean/core/router/routes.dart';
 import 'package:first_clean/core/widgets/menu_group.dart';
 import 'package:first_clean/core/widgets/menu_row.dart';
@@ -16,18 +17,15 @@ class AccountMenu extends StatelessWidget {
     return MenuGroup(
       title: ProfileStrings.account,
       rows: [
-        const MenuRow(
-          icon: Icons.person_outline_rounded,
-          title: ProfileStrings.personalInfo,
-        ),
+        const MenuRow(icon: AppAssets.user, title: ProfileStrings.personalInfo),
         MenuRow(
-          icon: Icons.location_on_outlined,
+          icon: AppAssets.location,
           title: ProfileStrings.addresses,
           value: _count(context.watch<AddressesCubit>().state),
           onTap: () => context.go(Routes.profileAddresses),
         ),
         const MenuRow(
-          icon: Icons.lock_outline_rounded,
+          icon: AppAssets.lock,
           title: ProfileStrings.changePassword,
         ),
       ],

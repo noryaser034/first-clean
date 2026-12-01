@@ -1,3 +1,4 @@
+import 'package:first_clean/core/config/app_assets.dart';
 import 'package:first_clean/core/widgets/empty_state.dart';
 import 'package:first_clean/features/admin_users/presentation/admin_user_strings.dart';
 import 'package:flutter/material.dart';
@@ -9,7 +10,7 @@ class PersonsEmpty extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => EmptyState(
-    icon: Icons.group_outlined,
+    icon: AppAssets.users,
     title: hasPersons
         ? AdminUserStrings.noMatchTitle
         : AdminUserStrings.emptyTitle,

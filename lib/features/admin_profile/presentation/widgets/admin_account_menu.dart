@@ -1,3 +1,4 @@
+import 'package:first_clean/core/config/app_assets.dart';
 import 'package:first_clean/core/widgets/menu_group.dart';
 import 'package:first_clean/core/widgets/menu_row.dart';
 import 'package:first_clean/features/profile/presentation/profile_strings.dart';
@@ -10,14 +11,8 @@ class AdminAccountMenu extends StatelessWidget {
   Widget build(BuildContext context) => const MenuGroup(
     title: ProfileStrings.account,
     rows: [
-      MenuRow(
-        icon: Icons.person_outline_rounded,
-        title: ProfileStrings.personalInfo,
-      ),
-      MenuRow(
-        icon: Icons.lock_outline_rounded,
-        title: ProfileStrings.changePassword,
-      ),
+      MenuRow(icon: AppAssets.user, title: ProfileStrings.personalInfo),
+      MenuRow(icon: AppAssets.lock, title: ProfileStrings.changePassword),
     ],
   );
 }

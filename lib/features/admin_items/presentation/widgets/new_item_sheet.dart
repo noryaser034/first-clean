@@ -35,6 +35,7 @@ class _NewItemSheetState extends State<NewItemSheet> {
     return SheetFrame(
       title: AdminItemStrings.newItem,
       child: Form(
+        autovalidateMode: AutovalidateMode.onUserInteractionIfError,
         key: _formKey,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

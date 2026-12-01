@@ -1,8 +1,10 @@
+import 'package:first_clean/core/config/app_assets.dart';
 import 'package:first_clean/core/router/routes.dart';
 import 'package:first_clean/core/theme/app_colors.dart';
 import 'package:first_clean/core/theme/app_dimens.dart';
 import 'package:first_clean/core/theme/app_radius.dart';
 import 'package:first_clean/core/theme/app_text_styles.dart';
+import 'package:first_clean/core/widgets/svg_icon.dart';
 import 'package:first_clean/features/admin_orders/presentation/admin_order_dimens.dart';
 import 'package:first_clean/features/admin_orders/presentation/admin_order_strings.dart';
 import 'package:flutter/material.dart';
@@ -29,7 +31,7 @@ class NewOfflineButton extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             spacing: AppDimens.s6,
             children: [
-              const Icon(Icons.add_rounded, color: AppColors.surface),
+              const SvgIcon(AppAssets.plus, color: AppColors.surface),
               Flexible(
                 child: Text(
                   AdminOrderStrings.newOffline,
