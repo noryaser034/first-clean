@@ -3,5 +3,16 @@ import 'package:injectable/injectable.dart';
 
 @lazySingleton
 class SessionExpiry extends ChangeNotifier {
-  void notifyExpired() => notifyListeners();
+  String? _expiredPhone;
+
+  void notifyExpired({String? phone}) {
+    _expiredPhone = phone;
+    notifyListeners();
+  }
+
+  String? takeExpiredPhone() {
+    final phone = _expiredPhone;
+    _expiredPhone = null;
+    return phone;
+  }
 }

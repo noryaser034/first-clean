@@ -28,6 +28,7 @@ class AuthRepositoryImpl implements AuthRepository {
           refreshToken: tokens.refresh,
           login: credentials.login,
           lastName: tokens.lastName,
+          email: tokens.email,
         );
         final session = _toSession(stored);
         if (session == null) throw const FormatException();

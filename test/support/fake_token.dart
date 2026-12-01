@@ -6,7 +6,11 @@ const roleClaimUri =
 const nameClaimUri =
     'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name';
 
-Map<String, Object?> loginBody(String accessToken, {String? refreshToken}) => {
+Map<String, Object?> loginBody(
+  String accessToken, {
+  String? refreshToken,
+  String? email,
+}) => {
   'isSuccess': true,
   'data': {
     'personID': 2,
@@ -15,6 +19,7 @@ Map<String, Object?> loginBody(String accessToken, {String? refreshToken}) => {
     'role': 'User',
     'accessToken': accessToken,
     'refreshToken': refreshToken,
+    'email': email,
   },
   'errorCode': null,
   'message': 'Login completed',

@@ -21,4 +21,5 @@ abstract final class AuthStrings {
   static const invalidCredentials = 'بيانات الدخول غلط، اتأكد منها وجرّب تاني';
   static const phoneTaken = 'رقم الموبايل ده عنده حساب بالفعل';
   static const accountCreated = 'حسابك اتعمل، سجّل دخولك';
+  static const sessionExpired = 'انتهت الجلسة، سجّل دخولك تاني';
 }

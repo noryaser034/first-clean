@@ -32,6 +32,18 @@ void main() {
     expect(stored?.refreshToken, 'refresh-2');
   });
 
+  test('refresh uses the stored real email when present', () async {
+    setUpWith(
+      () async => (status: 200, body: renewed),
+      stored: storedValues('old', email: 'owner@firstclean.com'),
+    );
+    await dio.get<Object?>('/a');
+    expect(adapter.sent[AuthApi.refreshPath], {
+      'email': 'owner@firstclean.com',
+      'refreshToken': 'refresh-1',
+    });
+  });
+
   test('a rejected refresh logs out once', () async {
     setUpWith(() async => (status: 400, body: {'isSuccess': false}));
     await Future.wait([expectFailure(), expectFailure()]);

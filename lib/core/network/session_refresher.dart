@@ -28,7 +28,7 @@ class SessionRefresher {
     if (stored.accessToken != rejectedToken) return stored.accessToken;
     final tokens = await _requestTokens(stored);
     if (await _storage.read() != stored) return null;
-    return tokens == null ? _expire() : _save(stored, tokens);
+    return tokens == null ? _expire(stored.login) : _save(stored, tokens);
   }
 
   Future<AuthTokens?> _requestTokens(StoredSession stored) async {
@@ -37,7 +37,11 @@ class SessionRefresher {
     try {
       final response = await _dio.post<Object?>(
         AuthApi.refreshPath,
-        data: AuthApi.refresh(login: stored.login, token: token),
+        data: AuthApi.refresh(
+          login: stored.login,
+          email: stored.email,
+          token: token,
+        ),
       );
       return AuthTokens.fromBody(Envelope.accepted(response.data));
     } on DioException catch (error) {
@@ -61,9 +65,9 @@ class SessionRefresher {
     return tokens.access;
   }
 
-  Future<String?> _expire() async {
+  Future<String?> _expire(String phone) async {
     await _storage.clear();
-    _expiry.notifyExpired();
+    _expiry.notifyExpired(phone: phone);
     return null;
   }
 }

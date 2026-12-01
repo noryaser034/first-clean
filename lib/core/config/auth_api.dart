@@ -10,7 +10,7 @@ abstract final class AuthApi {
   static const refreshToken = 'refreshToken';
   static const lastName = 'lastName';
 
-  static const _email = 'email';
+  static const email = 'email';
   static const _loginPassword = 'password';
   static const _firstName = 'firstName';
   static const _phone = 'phoneNumber';
@@ -33,14 +33,18 @@ abstract final class AuthApi {
     AuthApi.lastName: lastName,
     _phone: phone,
     _password: password,
-    _email: _emailOf(phone),
+    email: _emailOf(phone),
     _role: UserRole.user.apiName,
   };
 
   static Map<String, String> refresh({
     required String login,
     required String token,
-  }) => {_email: _emailOf(login), refreshToken: token};
+    String? email,
+  }) => {
+    AuthApi.email: email != null && email.isNotEmpty ? email : _emailOf(login),
+    refreshToken: token,
+  };
 
   static String? phoneOf(String email) {
     const suffix = '@$_emailDomain';

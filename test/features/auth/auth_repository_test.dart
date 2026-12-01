@@ -32,7 +32,11 @@ void main() {
     final adapter = FakeAdapter({
       AuthApi.loginPath: (
         status: 200,
-        body: loginBody(token, refreshToken: 'r'),
+        body: loginBody(
+          token,
+          refreshToken: 'r',
+          email: 'owner@firstclean.com',
+        ),
       ),
     });
     final result = await build(adapter).login(credentials);
@@ -47,6 +51,7 @@ void main() {
     expect(stored?.accessToken, token);
     expect(stored?.refreshToken, 'r');
     expect(stored?.login, _phone);
+    expect(stored?.email, 'owner@firstclean.com');
     expect(adapter.sent[AuthApi.loginPath], {
       'phoneNumber': _phone,
       'password': 'secret12',

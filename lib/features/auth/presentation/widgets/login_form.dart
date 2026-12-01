@@ -1,5 +1,9 @@
 import 'package:first_clean/core/config/app_strings.dart';
+import 'package:first_clean/core/di/injection.dart';
+import 'package:first_clean/core/session/session_expiry.dart';
+import 'package:first_clean/core/widgets/app_snack_bar.dart';
 import 'package:first_clean/features/auth/presentation/auth_dimens.dart';
+import 'package:first_clean/features/auth/presentation/auth_strings.dart';
 import 'package:first_clean/features/auth/presentation/cubits/auth_cubit.dart';
 import 'package:first_clean/features/auth/presentation/login_controllers.dart';
 import 'package:first_clean/features/auth/presentation/widgets/auth_submit_button.dart';
@@ -18,6 +22,17 @@ class LoginForm extends StatefulWidget {
 class _LoginFormState extends State<LoginForm> {
   final _formKey = GlobalKey<FormState>();
   final _controllers = LoginControllers();
+
+  @override
+  void initState() {
+    super.initState();
+    final phone = getIt<SessionExpiry>().takeExpiredPhone();
+    if (phone == null) return;
+    _controllers.phone.text = phone;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) AppSnackBar.error(context, AuthStrings.sessionExpired);
+    });
+  }
 
   @override
   void dispose() {
