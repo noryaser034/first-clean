@@ -11,11 +11,13 @@ class AppSearchField extends StatelessWidget {
   const AppSearchField({
     required this.hint,
     required this.onChanged,
+    this.fillColor,
     super.key,
   });
 
   final String hint;
   final ValueChanged<String> onChanged;
+  final Color? fillColor;
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +27,7 @@ class AppSearchField extends StatelessWidget {
       style: AppTextStyles.body,
       decoration: InputDecoration(
         hint: FieldHint(text: hint),
+        fillColor: fillColor,
         prefixIcon: const SvgIcon(AppAssets.search),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: AppDimens.fieldHorizontalPadding,

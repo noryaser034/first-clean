@@ -18,4 +18,15 @@ abstract final class AdminItemDimens {
   static const addHeight = 32.0;
   static const addBottom = 14.0;
   static const serviceEnd = 3.0;
+
+  static const pickerHeightFactor = 0.9;
+  static const pickerColumns = 3;
+  static const pickerSpacing = 12.0;
+  static const pickerTileAspect = 0.98;
+  static const pickerIcon = 40.0;
+  static const pickerIconBox = 56.0;
+  static const pickerLineHeight = 1.2;
+  static const pickerTop = 16.0;
+  static const pickerGridTop = 14.0;
+  static const disabledOpacity = 0.45;
 }

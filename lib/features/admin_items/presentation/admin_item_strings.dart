@@ -13,7 +13,11 @@ abstract final class AdminItemStrings {
   static const emptyTitle = 'مفيش أصناف لسه';
   static const emptyMessage = 'ضيف أول صنف من زرار +';
 
-  static const itemName = 'اسم الصنف';
+  static const pickTitle = 'إضافة صنف';
+  static const pickSubtitle = 'اختار الصنف، وبعدها ضيف خدماته وأسعارها';
+  static const pickAction = 'اختار صنف';
+  static const searchHint = 'ابحث عن صنف…';
+  static const exists = 'موجود';
   static const serviceName = 'اسم الخدمة';
   static const price = 'السعر بالجنيه';
   static const days = 'مدة التنفيذ بالأيام';
@@ -37,6 +41,8 @@ abstract final class AdminItemStrings {
     services(count),
     if (minPrice != null) count == 1 ? minPrice : '$_from $minPrice',
   ].join(_separator);
+
+  static String addItem(String name) => 'إضافة $name';
 
   static String deleteQuestion(String name) => 'تحذف $name؟';
 

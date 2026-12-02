@@ -3,6 +3,7 @@ import 'package:first_clean/core/di/injection.dart';
 import 'package:first_clean/core/router/routes.dart';
 import 'package:first_clean/features/admin_items/presentation/admin_item_strings.dart';
 import 'package:first_clean/features/admin_items/presentation/widgets/expanded_item_card.dart';
+import 'package:first_clean/features/admin_items/presentation/widgets/item_picker_tile.dart';
 import 'package:first_clean/features/admin_items/presentation/widgets/service_row.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -50,17 +51,57 @@ void main() {
     expect(find.byType(ExpandedItemCard), findsNothing);
   });
 
-  testWidgets('creates an item and refreshes', (tester) async {
+  Map<String, Object?> catalogWith(String name) => {
+    'isSuccess': true,
+    'data': [
+      {'itemID': 99, 'itemName': name, 'services': <Object>[]},
+    ],
+    'errorCode': null,
+    'message': 'ok',
+  };
+
+  testWidgets('picks a catalog item, creates it, opens its services', (
+    tester,
+  ) async {
     await openItems(tester);
     await tester.tap(find.byTooltip(AdminItemStrings.newItem));
     await tester.pumpAndSettle();
-    await save(tester);
-    expect(find.text(AdminItemStrings.requiredName), findsOneWidget);
-    await tester.enterText(find.byType(TextFormField), ' جاكيت ');
-    await save(tester);
-    expect(backend.sentTo(Endpoints.adminCreateItem), {'itemName': 'جاكيت'});
-    expect(find.text(AdminItemStrings.save), findsNothing);
+    expect(find.text(AdminItemStrings.pickTitle), findsOneWidget);
+    expect(find.text(AdminItemStrings.exists), findsWidgets);
+    await tester.tap(find.text('تيشيرت'));
+    await tester.pump();
+    catalog = useCatalog(body: catalogWith('تيشيرت'));
+    await tester.tap(find.text(AdminItemStrings.addItem('تيشيرت')));
+    await tester.pumpAndSettle();
+    expect(backend.sentTo(Endpoints.adminCreateItem), {'itemName': 'تيشيرت'});
     expect(refreshed(), isTrue);
+    expect(find.text(AdminItemStrings.pickTitle), findsNothing);
+    expect(
+      find.text(AdminItemStrings.newServiceTitle('تيشيرت')),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('the picker fits a small screen with large text', (tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 1.6;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await openItems(tester);
+    tester.view.physicalSize = const Size(320, 568);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(AdminItemStrings.newItem));
+    await tester.pumpAndSettle();
+    expect(find.text(AdminItemStrings.pickTitle), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('an existing catalog item cannot be picked', (tester) async {
+    await openItems(tester);
+    await tester.tap(find.byTooltip(AdminItemStrings.newItem));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ItemPickerTile, 'قميص'));
+    await tester.pump();
+    expect(find.text(AdminItemStrings.addItem('قميص')), findsNothing);
+    expect(backend.sentTo(Endpoints.adminCreateItem), isNull);
   });
 
   testWidgets('adds a service to the open item', (tester) async {

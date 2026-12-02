@@ -1,3 +1,5 @@
+import 'package:first_clean/core/config/item_catalog.dart';
+
 abstract final class AppAssets {
   static const logo = 'assets/icons/logo.svg';
   static const phone = 'assets/icons/phone.svg';
@@ -28,17 +30,8 @@ abstract final class AppAssets {
   static const minus = 'assets/icons/minus.svg';
   static const close = 'assets/icons/close.svg';
   static const error = 'assets/icons/error.svg';
-  static const shirt = 'assets/icons/shirt.svg';
+  static const shirt = 'assets/icons/items/shirt.svg';
   static const logoWhite = 'assets/icons/logo_white.svg';
 
-  static const _garments = {
-    'قميص': shirt,
-    'فستان': 'assets/icons/dress.svg',
-    'بنطلون': 'assets/icons/pants.svg',
-    'بدلة': 'assets/icons/suit.svg',
-    'بطانية': 'assets/icons/blanket.svg',
-    'ستارة': 'assets/icons/curtain.svg',
-  };
-
-  static String garment(String itemName) => _garments[itemName.trim()] ?? shirt;
+  static String garment(String itemName) => ItemCatalog.icon(itemName);
 }

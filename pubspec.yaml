@@ -36,6 +36,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/icons/
+    - assets/icons/items/
   fonts:
     - family: Cairo
       fonts:

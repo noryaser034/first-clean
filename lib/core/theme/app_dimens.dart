@@ -13,6 +13,9 @@ abstract final class AppDimens {
   static const s32 = 32.0;
 
   static const screenPadding = 20.0;
+  static const sheetHandleWidth = 40.0;
+  static const sheetHandleHeight = 5.0;
+  static const sheetHandleTop = 10.0;
   static const authPadding = 24.0;
   static const cardPadding = 16.0;
 

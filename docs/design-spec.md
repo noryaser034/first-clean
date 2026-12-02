@@ -78,7 +78,7 @@ Line height 1.5. Money format: `58.50 ج` (drop `.00`: `65 ج`). Days: 1 → ي�
 - Profile header: primary block 236 high with rounded top corners of the device, white avatar circle 72, stats card overlapping the header bottom
 
 ## Icons
-- Garments: `assets/icons/{shirt,dress,pants,suit,blanket,curtain}.svg` mapped by Arabic item name (قميص، فستان، بنطلون، بدلة، بطانية، ستارة); fallback = shirt
+- Garments: `assets/icons/items/*.svg`, one per catalog item, matched by exact item name through `ItemCatalog` (see `docs/item-catalog.md`); fallback = `items/shirt.svg`. The admin adds items only from that fixed list (picker sheet, screen 16b)
 - Logo: `assets/icons/logo.svg` (blue tile) and `logo_white.svg` (on blue)
 - UI icons: SVG files in `assets/icons` traced from `docs/full-design.svg` (24 × 24 box, stroke 1.8), drawn with `SvgIcon`. No Material icons
 
