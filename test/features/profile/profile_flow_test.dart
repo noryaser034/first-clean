@@ -47,17 +47,17 @@ void main() {
     }
   });
 
-  testWidgets('keeps actions without an API disabled', (tester) async {
+  testWidgets('has no settings section or language row', (tester) async {
     await openProfile(tester);
-    final language = find.widgetWithText(MenuRow, ProfileStrings.language);
-    expect(tester.widget<MenuRow>(language).onTap, isNull);
+    expect(find.text('الإعدادات'), findsNothing);
+    expect(find.text('اللغة'), findsNothing);
     expect(find.text('تغيير كلمة السر'), findsNothing);
   });
 
   testWidgets('has no notification settings', (tester) async {
     await openProfile(tester);
     expect(find.text('الإشعارات'), findsNothing);
-    expect(find.byType(MenuRow), findsNWidgets(3));
+    expect(find.byType(MenuRow), findsNWidgets(2));
   });
 
   testWidgets('opens the addresses and the new address form', (tester) async {

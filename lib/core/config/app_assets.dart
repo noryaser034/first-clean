@@ -21,7 +21,6 @@ abstract final class AppAssets {
   static const user = 'assets/icons/user.svg';
   static const users = 'assets/icons/users.svg';
   static const store = 'assets/icons/store.svg';
-  static const language = 'assets/icons/language.svg';
   static const logout = 'assets/icons/logout.svg';
   static const back = 'assets/icons/back.svg';
   static const chevronEnd = 'assets/icons/chevron_end.svg';

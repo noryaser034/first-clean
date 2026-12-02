@@ -7,8 +7,5 @@ abstract final class ProfileStrings {
   static const account = 'الحساب';
   static const personalInfo = 'بياناتي الشخصية';
   static const addresses = 'عناويني';
-  static const settings = 'الإعدادات';
-  static const language = 'اللغة';
-  static const arabic = 'العربية';
   static const addAddress = '+ عنوان جديد';
 }
