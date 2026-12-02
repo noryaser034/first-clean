@@ -70,3 +70,4 @@ Each feature: `data/` (datasources, models, repository impl) · `domain/` (entit
 - Statuses come from the API in English. Show them in Arabic with the colors in `docs/design-spec.md` through one mapper
 - The server computes all totals. The client shows estimates in the cart only
 - When the API has no endpoint for something in the design, build the UI and leave the action disabled. List these gaps in your final message, never in code
+- Never send Arabic text to the live server with curl (or any shell argument) from the Windows shell: it arrives as `?` characters. Send it through the app's own data layer or a Dart script, so the request body is UTF-8
