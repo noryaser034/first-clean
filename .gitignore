@@ -40,7 +40,12 @@ key.properties
 *.pem
 *.mobileprovision
 service-account*.json
-.claude/settings.local.json
+
+# Local notes and working files
+CLAUDE.md
+PROMPTS.md
+docs/
+.claude/
 
 # Emulator bug reports
 bugreport-*.zip
