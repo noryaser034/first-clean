@@ -13,6 +13,7 @@ abstract class ItemServiceModel with _$ItemServiceModel {
     required String serviceName,
     required double price,
     required int durationDays,
+    @Default(false) bool isDynamicPrice,
   }) = _ItemServiceModel;
 
   factory ItemServiceModel.fromJson(Map<String, dynamic> json) =>
@@ -23,5 +24,6 @@ abstract class ItemServiceModel with _$ItemServiceModel {
     serviceName: serviceName,
     price: price,
     durationDays: durationDays,
+    isDynamicPrice: isDynamicPrice,
   );
 }

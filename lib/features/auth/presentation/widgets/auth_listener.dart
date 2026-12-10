@@ -1,7 +1,6 @@
 import 'package:first_clean/core/widgets/app_snack_bar.dart';
 import 'package:first_clean/features/auth/presentation/auth_messages.dart';
 import 'package:first_clean/features/auth/presentation/auth_navigation.dart';
-import 'package:first_clean/features/auth/presentation/auth_strings.dart';
 import 'package:first_clean/features/auth/presentation/cubits/auth_cubit.dart';
 import 'package:first_clean/features/auth/presentation/cubits/auth_state.dart';
 import 'package:first_clean/features/auth/presentation/cubits/session_cubit.dart';
@@ -22,8 +21,11 @@ class AuthListener extends StatelessWidget {
     switch (state) {
       case AuthAuthenticated(:final session):
         context.read<SessionCubit>().start(session);
-      case AuthRegistered():
-        AppSnackBar.success(context, AuthStrings.accountCreated);
+      case AuthRegistered(:final isRateLimited):
+        AppSnackBar.success(
+          context,
+          AuthMessages.registered(isRateLimited: isRateLimited),
+        );
         context.backToLogin();
       case AuthFailed(:final failure):
         AppSnackBar.error(context, AuthMessages.of(failure));

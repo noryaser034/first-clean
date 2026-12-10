@@ -7,6 +7,10 @@ abstract final class AuthMessages {
     'Email already exists': AuthStrings.phoneTaken,
   };
 
+  static String registered({required bool isRateLimited}) => isRateLimited
+      ? AuthStrings.accountCreatedWait
+      : AuthStrings.accountCreated;
+
   static String of(Failure failure) => switch (failure) {
     ApiFailure(:final serverMessage) =>
       _serverMessages[serverMessage] ?? serverMessage,

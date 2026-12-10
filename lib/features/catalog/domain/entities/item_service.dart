@@ -11,7 +11,10 @@ abstract class ItemService with _$ItemService {
     required String serviceName,
     required double price,
     required int durationDays,
+    @Default(false) bool isDynamicPrice,
   }) = _ItemService;
 
   bool get isOrderable => itemServiceID > 0;
+
+  bool get isForCustomers => isOrderable && !isDynamicPrice;
 }

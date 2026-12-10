@@ -129,13 +129,13 @@ return failed(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  idle,TResult Function()?  submitting,TResult Function( Session session)?  authenticated,TResult Function()?  registered,TResult Function( Failure failure)?  failed,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  idle,TResult Function()?  submitting,TResult Function( Session session)?  authenticated,TResult Function( bool isRateLimited)?  registered,TResult Function( Failure failure)?  failed,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case AuthIdle() when idle != null:
 return idle();case AuthSubmitting() when submitting != null:
 return submitting();case AuthAuthenticated() when authenticated != null:
 return authenticated(_that.session);case AuthRegistered() when registered != null:
-return registered();case AuthFailed() when failed != null:
+return registered(_that.isRateLimited);case AuthFailed() when failed != null:
 return failed(_that.failure);case _:
   return orElse();
 
@@ -154,13 +154,13 @@ return failed(_that.failure);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  idle,required TResult Function()  submitting,required TResult Function( Session session)  authenticated,required TResult Function()  registered,required TResult Function( Failure failure)  failed,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  idle,required TResult Function()  submitting,required TResult Function( Session session)  authenticated,required TResult Function( bool isRateLimited)  registered,required TResult Function( Failure failure)  failed,}) {final _that = this;
 switch (_that) {
 case AuthIdle():
 return idle();case AuthSubmitting():
 return submitting();case AuthAuthenticated():
 return authenticated(_that.session);case AuthRegistered():
-return registered();case AuthFailed():
+return registered(_that.isRateLimited);case AuthFailed():
 return failed(_that.failure);}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -175,13 +175,13 @@ return failed(_that.failure);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  idle,TResult? Function()?  submitting,TResult? Function( Session session)?  authenticated,TResult? Function()?  registered,TResult? Function( Failure failure)?  failed,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  idle,TResult? Function()?  submitting,TResult? Function( Session session)?  authenticated,TResult? Function( bool isRateLimited)?  registered,TResult? Function( Failure failure)?  failed,}) {final _that = this;
 switch (_that) {
 case AuthIdle() when idle != null:
 return idle();case AuthSubmitting() when submitting != null:
 return submitting();case AuthAuthenticated() when authenticated != null:
 return authenticated(_that.session);case AuthRegistered() when registered != null:
-return registered();case AuthFailed() when failed != null:
+return registered(_that.isRateLimited);case AuthFailed() when failed != null:
 return failed(_that.failure);case _:
   return null;
 
@@ -335,33 +335,69 @@ $SessionCopyWith<$Res> get session {
 
 
 class AuthRegistered extends AuthState {
-  const AuthRegistered(): super._();
+  const AuthRegistered({this.isRateLimited = false}): super._();
   
 
+@JsonKey() final  bool isRateLimited;
 
-
+/// Create a copy of AuthState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AuthRegisteredCopyWith<AuthRegistered> get copyWith => _$AuthRegisteredCopyWithImpl<AuthRegistered>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthRegistered);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthRegistered&&(identical(other.isRateLimited, isRateLimited) || other.isRateLimited == isRateLimited));
 }
 
 
 @override
-int get hashCode => runtimeType.hashCode;
+int get hashCode {
+    return Object.hash(runtimeType,isRateLimited);
+}
 
 @override
 String toString() {
-    return 'AuthState.registered()';
+    return 'AuthState.registered(isRateLimited: $isRateLimited)';
 }
 
 
 }
 
+/// @nodoc
+abstract mixin class $AuthRegisteredCopyWith<$Res> implements $AuthStateCopyWith<$Res> {
+  factory $AuthRegisteredCopyWith(AuthRegistered value, $Res Function(AuthRegistered) _then) = _$AuthRegisteredCopyWithImpl;
+@useResult
+$Res call({
+ bool isRateLimited
+});
 
 
+
+
+}
+/// @nodoc
+class _$AuthRegisteredCopyWithImpl<$Res>
+    implements $AuthRegisteredCopyWith<$Res> {
+  _$AuthRegisteredCopyWithImpl(this._self, this._then);
+
+  final AuthRegistered _self;
+  final $Res Function(AuthRegistered) _then;
+
+/// Create a copy of AuthState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? isRateLimited = null,}) {
+  return _then(AuthRegistered(
+isRateLimited: null == isRateLimited ? _self.isRateLimited : isRateLimited // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
 
 /// @nodoc
 

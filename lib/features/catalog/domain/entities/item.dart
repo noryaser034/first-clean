@@ -16,8 +16,12 @@ abstract class Item with _$Item {
   }) = _Item;
 
   Item get orderable => copyWith(
-    services: services.where((service) => service.isOrderable).toList(),
+    services: services.where((service) => service.isForCustomers).toList(),
   );
+
+  bool get isDynamicOnly =>
+      services.any((service) => service.isDynamicPrice) &&
+      orderable.services.isEmpty;
 
   double? get minPrice => services.isEmpty
       ? null

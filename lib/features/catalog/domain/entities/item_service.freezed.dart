@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ItemService {
 
- int get itemServiceID; String get serviceName; double get price; int get durationDays;
+ int get itemServiceID; String get serviceName; double get price; int get durationDays; bool get isDynamicPrice;
 /// Create a copy of ItemService
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $ItemServiceCopyWith<ItemService> get copyWith => _$ItemServiceCopyWithImpl<Item
 @override
 bool operator ==(Object other) {
   final _this = this as ItemService;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ItemService&&(identical(other.itemServiceID, _this.itemServiceID) || other.itemServiceID == _this.itemServiceID)&&(identical(other.serviceName, _this.serviceName) || other.serviceName == _this.serviceName)&&(identical(other.price, _this.price) || other.price == _this.price)&&(identical(other.durationDays, _this.durationDays) || other.durationDays == _this.durationDays));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ItemService&&(identical(other.itemServiceID, _this.itemServiceID) || other.itemServiceID == _this.itemServiceID)&&(identical(other.serviceName, _this.serviceName) || other.serviceName == _this.serviceName)&&(identical(other.price, _this.price) || other.price == _this.price)&&(identical(other.durationDays, _this.durationDays) || other.durationDays == _this.durationDays)&&(identical(other.isDynamicPrice, _this.isDynamicPrice) || other.isDynamicPrice == _this.isDynamicPrice));
 }
 
 
 @override
 int get hashCode {
   final _this = this as ItemService;
-  return Object.hash(runtimeType,_this.itemServiceID,_this.serviceName,_this.price,_this.durationDays);
+  return Object.hash(runtimeType,_this.itemServiceID,_this.serviceName,_this.price,_this.durationDays,_this.isDynamicPrice);
 }
 
 @override
 String toString() {
   final _this = this as ItemService;
-  return 'ItemService(itemServiceID: ${_this.itemServiceID}, serviceName: ${_this.serviceName}, price: ${_this.price}, durationDays: ${_this.durationDays})';
+  return 'ItemService(itemServiceID: ${_this.itemServiceID}, serviceName: ${_this.serviceName}, price: ${_this.price}, durationDays: ${_this.durationDays}, isDynamicPrice: ${_this.isDynamicPrice})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $ItemServiceCopyWith<$Res>  {
   factory $ItemServiceCopyWith(ItemService value, $Res Function(ItemService) _then) = _$ItemServiceCopyWithImpl;
 @useResult
 $Res call({
- int itemServiceID, String serviceName, double price, int durationDays
+ int itemServiceID, String serviceName, double price, int durationDays, bool isDynamicPrice
 });
 
 
@@ -68,13 +68,14 @@ class _$ItemServiceCopyWithImpl<$Res>
 
 /// Create a copy of ItemService
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? itemServiceID = null,Object? serviceName = null,Object? price = null,Object? durationDays = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? itemServiceID = null,Object? serviceName = null,Object? price = null,Object? durationDays = null,Object? isDynamicPrice = null,}) {
   return _then(ItemService(
 itemServiceID: null == itemServiceID ? _self.itemServiceID : itemServiceID // ignore: cast_nullable_to_non_nullable
 as int,serviceName: null == serviceName ? _self.serviceName : serviceName // ignore: cast_nullable_to_non_nullable
 as String,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
 as double,durationDays: null == durationDays ? _self.durationDays : durationDays // ignore: cast_nullable_to_non_nullable
-as int,
+as int,isDynamicPrice: null == isDynamicPrice ? _self.isDynamicPrice : isDynamicPrice // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -159,10 +160,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int itemServiceID,  String serviceName,  double price,  int durationDays)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int itemServiceID,  String serviceName,  double price,  int durationDays,  bool isDynamicPrice)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ItemService() when $default != null:
-return $default(_that.itemServiceID,_that.serviceName,_that.price,_that.durationDays);case _:
+return $default(_that.itemServiceID,_that.serviceName,_that.price,_that.durationDays,_that.isDynamicPrice);case _:
   return orElse();
 
 }
@@ -180,10 +181,10 @@ return $default(_that.itemServiceID,_that.serviceName,_that.price,_that.duration
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int itemServiceID,  String serviceName,  double price,  int durationDays)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int itemServiceID,  String serviceName,  double price,  int durationDays,  bool isDynamicPrice)  $default,) {final _that = this;
 switch (_that) {
 case _ItemService():
-return $default(_that.itemServiceID,_that.serviceName,_that.price,_that.durationDays);case _:
+return $default(_that.itemServiceID,_that.serviceName,_that.price,_that.durationDays,_that.isDynamicPrice);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -200,10 +201,10 @@ return $default(_that.itemServiceID,_that.serviceName,_that.price,_that.duration
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int itemServiceID,  String serviceName,  double price,  int durationDays)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int itemServiceID,  String serviceName,  double price,  int durationDays,  bool isDynamicPrice)?  $default,) {final _that = this;
 switch (_that) {
 case _ItemService() when $default != null:
-return $default(_that.itemServiceID,_that.serviceName,_that.price,_that.durationDays);case _:
+return $default(_that.itemServiceID,_that.serviceName,_that.price,_that.durationDays,_that.isDynamicPrice);case _:
   return null;
 
 }
@@ -215,13 +216,14 @@ return $default(_that.itemServiceID,_that.serviceName,_that.price,_that.duration
 
 
 class _ItemService extends ItemService {
-  const _ItemService({required this.itemServiceID, required this.serviceName, required this.price, required this.durationDays}): super._();
+  const _ItemService({required this.itemServiceID, required this.serviceName, required this.price, required this.durationDays, this.isDynamicPrice = false}): super._();
   
 
 @override final  int itemServiceID;
 @override final  String serviceName;
 @override final  double price;
 @override final  int durationDays;
+@override@JsonKey() final  bool isDynamicPrice;
 
 /// Create a copy of ItemService
 /// with the given fields replaced by the non-null parameter values.
@@ -233,18 +235,18 @@ _$ItemServiceCopyWith<_ItemService> get copyWith => __$ItemServiceCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ItemService&&(identical(other.itemServiceID, itemServiceID) || other.itemServiceID == itemServiceID)&&(identical(other.serviceName, serviceName) || other.serviceName == serviceName)&&(identical(other.price, price) || other.price == price)&&(identical(other.durationDays, durationDays) || other.durationDays == durationDays));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ItemService&&(identical(other.itemServiceID, itemServiceID) || other.itemServiceID == itemServiceID)&&(identical(other.serviceName, serviceName) || other.serviceName == serviceName)&&(identical(other.price, price) || other.price == price)&&(identical(other.durationDays, durationDays) || other.durationDays == durationDays)&&(identical(other.isDynamicPrice, isDynamicPrice) || other.isDynamicPrice == isDynamicPrice));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,itemServiceID,serviceName,price,durationDays);
+    return Object.hash(runtimeType,itemServiceID,serviceName,price,durationDays,isDynamicPrice);
 }
 
 @override
 String toString() {
-    return 'ItemService(itemServiceID: $itemServiceID, serviceName: $serviceName, price: $price, durationDays: $durationDays)';
+    return 'ItemService(itemServiceID: $itemServiceID, serviceName: $serviceName, price: $price, durationDays: $durationDays, isDynamicPrice: $isDynamicPrice)';
 }
 
 
@@ -255,7 +257,7 @@ abstract mixin class _$ItemServiceCopyWith<$Res> implements $ItemServiceCopyWith
   factory _$ItemServiceCopyWith(_ItemService value, $Res Function(_ItemService) _then) = __$ItemServiceCopyWithImpl;
 @override @useResult
 $Res call({
- int itemServiceID, String serviceName, double price, int durationDays
+ int itemServiceID, String serviceName, double price, int durationDays, bool isDynamicPrice
 });
 
 
@@ -272,13 +274,14 @@ class __$ItemServiceCopyWithImpl<$Res>
 
 /// Create a copy of ItemService
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? itemServiceID = null,Object? serviceName = null,Object? price = null,Object? durationDays = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? itemServiceID = null,Object? serviceName = null,Object? price = null,Object? durationDays = null,Object? isDynamicPrice = null,}) {
   return _then(_ItemService(
 itemServiceID: null == itemServiceID ? _self.itemServiceID : itemServiceID // ignore: cast_nullable_to_non_nullable
 as int,serviceName: null == serviceName ? _self.serviceName : serviceName // ignore: cast_nullable_to_non_nullable
 as String,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
 as double,durationDays: null == durationDays ? _self.durationDays : durationDays // ignore: cast_nullable_to_non_nullable
-as int,
+as int,isDynamicPrice: null == isDynamicPrice ? _self.isDynamicPrice : isDynamicPrice // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

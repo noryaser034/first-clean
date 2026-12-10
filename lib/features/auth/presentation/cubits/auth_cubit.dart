@@ -1,3 +1,4 @@
+import 'package:first_clean/core/error/failure.dart';
 import 'package:first_clean/features/auth/domain/entities/credentials.dart';
 import 'package:first_clean/features/auth/domain/entities/registration.dart';
 import 'package:first_clean/features/auth/domain/usecases/login.dart';
@@ -35,7 +36,9 @@ class AuthCubit extends Cubit<AuthState> {
   Future<AuthState> _signInNewAccount(Registration registration) async {
     final result = await _login(registration.credentials);
     return result.match(
-      (_) => const AuthState.registered(),
+      (failure) => AuthState.registered(
+        isRateLimited: failure is TooManyRequestsFailure,
+      ),
       AuthState.authenticated,
     );
   }

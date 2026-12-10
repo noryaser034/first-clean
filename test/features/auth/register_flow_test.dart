@@ -65,4 +65,17 @@ void main() {
     expect(find.byType(LoginPage), findsOneWidget);
     expect(find.text(AuthStrings.accountCreated), findsOneWidget);
   });
+
+  testWidgets('a rate limited login after register asks to wait', (
+    tester,
+  ) async {
+    adapter.replies[AuthApi.loginPath] = (status: 429, body: '');
+    await openRegister(tester);
+    await fill(tester, registerValues);
+    await tester.tap(find.byType(AppCheckboxRow));
+    await submit(tester);
+    expect(find.byType(LoginPage), findsOneWidget);
+    expect(find.text(AuthStrings.accountCreatedWait), findsOneWidget);
+    expect(find.text(AuthStrings.accountCreated), findsNothing);
+  });
 }
