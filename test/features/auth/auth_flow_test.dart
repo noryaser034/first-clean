@@ -1,3 +1,4 @@
+import 'package:first_clean/core/config/app_strings.dart';
 import 'package:first_clean/core/config/auth_api.dart';
 import 'package:first_clean/core/di/injection.dart';
 import 'package:first_clean/core/router/routes.dart';
@@ -40,6 +41,16 @@ void main() {
     await fill(tester, ['01012345678', 'x']);
     await submit(tester);
     expect(find.text(AuthStrings.invalidCredentials), findsOneWidget);
+    expect(find.byType(LoginPage), findsOneWidget);
+  });
+
+  testWidgets('a rate limited login asks to wait a minute', (tester) async {
+    adapter.replies[AuthApi.loginPath] = (status: 429, body: '');
+    await open(tester);
+    await fill(tester, ['01012345678', 'secret12']);
+    await submit(tester);
+    expect(find.text(AppStrings.tooManyRequestsError), findsOneWidget);
+    expect(find.text(AuthStrings.invalidCredentials), findsNothing);
     expect(find.byType(LoginPage), findsOneWidget);
   });
 }

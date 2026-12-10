@@ -8,7 +8,6 @@ Map<String, String> storedValues(
   String? refreshToken = 'refresh-1',
   String login = '01012345678',
   String? lastName,
-  String? email,
 }) => {
   SessionStorage.key: jsonEncode(
     StoredSession(
@@ -16,7 +15,6 @@ Map<String, String> storedValues(
       refreshToken: refreshToken,
       login: login,
       lastName: lastName,
-      email: email,
     ).toJson(),
   ),
 };

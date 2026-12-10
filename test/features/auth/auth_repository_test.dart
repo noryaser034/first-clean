@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:first_clean/core/config/auth_api.dart';
 import 'package:first_clean/core/error/failure.dart';
 import 'package:first_clean/core/network/dio_factory.dart';
@@ -11,11 +10,10 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 
+import 'package:first_clean/core/session/legacy_credentials.dart';
+
 import '../../support/auth_fixtures.dart';
 import '../../support/fake_adapter.dart';
-
-import 'package:first_clean/core/session/credential_store.dart';
-
 import '../../support/fake_token.dart';
 
 const _phone = '01012345678';
@@ -24,7 +22,6 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   const storage = SessionStorage(FlutterSecureStorage());
-  const creds = CredentialStore(FlutterSecureStorage());
 
   AuthRepositoryImpl build(FakeAdapter adapter) {
     FlutterSecureStorage.setMockInitialValues({});
@@ -32,7 +29,7 @@ void main() {
     return AuthRepositoryImpl(
       AuthRemoteDataSource(dio),
       storage,
-      const CredentialStore(FlutterSecureStorage()),
+      const LegacyCredentials(FlutterSecureStorage()),
     );
   }
 
@@ -41,11 +38,7 @@ void main() {
     final adapter = FakeAdapter({
       AuthApi.loginPath: (
         status: 200,
-        body: loginBody(
-          token,
-          refreshToken: 'r',
-          email: 'owner@firstclean.com',
-        ),
+        body: loginBody(token, refreshToken: 'r'),
       ),
     });
     final result = await build(adapter).login(credentials);
@@ -60,46 +53,39 @@ void main() {
     expect(stored?.accessToken, token);
     expect(stored?.refreshToken, 'r');
     expect(stored?.login, _phone);
-    expect(stored?.email, 'owner@firstclean.com');
     expect(adapter.sent[AuthApi.loginPath], {
       'phoneNumber': _phone,
       'password': 'secret12',
     });
-    expect(await creds.read(), (login: _phone, password: 'secret12'));
   });
 
-  test('login maps the plain text rejection and clears credentials', () async {
+  test('login maps the plain text rejection', () async {
     const reply = (status: 400, body: 'Invalid credentials');
     final repository = build(FakeAdapter({AuthApi.loginPath: reply}));
-    await creds.save((login: _phone, password: 'old'));
     final result = await repository.login(credentials);
     expect(
       result.getLeft().toNullable(),
       const Failure.api(serverMessage: 'Invalid credentials'),
     );
-    expect(await creds.read(), isNull);
   });
 
-  test('a network failure keeps saved credentials', () async {
-    final repository = build(
-      FakeAdapter.responding(
-        (request) => throw DioException.connectionError(
-          requestOptions: request,
-          reason: 'offline',
-        ),
-      ),
-    );
-    await creds.save((login: _phone, password: 'secret12'));
+  test('a rate limited login is not wrong credentials', () async {
+    const reply = (status: 429, body: '');
+    final repository = build(FakeAdapter({AuthApi.loginPath: reply}));
     final result = await repository.login(credentials);
-    expect(result.getLeft().toNullable(), const Failure.network());
-    expect(await creds.read(), (login: _phone, password: 'secret12'));
+    expect(result.getLeft().toNullable(), const Failure.tooManyRequests());
+    expect(await storage.read(), isNull);
   });
 
-  test('logout clears the session and credentials', () async {
-    final repository = build(FakeAdapter(const {}));
-    await creds.save((login: _phone, password: 'secret12'));
+  test('login and logout never store the password', () async {
+    final token = fakeToken('User');
+    final reply = (status: 200, body: loginBody(token));
+    final repository = build(FakeAdapter({AuthApi.loginPath: reply}));
+    await repository.login(credentials);
+    final saved = await const FlutterSecureStorage().readAll();
+    expect(saved.values.any((value) => value.contains('secret12')), isFalse);
     await repository.logout();
-    expect(await creds.read(), isNull);
+    expect(await storage.read(), isNull);
   });
 
   test('login rejects unusable tokens without storing them', () async {

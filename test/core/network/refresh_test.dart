@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:first_clean/core/config/auth_api.dart';
+import 'package:first_clean/core/error/error_mapper.dart';
+import 'package:first_clean/core/error/failure.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../support/fake_adapter.dart';
@@ -23,71 +25,28 @@ void main() {
     expect(responses.map((r) => r.data!['path']), ['/a', '/b', '/c']);
     expect(refreshes, 1);
     expect(expirations, 0);
-    expect(adapter.sent[AuthApi.refreshPath], {
-      'email': '01012345678@firstclean.invalid',
-      'refreshToken': 'refresh-1',
-    });
+    expect(adapter.sent[AuthApi.refreshPath], {'refreshToken': 'refresh-1'});
     final stored = await storage.read();
     expect(stored?.accessToken, 'new');
     expect(stored?.refreshToken, 'refresh-2');
   });
 
-  test('refresh uses the stored real email when present', () async {
-    setUpWith(
-      () async => (status: 200, body: renewed),
-      stored: storedValues('old', email: 'owner@firstclean.com'),
-    );
-    await dio.get<Object?>('/a');
-    expect(adapter.sent[AuthApi.refreshPath], {
-      'email': 'owner@firstclean.com',
-      'refreshToken': 'refresh-1',
-    });
-  });
-
-  test('a failed refresh falls back to a silent re-login', () async {
-    setUpWith(
-      () async => (status: 400, body: {'isSuccess': false}),
-      saved: (login: '01012345678', password: 'secret12'),
-      accepted: {'Bearer fresh'},
-    );
-    final response = await dio.get<Map<String, dynamic>>('/a');
-    expect(response.data!['path'], '/a');
-    expect(refreshes, 1);
-    expect(relogins, 1);
-    expect(expirations, 0);
-    expect(adapter.sent[AuthApi.loginPath], {
-      'phoneNumber': '01012345678',
-      'password': 'secret12',
-    });
-    expect((await storage.read())?.accessToken, 'fresh');
-    expect(await credentials.read(), (
-      login: '01012345678',
-      password: 'secret12',
-    ));
-  });
-
-  test(
-    'a silent re-login with wrong credentials logs out and clears',
-    () async {
-      setUpWith(
-        () async => (status: 400, body: {'isSuccess': false}),
-        saved: (login: '01012345678', password: 'secret12'),
-        onLogin: () async => (status: 400, body: 'Invalid credentials'),
-      );
-      await expectFailure();
-      expect(relogins, 1);
-      expect(expirations, 1);
-      expect(await storage.read(), isNull);
-      expect(await credentials.read(), isNull);
-    },
-  );
-
-  test('a rejected refresh without saved credentials logs out once', () async {
+  test('a rejected refresh logs out once without a re-login', () async {
     setUpWith(() async => (status: 400, body: {'isSuccess': false}));
     await Future.wait([expectFailure(), expectFailure()]);
     expect(await storage.read(), isNull);
-    expect(relogins, 0);
+    expect(adapter.sent.containsKey(AuthApi.loginPath), isFalse);
     expect(expirations, 1);
+  });
+
+  test('a rate limited refresh keeps the session', () async {
+    setUpWith(() async => (status: 429, body: ''));
+    final error = await dio
+        .get<Object?>('/a')
+        .then<Object?>((_) => null, onError: (Object error) => error);
+    expect(ErrorMapper.toFailure(error!), const Failure.tooManyRequests());
+    expect((await storage.read())?.accessToken, 'old');
+    expect(expirations, 0);
   });
 
   test('a missing refresh token logs out without a request', () async {

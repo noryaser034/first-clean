@@ -1,6 +1,6 @@
 import 'package:first_clean/core/error/failure.dart';
 import 'package:first_clean/core/error/guard.dart';
-import 'package:first_clean/core/session/credential_store.dart';
+import 'package:first_clean/core/session/legacy_credentials.dart';
 import 'package:first_clean/core/session/session_storage.dart';
 import 'package:first_clean/core/session/stored_session.dart';
 import 'package:first_clean/core/session/token_claims.dart';
@@ -15,41 +15,27 @@ import 'package:injectable/injectable.dart';
 
 @LazySingleton(as: AuthRepository)
 class AuthRepositoryImpl implements AuthRepository {
-  const AuthRepositoryImpl(this._remote, this._storage, this._credentials);
+  const AuthRepositoryImpl(this._remote, this._storage, this._legacy);
 
   final AuthRemoteDataSource _remote;
   final SessionStorage _storage;
-  final CredentialStore _credentials;
+  final LegacyCredentials _legacy;
 
   @override
-  Future<Either<Failure, Session>> login(Credentials credentials) async {
-    final result = await guard(() async {
-      final tokens = await _remote.login(credentials);
-      final stored = StoredSession(
-        accessToken: tokens.access,
-        refreshToken: tokens.refresh,
-        login: credentials.login,
-        lastName: tokens.lastName,
-        email: tokens.email,
-      );
-      final session = _toSession(stored);
-      if (session == null) throw const FormatException();
-      await _storage.write(stored);
-      return session;
-    });
-    await result.match(_onLoginFailed, (_) => _saveCredentials(credentials));
-    return result;
-  }
-
-  Future<void> _saveCredentials(Credentials credentials) => _credentials.save((
-    login: credentials.login,
-    password: credentials.password,
-  ));
-
-  Future<void> _onLoginFailed(Failure failure) async {
-    if (failure is NetworkFailure || failure is TimeoutFailure) return;
-    await _credentials.clear();
-  }
+  Future<Either<Failure, Session>> login(Credentials credentials) =>
+      guard(() async {
+        final tokens = await _remote.login(credentials);
+        final stored = StoredSession(
+          accessToken: tokens.access,
+          refreshToken: tokens.refresh,
+          login: credentials.login,
+          lastName: tokens.lastName,
+        );
+        final session = _toSession(stored);
+        if (session == null) throw const FormatException();
+        await _storage.write(stored);
+        return session;
+      });
 
   @override
   Future<Either<Failure, Unit>> register(Registration registration) =>
@@ -60,6 +46,7 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<Either<Failure, Option<Session>>> restoreSession() => guard(() async {
+    await _legacy.purge();
     final stored = await _storage.read();
     final session = stored == null || _isDead(stored)
         ? null
@@ -71,7 +58,6 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<Either<Failure, Unit>> logout() => guard(() async {
     await _storage.clear();
-    await _credentials.clear();
     return unit;
   });
 

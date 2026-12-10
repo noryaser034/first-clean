@@ -37,6 +37,7 @@ abstract final class AppStrings {
   static const networkError = 'مفيش اتصال بالإنترنت، جرّب تاني';
   static const timeoutError = 'السيرفر اتأخر في الرد، جرّب تاني';
   static const unauthorizedError = 'الجلسة انتهت، سجّل دخولك من جديد';
+  static const tooManyRequestsError = 'محاولات كتير، استنى دقيقة وجرّب تاني';
   static const serverError = 'فيه مشكلة في السيرفر، جرّب بعد شوية';
   static const unexpectedError = 'حصل خطأ غير متوقع';
 }

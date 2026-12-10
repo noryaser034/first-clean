@@ -56,13 +56,14 @@ extension FailurePatterns on Failure {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( NetworkFailure value)?  network,TResult Function( TimeoutFailure value)?  timeout,TResult Function( UnauthorizedFailure value)?  unauthorized,TResult Function( ServerFailure value)?  server,TResult Function( UnexpectedFailure value)?  unexpected,TResult Function( ApiFailure value)?  api,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( NetworkFailure value)?  network,TResult Function( TimeoutFailure value)?  timeout,TResult Function( UnauthorizedFailure value)?  unauthorized,TResult Function( TooManyRequestsFailure value)?  tooManyRequests,TResult Function( ServerFailure value)?  server,TResult Function( UnexpectedFailure value)?  unexpected,TResult Function( ApiFailure value)?  api,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case NetworkFailure() when network != null:
 return network(_that);case TimeoutFailure() when timeout != null:
 return timeout(_that);case UnauthorizedFailure() when unauthorized != null:
-return unauthorized(_that);case ServerFailure() when server != null:
+return unauthorized(_that);case TooManyRequestsFailure() when tooManyRequests != null:
+return tooManyRequests(_that);case ServerFailure() when server != null:
 return server(_that);case UnexpectedFailure() when unexpected != null:
 return unexpected(_that);case ApiFailure() when api != null:
 return api(_that);case _:
@@ -83,13 +84,14 @@ return api(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( NetworkFailure value)  network,required TResult Function( TimeoutFailure value)  timeout,required TResult Function( UnauthorizedFailure value)  unauthorized,required TResult Function( ServerFailure value)  server,required TResult Function( UnexpectedFailure value)  unexpected,required TResult Function( ApiFailure value)  api,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( NetworkFailure value)  network,required TResult Function( TimeoutFailure value)  timeout,required TResult Function( UnauthorizedFailure value)  unauthorized,required TResult Function( TooManyRequestsFailure value)  tooManyRequests,required TResult Function( ServerFailure value)  server,required TResult Function( UnexpectedFailure value)  unexpected,required TResult Function( ApiFailure value)  api,}){
 final _that = this;
 switch (_that) {
 case NetworkFailure():
 return network(_that);case TimeoutFailure():
 return timeout(_that);case UnauthorizedFailure():
-return unauthorized(_that);case ServerFailure():
+return unauthorized(_that);case TooManyRequestsFailure():
+return tooManyRequests(_that);case ServerFailure():
 return server(_that);case UnexpectedFailure():
 return unexpected(_that);case ApiFailure():
 return api(_that);}
@@ -106,13 +108,14 @@ return api(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( NetworkFailure value)?  network,TResult? Function( TimeoutFailure value)?  timeout,TResult? Function( UnauthorizedFailure value)?  unauthorized,TResult? Function( ServerFailure value)?  server,TResult? Function( UnexpectedFailure value)?  unexpected,TResult? Function( ApiFailure value)?  api,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( NetworkFailure value)?  network,TResult? Function( TimeoutFailure value)?  timeout,TResult? Function( UnauthorizedFailure value)?  unauthorized,TResult? Function( TooManyRequestsFailure value)?  tooManyRequests,TResult? Function( ServerFailure value)?  server,TResult? Function( UnexpectedFailure value)?  unexpected,TResult? Function( ApiFailure value)?  api,}){
 final _that = this;
 switch (_that) {
 case NetworkFailure() when network != null:
 return network(_that);case TimeoutFailure() when timeout != null:
 return timeout(_that);case UnauthorizedFailure() when unauthorized != null:
-return unauthorized(_that);case ServerFailure() when server != null:
+return unauthorized(_that);case TooManyRequestsFailure() when tooManyRequests != null:
+return tooManyRequests(_that);case ServerFailure() when server != null:
 return server(_that);case UnexpectedFailure() when unexpected != null:
 return unexpected(_that);case ApiFailure() when api != null:
 return api(_that);case _:
@@ -132,12 +135,13 @@ return api(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  network,TResult Function()?  timeout,TResult Function()?  unauthorized,TResult Function()?  server,TResult Function()?  unexpected,TResult Function( String serverMessage,  String? code)?  api,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  network,TResult Function()?  timeout,TResult Function()?  unauthorized,TResult Function()?  tooManyRequests,TResult Function()?  server,TResult Function()?  unexpected,TResult Function( String serverMessage,  String? code)?  api,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case NetworkFailure() when network != null:
 return network();case TimeoutFailure() when timeout != null:
 return timeout();case UnauthorizedFailure() when unauthorized != null:
-return unauthorized();case ServerFailure() when server != null:
+return unauthorized();case TooManyRequestsFailure() when tooManyRequests != null:
+return tooManyRequests();case ServerFailure() when server != null:
 return server();case UnexpectedFailure() when unexpected != null:
 return unexpected();case ApiFailure() when api != null:
 return api(_that.serverMessage,_that.code);case _:
@@ -158,12 +162,13 @@ return api(_that.serverMessage,_that.code);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  network,required TResult Function()  timeout,required TResult Function()  unauthorized,required TResult Function()  server,required TResult Function()  unexpected,required TResult Function( String serverMessage,  String? code)  api,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  network,required TResult Function()  timeout,required TResult Function()  unauthorized,required TResult Function()  tooManyRequests,required TResult Function()  server,required TResult Function()  unexpected,required TResult Function( String serverMessage,  String? code)  api,}) {final _that = this;
 switch (_that) {
 case NetworkFailure():
 return network();case TimeoutFailure():
 return timeout();case UnauthorizedFailure():
-return unauthorized();case ServerFailure():
+return unauthorized();case TooManyRequestsFailure():
+return tooManyRequests();case ServerFailure():
 return server();case UnexpectedFailure():
 return unexpected();case ApiFailure():
 return api(_that.serverMessage,_that.code);}
@@ -180,12 +185,13 @@ return api(_that.serverMessage,_that.code);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  network,TResult? Function()?  timeout,TResult? Function()?  unauthorized,TResult? Function()?  server,TResult? Function()?  unexpected,TResult? Function( String serverMessage,  String? code)?  api,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  network,TResult? Function()?  timeout,TResult? Function()?  unauthorized,TResult? Function()?  tooManyRequests,TResult? Function()?  server,TResult? Function()?  unexpected,TResult? Function( String serverMessage,  String? code)?  api,}) {final _that = this;
 switch (_that) {
 case NetworkFailure() when network != null:
 return network();case TimeoutFailure() when timeout != null:
 return timeout();case UnauthorizedFailure() when unauthorized != null:
-return unauthorized();case ServerFailure() when server != null:
+return unauthorized();case TooManyRequestsFailure() when tooManyRequests != null:
+return tooManyRequests();case ServerFailure() when server != null:
 return server();case UnexpectedFailure() when unexpected != null:
 return unexpected();case ApiFailure() when api != null:
 return api(_that.serverMessage,_that.code);case _:
@@ -284,6 +290,38 @@ int get hashCode => runtimeType.hashCode;
 @override
 String toString() {
     return 'Failure.unauthorized()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class TooManyRequestsFailure extends Failure {
+  const TooManyRequestsFailure(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is TooManyRequestsFailure);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'Failure.tooManyRequests()';
 }
 
 

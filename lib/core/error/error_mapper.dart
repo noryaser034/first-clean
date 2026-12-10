@@ -21,6 +21,7 @@ abstract final class ErrorMapper {
   static Failure _fromResponse(Response<dynamic>? response) {
     final status = response?.statusCode ?? 0;
     if (status == 401) return const Failure.unauthorized();
+    if (status == 429) return const Failure.tooManyRequests();
     if (status >= 500) return const Failure.server();
     final body = response?.data;
     if (body is String && _isPlainText(response)) return _api(body, null);

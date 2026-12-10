@@ -9,7 +9,6 @@ abstract class AuthTokens with _$AuthTokens {
     required String access,
     String? refresh,
     String? lastName,
-    String? email,
   }) = _AuthTokens;
 
   factory AuthTokens.fromBody(Object? body) => switch (body) {
@@ -23,13 +22,11 @@ abstract class AuthTokens with _$AuthTokens {
     final access = json[AuthApi.accessToken];
     final refresh = json[AuthApi.refreshToken];
     final lastName = json[AuthApi.lastName];
-    final email = json[AuthApi.email];
     if (access is! String) throw const FormatException();
     return AuthTokens(
       access: access,
       refresh: refresh as String?,
       lastName: lastName is String ? lastName : null,
-      email: email is String ? email : null,
     );
   }
 }

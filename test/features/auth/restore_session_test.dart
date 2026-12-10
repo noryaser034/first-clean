@@ -1,5 +1,5 @@
-import 'package:first_clean/core/session/credential_store.dart';
 import 'package:dio/dio.dart';
+import 'package:first_clean/core/session/legacy_credentials.dart';
 import 'package:first_clean/core/session/session_storage.dart';
 import 'package:first_clean/core/session/user_role.dart';
 import 'package:first_clean/features/auth/data/datasources/auth_remote_data_source.dart';
@@ -22,7 +22,7 @@ void main() {
     final repository = AuthRepositoryImpl(
       AuthRemoteDataSource(Dio()),
       storage,
-      const CredentialStore(FlutterSecureStorage()),
+      const LegacyCredentials(FlutterSecureStorage()),
     );
     return (await repository.restoreSession()).toNullable()!.toNullable();
   }
@@ -58,6 +58,16 @@ void main() {
     final stored = storedValues(fakeToken('Admin'), login: 'admin@mail.com');
     expect(await restore(stored), isNull);
     expect(await storage.read(), isNull);
+  });
+
+  test('a restart deletes saved credentials and keeps the session', () async {
+    final restored = await restore({
+      ...storedValues(fakeToken('User')),
+      for (final key in LegacyCredentials.keys) key: 'saved',
+    });
+    expect(restored, session(UserRole.user));
+    final saved = await const FlutterSecureStorage().readAll();
+    expect(saved.keys, [SessionStorage.key]);
   });
 
   test('unreadable sessions are cleared', () async {

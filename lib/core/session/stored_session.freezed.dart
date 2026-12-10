@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$StoredSession {
 
- String get accessToken; String get login; String? get refreshToken; String? get lastName; String? get email;
+ String get accessToken; String get login; String? get refreshToken; String? get lastName;
 /// Create a copy of StoredSession
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,14 +30,14 @@ $StoredSessionCopyWith<StoredSession> get copyWith => _$StoredSessionCopyWithImp
 @override
 bool operator ==(Object other) {
   final _this = this as StoredSession;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is StoredSession&&(identical(other.accessToken, _this.accessToken) || other.accessToken == _this.accessToken)&&(identical(other.login, _this.login) || other.login == _this.login)&&(identical(other.refreshToken, _this.refreshToken) || other.refreshToken == _this.refreshToken)&&(identical(other.lastName, _this.lastName) || other.lastName == _this.lastName)&&(identical(other.email, _this.email) || other.email == _this.email));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is StoredSession&&(identical(other.accessToken, _this.accessToken) || other.accessToken == _this.accessToken)&&(identical(other.login, _this.login) || other.login == _this.login)&&(identical(other.refreshToken, _this.refreshToken) || other.refreshToken == _this.refreshToken)&&(identical(other.lastName, _this.lastName) || other.lastName == _this.lastName));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as StoredSession;
-  return Object.hash(runtimeType,_this.accessToken,_this.login,_this.refreshToken,_this.lastName,_this.email);
+  return Object.hash(runtimeType,_this.accessToken,_this.login,_this.refreshToken,_this.lastName);
 }
 
 
@@ -49,7 +49,7 @@ abstract mixin class $StoredSessionCopyWith<$Res>  {
   factory $StoredSessionCopyWith(StoredSession value, $Res Function(StoredSession) _then) = _$StoredSessionCopyWithImpl;
 @useResult
 $Res call({
- String accessToken, String login, String? refreshToken, String? lastName, String? email
+ String accessToken, String login, String? refreshToken, String? lastName
 });
 
 
@@ -66,13 +66,12 @@ class _$StoredSessionCopyWithImpl<$Res>
 
 /// Create a copy of StoredSession
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? accessToken = null,Object? login = null,Object? refreshToken = freezed,Object? lastName = freezed,Object? email = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? accessToken = null,Object? login = null,Object? refreshToken = freezed,Object? lastName = freezed,}) {
   return _then(StoredSession(
 accessToken: null == accessToken ? _self.accessToken : accessToken // ignore: cast_nullable_to_non_nullable
 as String,login: null == login ? _self.login : login // ignore: cast_nullable_to_non_nullable
 as String,refreshToken: freezed == refreshToken ? _self.refreshToken : refreshToken // ignore: cast_nullable_to_non_nullable
 as String?,lastName: freezed == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
-as String?,email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -158,10 +157,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String accessToken,  String login,  String? refreshToken,  String? lastName,  String? email)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String accessToken,  String login,  String? refreshToken,  String? lastName)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _StoredSession() when $default != null:
-return $default(_that.accessToken,_that.login,_that.refreshToken,_that.lastName,_that.email);case _:
+return $default(_that.accessToken,_that.login,_that.refreshToken,_that.lastName);case _:
   return orElse();
 
 }
@@ -179,10 +178,10 @@ return $default(_that.accessToken,_that.login,_that.refreshToken,_that.lastName,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String accessToken,  String login,  String? refreshToken,  String? lastName,  String? email)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String accessToken,  String login,  String? refreshToken,  String? lastName)  $default,) {final _that = this;
 switch (_that) {
 case _StoredSession():
-return $default(_that.accessToken,_that.login,_that.refreshToken,_that.lastName,_that.email);case _:
+return $default(_that.accessToken,_that.login,_that.refreshToken,_that.lastName);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -199,10 +198,10 @@ return $default(_that.accessToken,_that.login,_that.refreshToken,_that.lastName,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String accessToken,  String login,  String? refreshToken,  String? lastName,  String? email)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String accessToken,  String login,  String? refreshToken,  String? lastName)?  $default,) {final _that = this;
 switch (_that) {
 case _StoredSession() when $default != null:
-return $default(_that.accessToken,_that.login,_that.refreshToken,_that.lastName,_that.email);case _:
+return $default(_that.accessToken,_that.login,_that.refreshToken,_that.lastName);case _:
   return null;
 
 }
@@ -214,14 +213,13 @@ return $default(_that.accessToken,_that.login,_that.refreshToken,_that.lastName,
 @JsonSerializable()
 
 class _StoredSession implements StoredSession {
-  const _StoredSession({required this.accessToken, required this.login, this.refreshToken, this.lastName, this.email});
+  const _StoredSession({required this.accessToken, required this.login, this.refreshToken, this.lastName});
   factory _StoredSession.fromJson(Map<String, dynamic> json) => _$StoredSessionFromJson(json);
 
 @override final  String accessToken;
 @override final  String login;
 @override final  String? refreshToken;
 @override final  String? lastName;
-@override final  String? email;
 
 /// Create a copy of StoredSession
 /// with the given fields replaced by the non-null parameter values.
@@ -236,13 +234,13 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _StoredSession&&(identical(other.accessToken, accessToken) || other.accessToken == accessToken)&&(identical(other.login, login) || other.login == login)&&(identical(other.refreshToken, refreshToken) || other.refreshToken == refreshToken)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.email, email) || other.email == email));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _StoredSession&&(identical(other.accessToken, accessToken) || other.accessToken == accessToken)&&(identical(other.login, login) || other.login == login)&&(identical(other.refreshToken, refreshToken) || other.refreshToken == refreshToken)&&(identical(other.lastName, lastName) || other.lastName == lastName));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,accessToken,login,refreshToken,lastName,email);
+    return Object.hash(runtimeType,accessToken,login,refreshToken,lastName);
 }
 
 
@@ -254,7 +252,7 @@ abstract mixin class _$StoredSessionCopyWith<$Res> implements $StoredSessionCopy
   factory _$StoredSessionCopyWith(_StoredSession value, $Res Function(_StoredSession) _then) = __$StoredSessionCopyWithImpl;
 @override @useResult
 $Res call({
- String accessToken, String login, String? refreshToken, String? lastName, String? email
+ String accessToken, String login, String? refreshToken, String? lastName
 });
 
 
@@ -271,13 +269,12 @@ class __$StoredSessionCopyWithImpl<$Res>
 
 /// Create a copy of StoredSession
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? accessToken = null,Object? login = null,Object? refreshToken = freezed,Object? lastName = freezed,Object? email = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? accessToken = null,Object? login = null,Object? refreshToken = freezed,Object? lastName = freezed,}) {
   return _then(_StoredSession(
 accessToken: null == accessToken ? _self.accessToken : accessToken // ignore: cast_nullable_to_non_nullable
 as String,login: null == login ? _self.login : login // ignore: cast_nullable_to_non_nullable
 as String,refreshToken: freezed == refreshToken ? _self.refreshToken : refreshToken // ignore: cast_nullable_to_non_nullable
 as String?,lastName: freezed == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
-as String?,email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
