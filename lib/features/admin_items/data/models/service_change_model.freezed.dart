@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ServiceChangeModel {
 
- int get itemServiceID; double get price; int get durationDays;
+ int get itemServiceID; double get price; int get durationDays; bool get isDynamicPrice;
 /// Create a copy of ServiceChangeModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $ServiceChangeModelCopyWith<ServiceChangeModel> get copyWith => _$ServiceChangeM
 @override
 bool operator ==(Object other) {
   final _this = this as ServiceChangeModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ServiceChangeModel&&(identical(other.itemServiceID, _this.itemServiceID) || other.itemServiceID == _this.itemServiceID)&&(identical(other.price, _this.price) || other.price == _this.price)&&(identical(other.durationDays, _this.durationDays) || other.durationDays == _this.durationDays));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ServiceChangeModel&&(identical(other.itemServiceID, _this.itemServiceID) || other.itemServiceID == _this.itemServiceID)&&(identical(other.price, _this.price) || other.price == _this.price)&&(identical(other.durationDays, _this.durationDays) || other.durationDays == _this.durationDays)&&(identical(other.isDynamicPrice, _this.isDynamicPrice) || other.isDynamicPrice == _this.isDynamicPrice));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as ServiceChangeModel;
-  return Object.hash(runtimeType,_this.itemServiceID,_this.price,_this.durationDays);
+  return Object.hash(runtimeType,_this.itemServiceID,_this.price,_this.durationDays,_this.isDynamicPrice);
 }
 
 @override
 String toString() {
   final _this = this as ServiceChangeModel;
-  return 'ServiceChangeModel(itemServiceID: ${_this.itemServiceID}, price: ${_this.price}, durationDays: ${_this.durationDays})';
+  return 'ServiceChangeModel(itemServiceID: ${_this.itemServiceID}, price: ${_this.price}, durationDays: ${_this.durationDays}, isDynamicPrice: ${_this.isDynamicPrice})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $ServiceChangeModelCopyWith<$Res>  {
   factory $ServiceChangeModelCopyWith(ServiceChangeModel value, $Res Function(ServiceChangeModel) _then) = _$ServiceChangeModelCopyWithImpl;
 @useResult
 $Res call({
- int itemServiceID, double price, int durationDays
+ int itemServiceID, double price, int durationDays, bool isDynamicPrice
 });
 
 
@@ -71,12 +71,13 @@ class _$ServiceChangeModelCopyWithImpl<$Res>
 
 /// Create a copy of ServiceChangeModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? itemServiceID = null,Object? price = null,Object? durationDays = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? itemServiceID = null,Object? price = null,Object? durationDays = null,Object? isDynamicPrice = null,}) {
   return _then(ServiceChangeModel(
 itemServiceID: null == itemServiceID ? _self.itemServiceID : itemServiceID // ignore: cast_nullable_to_non_nullable
 as int,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
 as double,durationDays: null == durationDays ? _self.durationDays : durationDays // ignore: cast_nullable_to_non_nullable
-as int,
+as int,isDynamicPrice: null == isDynamicPrice ? _self.isDynamicPrice : isDynamicPrice // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -161,10 +162,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int itemServiceID,  double price,  int durationDays)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int itemServiceID,  double price,  int durationDays,  bool isDynamicPrice)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ServiceChangeModel() when $default != null:
-return $default(_that.itemServiceID,_that.price,_that.durationDays);case _:
+return $default(_that.itemServiceID,_that.price,_that.durationDays,_that.isDynamicPrice);case _:
   return orElse();
 
 }
@@ -182,10 +183,10 @@ return $default(_that.itemServiceID,_that.price,_that.durationDays);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int itemServiceID,  double price,  int durationDays)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int itemServiceID,  double price,  int durationDays,  bool isDynamicPrice)  $default,) {final _that = this;
 switch (_that) {
 case _ServiceChangeModel():
-return $default(_that.itemServiceID,_that.price,_that.durationDays);case _:
+return $default(_that.itemServiceID,_that.price,_that.durationDays,_that.isDynamicPrice);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -202,10 +203,10 @@ return $default(_that.itemServiceID,_that.price,_that.durationDays);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int itemServiceID,  double price,  int durationDays)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int itemServiceID,  double price,  int durationDays,  bool isDynamicPrice)?  $default,) {final _that = this;
 switch (_that) {
 case _ServiceChangeModel() when $default != null:
-return $default(_that.itemServiceID,_that.price,_that.durationDays);case _:
+return $default(_that.itemServiceID,_that.price,_that.durationDays,_that.isDynamicPrice);case _:
   return null;
 
 }
@@ -217,12 +218,13 @@ return $default(_that.itemServiceID,_that.price,_that.durationDays);case _:
 @JsonSerializable()
 
 class _ServiceChangeModel implements ServiceChangeModel {
-  const _ServiceChangeModel({required this.itemServiceID, required this.price, required this.durationDays});
+  const _ServiceChangeModel({required this.itemServiceID, required this.price, required this.durationDays, required this.isDynamicPrice});
   factory _ServiceChangeModel.fromJson(Map<String, dynamic> json) => _$ServiceChangeModelFromJson(json);
 
 @override final  int itemServiceID;
 @override final  double price;
 @override final  int durationDays;
+@override final  bool isDynamicPrice;
 
 /// Create a copy of ServiceChangeModel
 /// with the given fields replaced by the non-null parameter values.
@@ -237,18 +239,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ServiceChangeModel&&(identical(other.itemServiceID, itemServiceID) || other.itemServiceID == itemServiceID)&&(identical(other.price, price) || other.price == price)&&(identical(other.durationDays, durationDays) || other.durationDays == durationDays));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ServiceChangeModel&&(identical(other.itemServiceID, itemServiceID) || other.itemServiceID == itemServiceID)&&(identical(other.price, price) || other.price == price)&&(identical(other.durationDays, durationDays) || other.durationDays == durationDays)&&(identical(other.isDynamicPrice, isDynamicPrice) || other.isDynamicPrice == isDynamicPrice));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,itemServiceID,price,durationDays);
+    return Object.hash(runtimeType,itemServiceID,price,durationDays,isDynamicPrice);
 }
 
 @override
 String toString() {
-    return 'ServiceChangeModel(itemServiceID: $itemServiceID, price: $price, durationDays: $durationDays)';
+    return 'ServiceChangeModel(itemServiceID: $itemServiceID, price: $price, durationDays: $durationDays, isDynamicPrice: $isDynamicPrice)';
 }
 
 
@@ -259,7 +261,7 @@ abstract mixin class _$ServiceChangeModelCopyWith<$Res> implements $ServiceChang
   factory _$ServiceChangeModelCopyWith(_ServiceChangeModel value, $Res Function(_ServiceChangeModel) _then) = __$ServiceChangeModelCopyWithImpl;
 @override @useResult
 $Res call({
- int itemServiceID, double price, int durationDays
+ int itemServiceID, double price, int durationDays, bool isDynamicPrice
 });
 
 
@@ -276,12 +278,13 @@ class __$ServiceChangeModelCopyWithImpl<$Res>
 
 /// Create a copy of ServiceChangeModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? itemServiceID = null,Object? price = null,Object? durationDays = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? itemServiceID = null,Object? price = null,Object? durationDays = null,Object? isDynamicPrice = null,}) {
   return _then(_ServiceChangeModel(
 itemServiceID: null == itemServiceID ? _self.itemServiceID : itemServiceID // ignore: cast_nullable_to_non_nullable
 as int,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
 as double,durationDays: null == durationDays ? _self.durationDays : durationDays // ignore: cast_nullable_to_non_nullable
-as int,
+as int,isDynamicPrice: null == isDynamicPrice ? _self.isDynamicPrice : isDynamicPrice // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

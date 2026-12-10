@@ -33,7 +33,12 @@ void main() {
       ),
     );
     await repository.updateService(
-      const ServiceChange(itemServiceID: 15, price: 140.5, durationDays: 4),
+      const ServiceChange(
+        itemServiceID: 15,
+        price: 140.5,
+        durationDays: 4,
+        isDynamicPrice: true,
+      ),
     );
     await repository.deleteItem(2);
     final sent = [
@@ -58,7 +63,12 @@ void main() {
       [
         'PUT',
         Endpoints.adminUpdateService,
-        {'itemServiceID': 15, 'price': 140.5, 'durationDays': 4},
+        {
+          'itemServiceID': 15,
+          'price': 140.5,
+          'durationDays': 4,
+          'isDynamicPrice': true,
+        },
       ],
       ['PUT', Endpoints.adminDeleteItem(2), null],
     ]);

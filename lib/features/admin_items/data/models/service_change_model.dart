@@ -10,6 +10,7 @@ abstract class ServiceChangeModel with _$ServiceChangeModel {
     required int itemServiceID,
     required double price,
     required int durationDays,
+    required bool isDynamicPrice,
   }) = _ServiceChangeModel;
 
   factory ServiceChangeModel.fromEntity(ServiceChange change) =>
@@ -17,6 +18,7 @@ abstract class ServiceChangeModel with _$ServiceChangeModel {
         itemServiceID: change.itemServiceID,
         price: change.price,
         durationDays: change.durationDays,
+        isDynamicPrice: change.isDynamicPrice,
       );
 
   factory ServiceChangeModel.fromJson(Map<String, dynamic> json) =>

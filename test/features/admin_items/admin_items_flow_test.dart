@@ -140,6 +140,7 @@ void main() {
       'itemServiceID': 2,
       'price': 18.0,
       'durationDays': 2,
+      'isDynamicPrice': false,
     });
     expect(refreshed(), isTrue);
   });

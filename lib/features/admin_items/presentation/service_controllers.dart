@@ -21,10 +21,11 @@ class ServiceControllers {
     durationDays: NumberInput.toInteger(days.text)!,
   );
 
-  ServiceChange change(int itemServiceID) => ServiceChange(
-    itemServiceID: itemServiceID,
+  ServiceChange change(ItemService service) => ServiceChange(
+    itemServiceID: service.itemServiceID,
     price: NumberInput.toDecimal(price.text)!,
     durationDays: NumberInput.toInteger(days.text)!,
+    isDynamicPrice: service.isDynamicPrice,
   );
 
   void dispose() {

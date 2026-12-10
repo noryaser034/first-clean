@@ -8,5 +8,6 @@ abstract class ServiceChange with _$ServiceChange {
     required int itemServiceID,
     required double price,
     required int durationDays,
+    required bool isDynamicPrice,
   }) = _ServiceChange;
 }

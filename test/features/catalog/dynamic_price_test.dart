@@ -1,5 +1,7 @@
+import 'package:first_clean/core/config/endpoints.dart';
 import 'package:first_clean/core/di/injection.dart';
 import 'package:first_clean/core/router/routes.dart';
+import 'package:first_clean/features/admin_items/presentation/admin_item_strings.dart';
 import 'package:first_clean/features/catalog/domain/usecases/get_all_items.dart';
 import 'package:first_clean/features/catalog/domain/usecases/get_orderable_items.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -80,5 +82,25 @@ void main() {
     await open(tester);
     await visit(tester, Routes.adminItems);
     expect(find.text('تنظيف جاف'), findsOneWidget);
+  });
+
+  testWidgets('editing a dynamic-price service keeps it dynamic', (
+    tester,
+  ) async {
+    final backend = configureAdmin();
+    useCatalog(body: _body);
+    await open(tester);
+    await visit(tester, Routes.adminItems);
+    await tester.tap(find.byTooltip(AdminItemStrings.editService).last);
+    await tester.pumpAndSettle();
+    await fill(tester, ['55', '3']);
+    await tester.tap(find.text(AdminItemStrings.save));
+    await tester.pumpAndSettle();
+    expect(backend.sentTo(Endpoints.adminUpdateService), {
+      'itemServiceID': 2,
+      'price': 55.0,
+      'durationDays': 3,
+      'isDynamicPrice': true,
+    });
   });
 }

@@ -36,7 +36,7 @@ class _ServiceSheetState extends State<ServiceSheet> {
     final service = widget.service;
     service == null
         ? action.createService(_controllers.newService(widget.item.itemID))
-        : action.updateService(_controllers.change(service.itemServiceID));
+        : action.updateService(_controllers.change(service));
   }
 
   @override
