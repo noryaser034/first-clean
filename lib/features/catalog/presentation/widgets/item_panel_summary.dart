@@ -17,7 +17,7 @@ class ItemPanelSummary extends StatelessWidget {
       children: [
         Expanded(
           flex: CatalogDimens.panelTotalFlex,
-          child: PanelTotal(total: line.total),
+          child: PanelTotal(total: line.total, isDynamic: line.isDynamicPrice),
         ),
         Expanded(
           flex: CatalogDimens.panelDurationFlex,

@@ -14,9 +14,9 @@ Map<String, Object?> orderJson(
   'statusName': status,
 };
 
-List<Map<String, Object>> statusesJson(List<String> names) => [
+List<Map<String, Object>> statusesJson(List<String> names, {int first = 1}) => [
   for (final (index, name) in names.indexed)
-    {'statusID': index + 1, 'statusName': name},
+    {'statusID': index + first, 'statusName': name},
 ];
 
 Map<String, Object?> orderItemJson(

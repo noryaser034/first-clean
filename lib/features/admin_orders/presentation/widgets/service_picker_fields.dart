@@ -2,6 +2,7 @@ import 'package:first_clean/core/widgets/app_select.dart';
 import 'package:first_clean/core/widgets/half_width_row.dart';
 import 'package:first_clean/features/admin_orders/presentation/cubits/offline_order_cubit.dart';
 import 'package:first_clean/features/admin_orders/presentation/offline_order_strings.dart';
+import 'package:first_clean/features/admin_orders/presentation/widgets/order_item_field.dart';
 import 'package:first_clean/features/admin_orders/presentation/widgets/picker_field.dart';
 import 'package:first_clean/features/catalog/domain/entities/item.dart';
 import 'package:first_clean/features/catalog/domain/entities/item_service.dart';
@@ -26,10 +27,9 @@ class ServicePickerFields extends StatelessWidget {
     return HalfWidthRow(
       start: PickerField(
         label: OfflineOrderStrings.item,
-        child: AppSelect<Item>(
-          value: item,
-          options: items,
-          labelOf: (option) => option.itemName,
+        child: OrderItemField(
+          items: items,
+          item: item,
           onSelected: order.selectItem,
         ),
       ),

@@ -47,7 +47,13 @@ class RadioCard extends StatelessWidget {
               titleStyle: titleStyle ?? AppTextStyles.title,
             ),
           ),
-          if (trailing != null) Text(trailing, style: _trailingStyle),
+          if (trailing != null)
+            ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxWidth: AppDimens.radioTrailingMaxWidth,
+              ),
+              child: Text(trailing, style: _trailingStyle),
+            ),
         ],
       ),
     );

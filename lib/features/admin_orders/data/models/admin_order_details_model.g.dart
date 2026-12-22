@@ -16,9 +16,9 @@ _AdminOrderDetailsModel _$AdminOrderDetailsModelFromJson(
   statusName: json['statusName'] as String? ?? '',
   items:
       (json['items'] as List<dynamic>?)
-          ?.map((e) => OrderItemModel.fromJson(e as Map<String, dynamic>))
+          ?.map((e) => AdminOrderItemModel.fromJson(e as Map<String, dynamic>))
           .toList() ??
-      const <OrderItemModel>[],
+      const <AdminOrderItemModel>[],
   personID: const OptionalId().fromJson(json['personID'] as num?),
   customerID: const OptionalId().fromJson(json['customerID'] as num?),
 );

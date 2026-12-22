@@ -15,13 +15,22 @@ abstract class Item with _$Item {
     required List<ItemService> services,
   }) = _Item;
 
-  Item get orderable => copyWith(
-    services: services.where((service) => service.isForCustomers).toList(),
-  );
+  Item get orderable => copyWith(services: offlineServices);
+
+  List<ItemService> get offlineServices =>
+      services.where((service) => service.isOrderable).toList();
 
   bool get isDynamicOnly =>
-      services.any((service) => service.isDynamicPrice) &&
-      orderable.services.isEmpty;
+      services.isNotEmpty &&
+      services.every((service) => service.isDynamicPrice);
+
+  double? get fixedMinPrice {
+    final prices = [
+      for (final service in services)
+        if (!service.isDynamicPrice) service.price,
+    ];
+    return prices.isEmpty ? null : prices.reduce(min);
+  }
 
   double? get minPrice => services.isEmpty
       ? null

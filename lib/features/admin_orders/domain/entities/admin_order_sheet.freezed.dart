@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AdminOrderSheet {
 
- AdminOrderDetails get details; List<OrderStatus> get orderStatuses; List<OrderStatus> get itemStatuses;
+ AdminOrderDetails get details; List<OrderStatus> get itemStatuses; Set<int> get dynamicItemIds;
 /// Create a copy of AdminOrderSheet
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $AdminOrderSheetCopyWith<AdminOrderSheet> get copyWith => _$AdminOrderSheetCopyW
 @override
 bool operator ==(Object other) {
   final _this = this as AdminOrderSheet;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AdminOrderSheet&&(identical(other.details, _this.details) || other.details == _this.details)&&const DeepCollectionEquality().equals(other.orderStatuses, _this.orderStatuses)&&const DeepCollectionEquality().equals(other.itemStatuses, _this.itemStatuses));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AdminOrderSheet&&(identical(other.details, _this.details) || other.details == _this.details)&&const DeepCollectionEquality().equals(other.itemStatuses, _this.itemStatuses)&&const DeepCollectionEquality().equals(other.dynamicItemIds, _this.dynamicItemIds));
 }
 
 
 @override
 int get hashCode {
   final _this = this as AdminOrderSheet;
-  return Object.hash(runtimeType,_this.details,const DeepCollectionEquality().hash(_this.orderStatuses),const DeepCollectionEquality().hash(_this.itemStatuses));
+  return Object.hash(runtimeType,_this.details,const DeepCollectionEquality().hash(_this.itemStatuses),const DeepCollectionEquality().hash(_this.dynamicItemIds));
 }
 
 @override
 String toString() {
   final _this = this as AdminOrderSheet;
-  return 'AdminOrderSheet(details: ${_this.details}, orderStatuses: ${_this.orderStatuses}, itemStatuses: ${_this.itemStatuses})';
+  return 'AdminOrderSheet(details: ${_this.details}, itemStatuses: ${_this.itemStatuses}, dynamicItemIds: ${_this.dynamicItemIds})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $AdminOrderSheetCopyWith<$Res>  {
   factory $AdminOrderSheetCopyWith(AdminOrderSheet value, $Res Function(AdminOrderSheet) _then) = _$AdminOrderSheetCopyWithImpl;
 @useResult
 $Res call({
- AdminOrderDetails details, List<OrderStatus> orderStatuses, List<OrderStatus> itemStatuses
+ AdminOrderDetails details, List<OrderStatus> itemStatuses, Set<int> dynamicItemIds
 });
 
 
@@ -68,12 +68,12 @@ class _$AdminOrderSheetCopyWithImpl<$Res>
 
 /// Create a copy of AdminOrderSheet
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? details = null,Object? orderStatuses = null,Object? itemStatuses = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? details = null,Object? itemStatuses = null,Object? dynamicItemIds = null,}) {
   return _then(AdminOrderSheet(
 details: null == details ? _self.details : details // ignore: cast_nullable_to_non_nullable
-as AdminOrderDetails,orderStatuses: null == orderStatuses ? _self.orderStatuses : orderStatuses // ignore: cast_nullable_to_non_nullable
-as List<OrderStatus>,itemStatuses: null == itemStatuses ? _self.itemStatuses : itemStatuses // ignore: cast_nullable_to_non_nullable
-as List<OrderStatus>,
+as AdminOrderDetails,itemStatuses: null == itemStatuses ? _self.itemStatuses : itemStatuses // ignore: cast_nullable_to_non_nullable
+as List<OrderStatus>,dynamicItemIds: null == dynamicItemIds ? _self.dynamicItemIds : dynamicItemIds // ignore: cast_nullable_to_non_nullable
+as Set<int>,
   ));
 }
 /// Create a copy of AdminOrderSheet
@@ -167,10 +167,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AdminOrderDetails details,  List<OrderStatus> orderStatuses,  List<OrderStatus> itemStatuses)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AdminOrderDetails details,  List<OrderStatus> itemStatuses,  Set<int> dynamicItemIds)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AdminOrderSheet() when $default != null:
-return $default(_that.details,_that.orderStatuses,_that.itemStatuses);case _:
+return $default(_that.details,_that.itemStatuses,_that.dynamicItemIds);case _:
   return orElse();
 
 }
@@ -188,10 +188,10 @@ return $default(_that.details,_that.orderStatuses,_that.itemStatuses);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AdminOrderDetails details,  List<OrderStatus> orderStatuses,  List<OrderStatus> itemStatuses)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AdminOrderDetails details,  List<OrderStatus> itemStatuses,  Set<int> dynamicItemIds)  $default,) {final _that = this;
 switch (_that) {
 case _AdminOrderSheet():
-return $default(_that.details,_that.orderStatuses,_that.itemStatuses);case _:
+return $default(_that.details,_that.itemStatuses,_that.dynamicItemIds);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -208,10 +208,10 @@ return $default(_that.details,_that.orderStatuses,_that.itemStatuses);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AdminOrderDetails details,  List<OrderStatus> orderStatuses,  List<OrderStatus> itemStatuses)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AdminOrderDetails details,  List<OrderStatus> itemStatuses,  Set<int> dynamicItemIds)?  $default,) {final _that = this;
 switch (_that) {
 case _AdminOrderSheet() when $default != null:
-return $default(_that.details,_that.orderStatuses,_that.itemStatuses);case _:
+return $default(_that.details,_that.itemStatuses,_that.dynamicItemIds);case _:
   return null;
 
 }
@@ -223,22 +223,22 @@ return $default(_that.details,_that.orderStatuses,_that.itemStatuses);case _:
 
 
 class _AdminOrderSheet implements AdminOrderSheet {
-  const _AdminOrderSheet({required this.details, required  List<OrderStatus> orderStatuses, required  List<OrderStatus> itemStatuses}): _orderStatuses = orderStatuses,_itemStatuses = itemStatuses;
+  const _AdminOrderSheet({required this.details, required  List<OrderStatus> itemStatuses,  Set<int> dynamicItemIds = const <int>{}}): _itemStatuses = itemStatuses,_dynamicItemIds = dynamicItemIds;
   
 
 @override final  AdminOrderDetails details;
- final  List<OrderStatus> _orderStatuses;
-@override List<OrderStatus> get orderStatuses {
-  if (_orderStatuses is EqualUnmodifiableListView) return _orderStatuses;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_orderStatuses);
-}
-
  final  List<OrderStatus> _itemStatuses;
 @override List<OrderStatus> get itemStatuses {
   if (_itemStatuses is EqualUnmodifiableListView) return _itemStatuses;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_itemStatuses);
+}
+
+ final  Set<int> _dynamicItemIds;
+@override@JsonKey() Set<int> get dynamicItemIds {
+  if (_dynamicItemIds is EqualUnmodifiableSetView) return _dynamicItemIds;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableSetView(_dynamicItemIds);
 }
 
 
@@ -252,18 +252,18 @@ _$AdminOrderSheetCopyWith<_AdminOrderSheet> get copyWith => __$AdminOrderSheetCo
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AdminOrderSheet&&(identical(other.details, details) || other.details == details)&&const DeepCollectionEquality().equals(other.orderStatuses, _orderStatuses)&&const DeepCollectionEquality().equals(other.itemStatuses, _itemStatuses));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AdminOrderSheet&&(identical(other.details, details) || other.details == details)&&const DeepCollectionEquality().equals(other.itemStatuses, _itemStatuses)&&const DeepCollectionEquality().equals(other.dynamicItemIds, _dynamicItemIds));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,details,const DeepCollectionEquality().hash(_orderStatuses),const DeepCollectionEquality().hash(_itemStatuses));
+    return Object.hash(runtimeType,details,const DeepCollectionEquality().hash(_itemStatuses),const DeepCollectionEquality().hash(_dynamicItemIds));
 }
 
 @override
 String toString() {
-    return 'AdminOrderSheet(details: $details, orderStatuses: $orderStatuses, itemStatuses: $itemStatuses)';
+    return 'AdminOrderSheet(details: $details, itemStatuses: $itemStatuses, dynamicItemIds: $dynamicItemIds)';
 }
 
 
@@ -274,7 +274,7 @@ abstract mixin class _$AdminOrderSheetCopyWith<$Res> implements $AdminOrderSheet
   factory _$AdminOrderSheetCopyWith(_AdminOrderSheet value, $Res Function(_AdminOrderSheet) _then) = __$AdminOrderSheetCopyWithImpl;
 @override @useResult
 $Res call({
- AdminOrderDetails details, List<OrderStatus> orderStatuses, List<OrderStatus> itemStatuses
+ AdminOrderDetails details, List<OrderStatus> itemStatuses, Set<int> dynamicItemIds
 });
 
 
@@ -291,12 +291,12 @@ class __$AdminOrderSheetCopyWithImpl<$Res>
 
 /// Create a copy of AdminOrderSheet
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? details = null,Object? orderStatuses = null,Object? itemStatuses = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? details = null,Object? itemStatuses = null,Object? dynamicItemIds = null,}) {
   return _then(_AdminOrderSheet(
 details: null == details ? _self.details : details // ignore: cast_nullable_to_non_nullable
-as AdminOrderDetails,orderStatuses: null == orderStatuses ? _self._orderStatuses : orderStatuses // ignore: cast_nullable_to_non_nullable
-as List<OrderStatus>,itemStatuses: null == itemStatuses ? _self._itemStatuses : itemStatuses // ignore: cast_nullable_to_non_nullable
-as List<OrderStatus>,
+as AdminOrderDetails,itemStatuses: null == itemStatuses ? _self._itemStatuses : itemStatuses // ignore: cast_nullable_to_non_nullable
+as List<OrderStatus>,dynamicItemIds: null == dynamicItemIds ? _self._dynamicItemIds : dynamicItemIds // ignore: cast_nullable_to_non_nullable
+as Set<int>,
   ));
 }
 

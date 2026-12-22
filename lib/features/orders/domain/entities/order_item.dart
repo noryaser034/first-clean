@@ -4,6 +4,8 @@ part 'order_item.freezed.dart';
 
 @freezed
 abstract class OrderItem with _$OrderItem {
+  const OrderItem._();
+
   const factory OrderItem({
     required int orderItemID,
     required String itemName,
@@ -14,4 +16,8 @@ abstract class OrderItem with _$OrderItem {
     required String statusName,
     DateTime? expectedDeliveryDate,
   }) = _OrderItem;
+
+  bool get isAwaitingPrice => unitPrice == 0 && subTotal == 0;
+
+  bool get hasLumpPrice => unitPrice == 0 && subTotal > 0;
 }

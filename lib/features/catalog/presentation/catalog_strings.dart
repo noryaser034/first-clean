@@ -17,6 +17,8 @@ abstract final class CatalogStrings {
   static const addToCart = 'أضف للسلة';
   static const addedToCart = 'اتضاف للسلة';
 
+  static const dynamicPrice = 'السعر يحدده المغسلة بعد الاستلام';
+  static const dynamicPriceShort = 'السعر بعد الاستلام';
   static const unavailable = 'مش متاح حالياً';
   static const noItemsTitle = 'مفيش أصناف دلوقتي';
   static const noItemsMessage = 'الأصناف هتظهر هنا أول ما تتضاف';

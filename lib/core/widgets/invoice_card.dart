@@ -13,6 +13,7 @@ class InvoiceCard extends StatelessWidget {
     required this.discount,
     required this.total,
     this.discountText,
+    this.totalNote,
     super.key,
   });
 
@@ -20,6 +21,7 @@ class InvoiceCard extends StatelessWidget {
   final num discount;
   final num total;
   final String? discountText;
+  final String? totalNote;
 
   @override
   Widget build(BuildContext context) {
@@ -49,6 +51,11 @@ class InvoiceCard extends StatelessWidget {
             labelStyle: AppTextStyles.bodyStrong,
             valueStyle: AppTextStyles.bodyStrong,
           ),
+          if (totalNote case final note?)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(note, style: AppTextStyles.caption),
+            ),
         ],
       ),
     );

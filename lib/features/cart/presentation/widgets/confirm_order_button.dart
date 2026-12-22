@@ -14,10 +14,14 @@ class ConfirmOrderButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final checkout = context.watch<CheckoutCubit>().state;
+    final needsAgreement =
+        lines.any((line) => line.isDynamicPrice) &&
+        !checkout.agreedToDynamicPricing;
     return PrimaryButton(
       label: CartStrings.confirm,
-      isLoading: context.select((CheckoutCubit cubit) => cubit.state.isBusy),
-      onPressed: () => _confirm(context),
+      isLoading: checkout.isBusy,
+      onPressed: needsAgreement ? null : () => _confirm(context),
     );
   }
 

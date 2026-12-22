@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AdminOrdersOverview {
 
- List<AdminOrderSummary> get orders; List<OrderStatus> get statuses;
+ List<AdminOrderSummary> get orders;
 /// Create a copy of AdminOrdersOverview
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $AdminOrdersOverviewCopyWith<AdminOrdersOverview> get copyWith => _$AdminOrdersO
 @override
 bool operator ==(Object other) {
   final _this = this as AdminOrdersOverview;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AdminOrdersOverview&&const DeepCollectionEquality().equals(other.orders, _this.orders)&&const DeepCollectionEquality().equals(other.statuses, _this.statuses));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AdminOrdersOverview&&const DeepCollectionEquality().equals(other.orders, _this.orders));
 }
 
 
 @override
 int get hashCode {
   final _this = this as AdminOrdersOverview;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.orders),const DeepCollectionEquality().hash(_this.statuses));
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.orders));
 }
 
 @override
 String toString() {
   final _this = this as AdminOrdersOverview;
-  return 'AdminOrdersOverview(orders: ${_this.orders}, statuses: ${_this.statuses})';
+  return 'AdminOrdersOverview(orders: ${_this.orders})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $AdminOrdersOverviewCopyWith<$Res>  {
   factory $AdminOrdersOverviewCopyWith(AdminOrdersOverview value, $Res Function(AdminOrdersOverview) _then) = _$AdminOrdersOverviewCopyWithImpl;
 @useResult
 $Res call({
- List<AdminOrderSummary> orders, List<OrderStatus> statuses
+ List<AdminOrderSummary> orders
 });
 
 
@@ -68,11 +68,10 @@ class _$AdminOrdersOverviewCopyWithImpl<$Res>
 
 /// Create a copy of AdminOrdersOverview
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? orders = null,Object? statuses = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? orders = null,}) {
   return _then(AdminOrdersOverview(
 orders: null == orders ? _self.orders : orders // ignore: cast_nullable_to_non_nullable
-as List<AdminOrderSummary>,statuses: null == statuses ? _self.statuses : statuses // ignore: cast_nullable_to_non_nullable
-as List<OrderStatus>,
+as List<AdminOrderSummary>,
   ));
 }
 
@@ -157,10 +156,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<AdminOrderSummary> orders,  List<OrderStatus> statuses)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<AdminOrderSummary> orders)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AdminOrdersOverview() when $default != null:
-return $default(_that.orders,_that.statuses);case _:
+return $default(_that.orders);case _:
   return orElse();
 
 }
@@ -178,10 +177,10 @@ return $default(_that.orders,_that.statuses);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<AdminOrderSummary> orders,  List<OrderStatus> statuses)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<AdminOrderSummary> orders)  $default,) {final _that = this;
 switch (_that) {
 case _AdminOrdersOverview():
-return $default(_that.orders,_that.statuses);case _:
+return $default(_that.orders);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -198,10 +197,10 @@ return $default(_that.orders,_that.statuses);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<AdminOrderSummary> orders,  List<OrderStatus> statuses)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<AdminOrderSummary> orders)?  $default,) {final _that = this;
 switch (_that) {
 case _AdminOrdersOverview() when $default != null:
-return $default(_that.orders,_that.statuses);case _:
+return $default(_that.orders);case _:
   return null;
 
 }
@@ -213,7 +212,7 @@ return $default(_that.orders,_that.statuses);case _:
 
 
 class _AdminOrdersOverview implements AdminOrdersOverview {
-  const _AdminOrdersOverview({required  List<AdminOrderSummary> orders, required  List<OrderStatus> statuses}): _orders = orders,_statuses = statuses;
+  const _AdminOrdersOverview({required  List<AdminOrderSummary> orders}): _orders = orders;
   
 
  final  List<AdminOrderSummary> _orders;
@@ -221,13 +220,6 @@ class _AdminOrdersOverview implements AdminOrdersOverview {
   if (_orders is EqualUnmodifiableListView) return _orders;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_orders);
-}
-
- final  List<OrderStatus> _statuses;
-@override List<OrderStatus> get statuses {
-  if (_statuses is EqualUnmodifiableListView) return _statuses;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_statuses);
 }
 
 
@@ -241,18 +233,18 @@ _$AdminOrdersOverviewCopyWith<_AdminOrdersOverview> get copyWith => __$AdminOrde
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AdminOrdersOverview&&const DeepCollectionEquality().equals(other.orders, _orders)&&const DeepCollectionEquality().equals(other.statuses, _statuses));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AdminOrdersOverview&&const DeepCollectionEquality().equals(other.orders, _orders));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_orders),const DeepCollectionEquality().hash(_statuses));
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_orders));
 }
 
 @override
 String toString() {
-    return 'AdminOrdersOverview(orders: $orders, statuses: $statuses)';
+    return 'AdminOrdersOverview(orders: $orders)';
 }
 
 
@@ -263,7 +255,7 @@ abstract mixin class _$AdminOrdersOverviewCopyWith<$Res> implements $AdminOrders
   factory _$AdminOrdersOverviewCopyWith(_AdminOrdersOverview value, $Res Function(_AdminOrdersOverview) _then) = __$AdminOrdersOverviewCopyWithImpl;
 @override @useResult
 $Res call({
- List<AdminOrderSummary> orders, List<OrderStatus> statuses
+ List<AdminOrderSummary> orders
 });
 
 
@@ -280,11 +272,10 @@ class __$AdminOrdersOverviewCopyWithImpl<$Res>
 
 /// Create a copy of AdminOrdersOverview
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? orders = null,Object? statuses = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? orders = null,}) {
   return _then(_AdminOrdersOverview(
 orders: null == orders ? _self._orders : orders // ignore: cast_nullable_to_non_nullable
-as List<AdminOrderSummary>,statuses: null == statuses ? _self._statuses : statuses // ignore: cast_nullable_to_non_nullable
-as List<OrderStatus>,
+as List<AdminOrderSummary>,
   ));
 }
 

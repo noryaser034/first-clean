@@ -1,3 +1,4 @@
+import 'package:first_clean/core/config/app_strings.dart';
 import 'package:first_clean/core/theme/app_dimens.dart';
 import 'package:first_clean/core/theme/app_text_styles.dart';
 import 'package:first_clean/core/utils/money_formatter.dart';
@@ -39,7 +40,9 @@ class CartLineCard extends StatelessWidget {
                 subtitle: CartStrings.lineDetails(
                   line.serviceName,
                   line.quantity,
-                  MoneyFormatter.format(line.price),
+                  line.isDynamicPrice
+                      ? AppStrings.pricedLater
+                      : MoneyFormatter.format(line.price),
                 ),
                 titleStyle: AppTextStyles.bodyStrong,
                 spacing: AppDimens.s2,
@@ -47,7 +50,9 @@ class CartLineCard extends StatelessWidget {
             ),
             const SizedBox(width: AppDimens.s8),
             Text(
-              MoneyFormatter.format(line.total),
+              line.isDynamicPrice
+                  ? AppStrings.pricedLater
+                  : MoneyFormatter.format(line.total),
               style: AppTextStyles.bodyStrong,
             ),
           ],

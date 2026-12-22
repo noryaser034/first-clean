@@ -12,6 +12,7 @@ abstract class CheckoutState with _$CheckoutState {
     @Default('') String couponCode,
     @Default(CouponStage.editing) CouponStage couponStage,
     @Default(CheckoutStatus.idle()) CheckoutStatus status,
+    @Default(false) bool agreedToDynamicPricing,
   }) = _CheckoutState;
 
   bool get hasCoupon => couponCode.isNotEmpty;

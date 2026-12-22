@@ -7,6 +7,7 @@ import 'package:first_clean/features/admin_orders/data/models/admin_order_summar
 import 'package:first_clean/features/admin_orders/data/models/created_order_model.dart';
 import 'package:first_clean/features/admin_orders/data/models/offline_order_model.dart';
 import 'package:first_clean/features/admin_orders/data/models/order_status_model.dart';
+import 'package:first_clean/features/admin_orders/data/models/order_tag_model.dart';
 import 'package:injectable/injectable.dart';
 
 @lazySingleton
@@ -16,6 +17,9 @@ class AdminOrdersRemoteDataSource {
   static const _orderId = 'orderID';
   static const _orderItemId = 'orderItemID';
   static const _statusId = 'statusID';
+  static const _newPrice = 'newPrice';
+  static const _tagId = 'tagID';
+  static const _tagCode = 'tagCode';
 
   final Dio _dio;
 
@@ -24,6 +28,9 @@ class AdminOrdersRemoteDataSource {
 
   Future<List<OrderStatusModel>> getStatuses() =>
       _get(Endpoints.adminOrderStatuses, OrderStatusModel.listFromJson);
+
+  Future<List<OrderStatusModel>> getOfflineStatuses() =>
+      _get(Endpoints.adminOfflineStatuses, OrderStatusModel.listFromJson);
 
   Future<List<OrderStatusModel>> getItemStatuses() =>
       _get(Endpoints.adminItemStatuses, OrderStatusModel.listFromJson);
@@ -43,6 +50,29 @@ class AdminOrdersRemoteDataSource {
     {_orderItemId: orderItemId, _statusId: statusId},
   );
 
+  Future<void> updateItemPrice(int orderId, int orderItemId, double newPrice) =>
+      _put(Endpoints.adminUpdateItemPrice, {
+        _orderId: orderId,
+        _orderItemId: orderItemId,
+        _newPrice: newPrice,
+      });
+
+  Future<List<OrderTagModel>> getAvailableTags() =>
+      _get(Endpoints.adminAvailableTags, OrderTagModel.listFromJson);
+
+  Future<void> createTag(String tagCode) async {
+    final response = await _dio.post<Object?>(
+      Endpoints.adminCreateTag,
+      data: {_tagCode: tagCode},
+    );
+    Envelope.accepted(response.data);
+  }
+
+  Future<void> assignTag(int orderItemId, int tagId) => _put(
+    Endpoints.adminAssignTag,
+    {_orderItemId: orderItemId, _tagId: tagId},
+  );
+
   Future<CreatedOrderModel> createOffline(OfflineOrderModel order) async {
     final response = await _dio.post<Map<String, dynamic>>(
       Endpoints.adminCreateOfflineOrder,
@@ -59,7 +89,7 @@ class AdminOrdersRemoteDataSource {
     return ApiResponse.fromJson(response.data!, parse).requireData;
   }
 
-  Future<void> _put(String path, Map<String, int> body) async {
+  Future<void> _put(String path, Map<String, Object> body) async {
     final response = await _dio.put<Object?>(path, data: body);
     Envelope.accepted(response.data);
   }

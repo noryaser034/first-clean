@@ -25,6 +25,7 @@ abstract final class ItemCatalog {
     'بطانية كبيرة': 'blanket_large',
     'مفرش سفرة': 'tablecloth',
     'فوطة': 'towel',
+    'سجاد': 'carpet',
   };
 
   static const names = [
@@ -50,6 +51,7 @@ abstract final class ItemCatalog {
     'بطانية كبيرة',
     'مفرش سفرة',
     'فوطة',
+    'سجاد',
   ];
 
   static String icon(String name) =>

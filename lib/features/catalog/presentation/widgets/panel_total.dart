@@ -5,9 +5,10 @@ import 'package:first_clean/core/utils/money_formatter.dart';
 import 'package:flutter/widgets.dart';
 
 class PanelTotal extends StatelessWidget {
-  const PanelTotal({required this.total, super.key});
+  const PanelTotal({required this.total, this.isDynamic = false, super.key});
 
   final double total;
+  final bool isDynamic;
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +19,10 @@ class PanelTotal extends StatelessWidget {
           AppStrings.total,
           style: AppTextStyles.bodyMeta.copyWith(color: AppColors.textMuted),
         ),
-        Text(MoneyFormatter.format(total), style: AppTextStyles.totalAmount),
+        Text(
+          isDynamic ? AppStrings.pricedLater : MoneyFormatter.format(total),
+          style: AppTextStyles.totalAmount,
+        ),
       ],
     );
   }

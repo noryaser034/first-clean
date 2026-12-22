@@ -43,6 +43,7 @@ void main() {
     final pickup = StatusMapper.style('جاري الاستلام');
     expect(pickup.label, 'جاري الاستلام');
     expect(pickup.foreground, AppColors.textMuted);
+    expect(StatusMapper.style('جاري الإستلام').label, 'جاري الإستلام');
     expect(StatusMapper.style('Lost').label, 'Lost');
     expect(StatusMapper.style('Lost').foreground, AppColors.textMuted);
   });

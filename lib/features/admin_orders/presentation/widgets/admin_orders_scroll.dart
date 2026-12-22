@@ -23,7 +23,6 @@ class AdminOrdersScroll extends StatelessWidget {
           sliver: SliverToBoxAdapter(child: AdminOrdersTop()),
         ),
         SliverToBoxAdapter(child: StatusChips()),
-        SliverPadding(padding: EdgeInsets.only(top: AppDimens.s16)),
         SliverPadding(
           padding: EdgeInsets.symmetric(horizontal: AppDimens.screenPadding),
           sliver: AdminOrdersResult(),

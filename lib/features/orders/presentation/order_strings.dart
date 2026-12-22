@@ -1,6 +1,7 @@
 abstract final class OrderStrings {
   static const _nearestDelivery = 'أقرب تسليم متوقع:';
   static const _order = 'طلب';
+  static const _quantity = 'الكمية';
   static const _total = 'الإجمالي';
   static const _expectedDelivery = 'التسليم المتوقع';
 
@@ -14,6 +15,7 @@ abstract final class OrderStrings {
   static const emptyTitle = 'مفيش طلبات لسه';
   static const emptyMessage = 'أول ما تعمل طلب هتلاقيه هنا';
   static const orderStatus = 'حالة الطلب';
+  static const awaitingPrice = 'في انتظار التسعير';
   static const missingOrder = 'الطلب مش موجود';
 
   static String number(int orderId) => '#$orderId';
@@ -26,6 +28,9 @@ abstract final class OrderStrings {
 
   static String itemPrice(int quantity, String unitPrice, String subTotal) =>
       '$quantity × $unitPrice = $subTotal';
+
+  static String lumpPrice(int quantity, String subTotal) =>
+      '$_quantity $quantity = $subTotal';
 
   static String expectedDelivery(String date) => '$_expectedDelivery $date';
 

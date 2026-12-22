@@ -8,7 +8,7 @@ part 'admin_order_sheet.freezed.dart';
 abstract class AdminOrderSheet with _$AdminOrderSheet {
   const factory AdminOrderSheet({
     required AdminOrderDetails details,
-    required List<OrderStatus> orderStatuses,
     required List<OrderStatus> itemStatuses,
+    @Default(<int>{}) Set<int> dynamicItemIds,
   }) = _AdminOrderSheet;
 }

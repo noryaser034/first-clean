@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$NewOrder {
 
- int get addressID; String get couponCode; List<NewOrderItem> get items;
+ int get addressID; String get couponCode; List<NewOrderItem> get items; bool get agreedToDynamicPricing;
 /// Create a copy of NewOrder
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $NewOrderCopyWith<NewOrder> get copyWith => _$NewOrderCopyWithImpl<NewOrder>(thi
 @override
 bool operator ==(Object other) {
   final _this = this as NewOrder;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NewOrder&&(identical(other.addressID, _this.addressID) || other.addressID == _this.addressID)&&(identical(other.couponCode, _this.couponCode) || other.couponCode == _this.couponCode)&&const DeepCollectionEquality().equals(other.items, _this.items));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NewOrder&&(identical(other.addressID, _this.addressID) || other.addressID == _this.addressID)&&(identical(other.couponCode, _this.couponCode) || other.couponCode == _this.couponCode)&&const DeepCollectionEquality().equals(other.items, _this.items)&&(identical(other.agreedToDynamicPricing, _this.agreedToDynamicPricing) || other.agreedToDynamicPricing == _this.agreedToDynamicPricing));
 }
 
 
 @override
 int get hashCode {
   final _this = this as NewOrder;
-  return Object.hash(runtimeType,_this.addressID,_this.couponCode,const DeepCollectionEquality().hash(_this.items));
+  return Object.hash(runtimeType,_this.addressID,_this.couponCode,const DeepCollectionEquality().hash(_this.items),_this.agreedToDynamicPricing);
 }
 
 @override
 String toString() {
   final _this = this as NewOrder;
-  return 'NewOrder(addressID: ${_this.addressID}, couponCode: ${_this.couponCode}, items: ${_this.items})';
+  return 'NewOrder(addressID: ${_this.addressID}, couponCode: ${_this.couponCode}, items: ${_this.items}, agreedToDynamicPricing: ${_this.agreedToDynamicPricing})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $NewOrderCopyWith<$Res>  {
   factory $NewOrderCopyWith(NewOrder value, $Res Function(NewOrder) _then) = _$NewOrderCopyWithImpl;
 @useResult
 $Res call({
- int addressID, String couponCode, List<NewOrderItem> items
+ int addressID, String couponCode, List<NewOrderItem> items, bool agreedToDynamicPricing
 });
 
 
@@ -68,12 +68,13 @@ class _$NewOrderCopyWithImpl<$Res>
 
 /// Create a copy of NewOrder
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? addressID = null,Object? couponCode = null,Object? items = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? addressID = null,Object? couponCode = null,Object? items = null,Object? agreedToDynamicPricing = null,}) {
   return _then(NewOrder(
 addressID: null == addressID ? _self.addressID : addressID // ignore: cast_nullable_to_non_nullable
 as int,couponCode: null == couponCode ? _self.couponCode : couponCode // ignore: cast_nullable_to_non_nullable
 as String,items: null == items ? _self.items : items // ignore: cast_nullable_to_non_nullable
-as List<NewOrderItem>,
+as List<NewOrderItem>,agreedToDynamicPricing: null == agreedToDynamicPricing ? _self.agreedToDynamicPricing : agreedToDynamicPricing // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -158,10 +159,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int addressID,  String couponCode,  List<NewOrderItem> items)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int addressID,  String couponCode,  List<NewOrderItem> items,  bool agreedToDynamicPricing)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _NewOrder() when $default != null:
-return $default(_that.addressID,_that.couponCode,_that.items);case _:
+return $default(_that.addressID,_that.couponCode,_that.items,_that.agreedToDynamicPricing);case _:
   return orElse();
 
 }
@@ -179,10 +180,10 @@ return $default(_that.addressID,_that.couponCode,_that.items);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int addressID,  String couponCode,  List<NewOrderItem> items)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int addressID,  String couponCode,  List<NewOrderItem> items,  bool agreedToDynamicPricing)  $default,) {final _that = this;
 switch (_that) {
 case _NewOrder():
-return $default(_that.addressID,_that.couponCode,_that.items);case _:
+return $default(_that.addressID,_that.couponCode,_that.items,_that.agreedToDynamicPricing);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -199,10 +200,10 @@ return $default(_that.addressID,_that.couponCode,_that.items);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int addressID,  String couponCode,  List<NewOrderItem> items)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int addressID,  String couponCode,  List<NewOrderItem> items,  bool agreedToDynamicPricing)?  $default,) {final _that = this;
 switch (_that) {
 case _NewOrder() when $default != null:
-return $default(_that.addressID,_that.couponCode,_that.items);case _:
+return $default(_that.addressID,_that.couponCode,_that.items,_that.agreedToDynamicPricing);case _:
   return null;
 
 }
@@ -214,7 +215,7 @@ return $default(_that.addressID,_that.couponCode,_that.items);case _:
 
 
 class _NewOrder implements NewOrder {
-  const _NewOrder({required this.addressID, required this.couponCode, required  List<NewOrderItem> items}): _items = items;
+  const _NewOrder({required this.addressID, required this.couponCode, required  List<NewOrderItem> items, this.agreedToDynamicPricing = false}): _items = items;
   
 
 @override final  int addressID;
@@ -226,6 +227,7 @@ class _NewOrder implements NewOrder {
   return EqualUnmodifiableListView(_items);
 }
 
+@override@JsonKey() final  bool agreedToDynamicPricing;
 
 /// Create a copy of NewOrder
 /// with the given fields replaced by the non-null parameter values.
@@ -237,18 +239,18 @@ _$NewOrderCopyWith<_NewOrder> get copyWith => __$NewOrderCopyWithImpl<_NewOrder>
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NewOrder&&(identical(other.addressID, addressID) || other.addressID == addressID)&&(identical(other.couponCode, couponCode) || other.couponCode == couponCode)&&const DeepCollectionEquality().equals(other.items, _items));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NewOrder&&(identical(other.addressID, addressID) || other.addressID == addressID)&&(identical(other.couponCode, couponCode) || other.couponCode == couponCode)&&const DeepCollectionEquality().equals(other.items, _items)&&(identical(other.agreedToDynamicPricing, agreedToDynamicPricing) || other.agreedToDynamicPricing == agreedToDynamicPricing));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,addressID,couponCode,const DeepCollectionEquality().hash(_items));
+    return Object.hash(runtimeType,addressID,couponCode,const DeepCollectionEquality().hash(_items),agreedToDynamicPricing);
 }
 
 @override
 String toString() {
-    return 'NewOrder(addressID: $addressID, couponCode: $couponCode, items: $items)';
+    return 'NewOrder(addressID: $addressID, couponCode: $couponCode, items: $items, agreedToDynamicPricing: $agreedToDynamicPricing)';
 }
 
 
@@ -259,7 +261,7 @@ abstract mixin class _$NewOrderCopyWith<$Res> implements $NewOrderCopyWith<$Res>
   factory _$NewOrderCopyWith(_NewOrder value, $Res Function(_NewOrder) _then) = __$NewOrderCopyWithImpl;
 @override @useResult
 $Res call({
- int addressID, String couponCode, List<NewOrderItem> items
+ int addressID, String couponCode, List<NewOrderItem> items, bool agreedToDynamicPricing
 });
 
 
@@ -276,12 +278,13 @@ class __$NewOrderCopyWithImpl<$Res>
 
 /// Create a copy of NewOrder
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? addressID = null,Object? couponCode = null,Object? items = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? addressID = null,Object? couponCode = null,Object? items = null,Object? agreedToDynamicPricing = null,}) {
   return _then(_NewOrder(
 addressID: null == addressID ? _self.addressID : addressID // ignore: cast_nullable_to_non_nullable
 as int,couponCode: null == couponCode ? _self.couponCode : couponCode // ignore: cast_nullable_to_non_nullable
 as String,items: null == items ? _self._items : items // ignore: cast_nullable_to_non_nullable
-as List<NewOrderItem>,
+as List<NewOrderItem>,agreedToDynamicPricing: null == agreedToDynamicPricing ? _self.agreedToDynamicPricing : agreedToDynamicPricing // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

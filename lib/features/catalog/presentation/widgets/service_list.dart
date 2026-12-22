@@ -30,7 +30,9 @@ class ServiceList extends StatelessWidget {
             subtitle: CatalogStrings.readyWithin(
               DaysFormatter.format(service.durationDays),
             ),
-            trailingText: MoneyFormatter.format(service.price),
+            trailingText: service.isDynamicPrice
+                ? CatalogStrings.dynamicPrice
+                : MoneyFormatter.format(service.price),
             isSelected: service == selected,
             onTap: () => selection.select(service),
           ),

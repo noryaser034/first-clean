@@ -8,9 +8,9 @@ abstract final class OfflineOrderStrings {
   static const phone = 'الموبايل (اختياري)';
   static const address = 'العنوان (اختياري)';
   static const item = 'الصنف';
+  static const chooseItem = 'اختار الصنف';
   static const service = 'الخدمة';
   static const add = 'إضافة';
-  static const remove = 'حذف';
   static const totalNote = 'السيرفر هو اللي بيحسب الإجمالي النهائي';
   static const create = 'إنشاء الأوردر';
 

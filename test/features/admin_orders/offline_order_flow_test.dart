@@ -1,4 +1,5 @@
 import 'package:first_clean/core/config/app_strings.dart';
+import 'package:first_clean/core/config/item_catalog.dart';
 import 'package:first_clean/core/config/endpoints.dart';
 import 'package:first_clean/core/config/validation_strings.dart';
 import 'package:first_clean/core/di/injection.dart';
@@ -9,7 +10,10 @@ import 'package:first_clean/features/admin_orders/presentation/offline_order_str
 import 'package:first_clean/features/admin_orders/presentation/pages/admin_order_page.dart';
 import 'package:first_clean/features/admin_orders/presentation/pages/admin_orders_page.dart';
 import 'package:first_clean/features/admin_orders/presentation/widgets/offline_line_card.dart';
-import 'package:first_clean/features/catalog/domain/entities/item.dart';
+import 'package:first_clean/core/widgets/garment_icon.dart';
+import 'package:first_clean/features/admin_orders/presentation/widgets/order_item_field.dart';
+import 'package:first_clean/features/admin_orders/presentation/widgets/order_item_sheet.dart';
+import 'package:first_clean/features/admin_orders/presentation/widgets/order_item_tile.dart';
 import 'package:first_clean/features/catalog/domain/entities/item_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -17,6 +21,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/admin_backend.dart';
 import '../../support/admin_driver.dart';
 import '../../support/auth_driver.dart';
+import '../../support/catalog_fixtures.dart';
 
 void main() {
   late AdminBackend backend;
@@ -42,6 +47,20 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  Future<void> pickItem(WidgetTester tester, String name) async {
+    await tester.tap(find.byType(OrderItemField));
+    await tester.pumpAndSettle();
+    final tile = find.widgetWithText(OrderItemTile, name);
+    await tester.ensureVisible(tile);
+    await tester.tap(tile);
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> step(WidgetTester tester, String tooltip) async {
+    await tester.tap(find.byTooltip(tooltip).first);
+    await tester.pump();
+  }
+
   testWidgets('needs a name and one item', (tester) async {
     await openForm(tester);
     await submit(tester);
@@ -63,9 +82,88 @@ void main() {
     expect(find.text('غسيل وكوي'), findsNothing);
     await tester.tapAt(const Offset(5, 5));
     await tester.pumpAndSettle();
-    await tester.tap(find.byType(AppSelect<Item>));
+    await tester.tap(find.byType(OrderItemField));
     await tester.pumpAndSettle();
-    expect(find.widgetWithText(PopupMenuItem<Item>, 'شال'), findsNothing);
+    expect(find.byType(OrderItemTile), findsWidgets);
+    expect(find.widgetWithText(OrderItemTile, 'شال'), findsNothing);
+  });
+
+  testWidgets('picks the item from a two column sheet', (tester) async {
+    await openForm(tester);
+    await tester.tap(find.byType(OrderItemField));
+    await tester.pumpAndSettle();
+    final tiles = find.byType(OrderItemTile);
+    final first = tester.getTopLeft(tiles.at(0));
+    final second = tester.getTopLeft(tiles.at(1));
+    final third = tester.getTopLeft(tiles.at(2));
+    expect(second.dy, first.dy);
+    expect(third.dy, greaterThan(first.dy));
+    expect(find.byType(GarmentIcon), findsWidgets);
+    await tester.tap(find.widgetWithText(OrderItemTile, 'فستان'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(OrderItemField, 'فستان'), findsOneWidget);
+    expect(find.byType(OrderItemSheet), findsNothing);
+  });
+
+  testWidgets('the item sheet fits a small screen with large text', (
+    tester,
+  ) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 1.6;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await openForm(tester);
+    tester.view.physicalSize = const Size(320, 568);
+    addTearDown(tester.view.resetPhysicalSize);
+    await tester.tap(find.byType(OrderItemField));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.byType(OrderItemTile), findsWidgets);
+  });
+
+  testWidgets('shows an item whose services are all dynamic', (tester) async {
+    useCatalog(
+      body: {
+        'isSuccess': true,
+        'data': [
+          {
+            'itemID': 50,
+            'itemName': 'سجاد',
+            'services': [
+              {
+                'itemServiceID': 90,
+                'serviceName': 'تنظيف',
+                'price': 0,
+                'durationDays': 3,
+                'isDynamicPrice': true,
+              },
+            ],
+          },
+        ],
+        'errorCode': null,
+        'message': 'ok',
+      },
+    );
+    await openForm(tester);
+    expect(find.widgetWithText(OrderItemField, 'سجاد'), findsOneWidget);
+    await tester.tap(find.byType(OrderItemField));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(OrderItemTile, 'سجاد'), findsOneWidget);
+    expect(ItemCatalog.icon('سجاد'), 'assets/icons/items/carpet.svg');
+  });
+
+  testWidgets('changes the quantity with the plus and minus buttons', (
+    tester,
+  ) async {
+    await openForm(tester);
+    await add(tester);
+    await step(tester, AppStrings.increase);
+    await step(tester, AppStrings.increase);
+    expect(find.text('غسيل فقط × 3'), findsOneWidget);
+    await step(tester, AppStrings.decrease);
+    expect(find.text('غسيل فقط × 2'), findsOneWidget);
+    await step(tester, AppStrings.decrease);
+    expect(find.text('غسيل فقط × 1'), findsOneWidget);
+    await step(tester, AppStrings.decrease);
+    expect(find.byType(OfflineLineCard), findsNothing);
   });
 
   testWidgets('creates the order and opens its details', (tester) async {
@@ -75,7 +173,7 @@ void main() {
     await add(tester);
     await add(tester);
     expect(find.text('غسيل فقط × 3'), findsOneWidget);
-    await pick<Item>(tester, 'قميص', 'فستان');
+    await pickItem(tester, 'فستان');
     await add(tester);
     expect(find.text('90 ج'), findsOneWidget);
     expect(find.text('الإجمالي · 4 قطع'), findsOneWidget);
@@ -105,8 +203,7 @@ void main() {
     await add(tester);
     await pick<ItemService>(tester, 'غسيل فقط', 'كوي فقط');
     await add(tester);
-    await tester.tap(find.byTooltip(OfflineOrderStrings.remove).first);
-    await tester.pump();
+    await step(tester, AppStrings.decrease);
     expect(find.byType(OfflineLineCard), findsOneWidget);
     await tester.tap(find.byType(PrimaryButton));
     await tester.pump();

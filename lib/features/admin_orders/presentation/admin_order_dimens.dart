@@ -28,9 +28,15 @@ abstract final class AdminOrderDimens {
   static const pickerLabelGap = 3.0;
   static const addWidth = 88.0;
   static const addHeight = 18.0;
-  static const lineHeight = 56.0;
   static const lineTile = 36.0;
-  static const removeButton = 40.0;
   static const totalHeight = 64.0;
   static const actionBottom = 40.0;
+
+  static const sheetHeightFactor = 0.7;
+  static const sheetColumns = 2;
+  static const sheetSpacing = 12.0;
+  static const sheetTileAspect = 1.35;
+  static const sheetIconBox = 56.0;
+  static const sheetIcon = 40.0;
+  static const fieldIcon = 28.0;
 }

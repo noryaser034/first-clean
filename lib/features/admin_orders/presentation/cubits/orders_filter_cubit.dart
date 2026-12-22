@@ -7,7 +7,8 @@ import 'package:injectable/injectable.dart';
 class OrdersFilterCubit extends Cubit<OrdersFilterState> {
   OrdersFilterCubit() : super(const OrdersFilterState());
 
-  void selectSource(OrderSource source) => emit(state.copyWith(source: source));
+  void selectSource(OrderSource source) =>
+      emit(state.copyWith(source: source, statusId: null));
 
   void selectStatus(int? statusId) => emit(state.copyWith(statusId: statusId));
 

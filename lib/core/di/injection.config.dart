@@ -66,12 +66,26 @@ import 'package:first_clean/features/admin_orders/data/repositories/admin_orders
     as _i537;
 import 'package:first_clean/features/admin_orders/domain/repositories/admin_orders_repository.dart'
     as _i882;
+import 'package:first_clean/features/admin_orders/domain/usecases/assign_tag.dart'
+    as _i71;
 import 'package:first_clean/features/admin_orders/domain/usecases/create_offline_order.dart'
     as _i539;
+import 'package:first_clean/features/admin_orders/domain/usecases/create_tag.dart'
+    as _i811;
 import 'package:first_clean/features/admin_orders/domain/usecases/get_admin_order.dart'
     as _i936;
 import 'package:first_clean/features/admin_orders/domain/usecases/get_admin_orders.dart'
     as _i894;
+import 'package:first_clean/features/admin_orders/domain/usecases/get_available_tags.dart'
+    as _i886;
+import 'package:first_clean/features/admin_orders/domain/usecases/get_offline_order_items.dart'
+    as _i862;
+import 'package:first_clean/features/admin_orders/domain/usecases/get_offline_statuses.dart'
+    as _i1024;
+import 'package:first_clean/features/admin_orders/domain/usecases/get_online_statuses.dart'
+    as _i1022;
+import 'package:first_clean/features/admin_orders/domain/usecases/update_item_price.dart'
+    as _i1015;
 import 'package:first_clean/features/admin_orders/domain/usecases/update_item_status.dart'
     as _i229;
 import 'package:first_clean/features/admin_orders/domain/usecases/update_order_status.dart'
@@ -80,8 +94,18 @@ import 'package:first_clean/features/admin_orders/presentation/cubits/admin_orde
     as _i203;
 import 'package:first_clean/features/admin_orders/presentation/cubits/admin_orders_cubit.dart'
     as _i68;
+import 'package:first_clean/features/admin_orders/presentation/cubits/item_price_cubit.dart'
+    as _i148;
+import 'package:first_clean/features/admin_orders/presentation/cubits/item_tag_cubit.dart'
+    as _i171;
+import 'package:first_clean/features/admin_orders/presentation/cubits/offline_items_cubit.dart'
+    as _i602;
 import 'package:first_clean/features/admin_orders/presentation/cubits/offline_order_cubit.dart'
     as _i93;
+import 'package:first_clean/features/admin_orders/presentation/cubits/offline_statuses_cubit.dart'
+    as _i214;
+import 'package:first_clean/features/admin_orders/presentation/cubits/online_statuses_cubit.dart'
+    as _i418;
 import 'package:first_clean/features/admin_orders/presentation/cubits/orders_filter_cubit.dart'
     as _i598;
 import 'package:first_clean/features/admin_users/data/datasources/persons_remote_data_source.dart'
@@ -211,6 +235,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i361.Dio>(instanceName: 'bareDio'),
       ),
     );
+    gh.factory<_i862.GetOfflineOrderItems>(
+      () => _i862.GetOfflineOrderItems(gh<_i902.CatalogRepository>()),
+    );
     gh.factory<_i1072.GetAllItems>(
       () => _i1072.GetAllItems(gh<_i902.CatalogRepository>()),
     );
@@ -228,6 +255,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i509.AuthInterceptor>(),
         gh<_i226.RefreshInterceptor>(),
       ),
+    );
+    gh.factory<_i602.OfflineItemsCubit>(
+      () => _i602.OfflineItemsCubit(gh<_i862.GetOfflineOrderItems>()),
     );
     gh.lazySingleton<_i776.AddressesRemoteDataSource>(
       () => _i776.AddressesRemoteDataSource(gh<_i361.Dio>()),
@@ -283,14 +313,29 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i996.AdminOrdersRemoteDataSource>(),
       ),
     );
+    gh.factory<_i71.AssignTag>(
+      () => _i71.AssignTag(gh<_i882.AdminOrdersRepository>()),
+    );
     gh.factory<_i539.CreateOfflineOrder>(
       () => _i539.CreateOfflineOrder(gh<_i882.AdminOrdersRepository>()),
     );
-    gh.factory<_i936.GetAdminOrder>(
-      () => _i936.GetAdminOrder(gh<_i882.AdminOrdersRepository>()),
+    gh.factory<_i811.CreateTag>(
+      () => _i811.CreateTag(gh<_i882.AdminOrdersRepository>()),
     );
     gh.factory<_i894.GetAdminOrders>(
       () => _i894.GetAdminOrders(gh<_i882.AdminOrdersRepository>()),
+    );
+    gh.factory<_i886.GetAvailableTags>(
+      () => _i886.GetAvailableTags(gh<_i882.AdminOrdersRepository>()),
+    );
+    gh.factory<_i1024.GetOfflineStatuses>(
+      () => _i1024.GetOfflineStatuses(gh<_i882.AdminOrdersRepository>()),
+    );
+    gh.factory<_i1022.GetOnlineStatuses>(
+      () => _i1022.GetOnlineStatuses(gh<_i882.AdminOrdersRepository>()),
+    );
+    gh.factory<_i1015.UpdateItemPrice>(
+      () => _i1015.UpdateItemPrice(gh<_i882.AdminOrdersRepository>()),
     );
     gh.factory<_i229.UpdateItemStatus>(
       () => _i229.UpdateItemStatus(gh<_i882.AdminOrdersRepository>()),
@@ -323,6 +368,13 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i338.PlaceOrder>(
       () => _i338.PlaceOrder(gh<_i1030.OrdersRepository>()),
     );
+    gh.factoryParam<_i148.ItemPriceCubit, int, int>(
+      (_orderId, _orderItemId) => _i148.ItemPriceCubit(
+        gh<_i1015.UpdateItemPrice>(),
+        _orderId,
+        _orderItemId,
+      ),
+    );
     gh.factory<_i867.CreateAddress>(
       () => _i867.CreateAddress(gh<_i96.AddressesRepository>()),
     );
@@ -333,6 +385,12 @@ extension GetItInjectableX on _i174.GetIt {
       (_orderId, _) =>
           _i510.OrderDetailsCubit(gh<_i116.GetOrderDetails>(), _orderId),
     );
+    gh.factory<_i418.OnlineStatusesCubit>(
+      () => _i418.OnlineStatusesCubit(gh<_i1022.GetOnlineStatuses>()),
+    );
+    gh.factory<_i214.OfflineStatusesCubit>(
+      () => _i214.OfflineStatusesCubit(gh<_i1024.GetOfflineStatuses>()),
+    );
     gh.factory<_i386.NewAddressCubit>(
       () => _i386.NewAddressCubit(gh<_i867.CreateAddress>()),
     );
@@ -341,6 +399,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i359.AuthCubit>(
       () => _i359.AuthCubit(gh<_i500.Login>(), gh<_i913.Register>()),
+    );
+    gh.factory<_i936.GetAdminOrder>(
+      () => _i936.GetAdminOrder(
+        gh<_i882.AdminOrdersRepository>(),
+        gh<_i902.CatalogRepository>(),
+      ),
     );
     gh.factory<_i93.OfflineOrderCubit>(
       () => _i93.OfflineOrderCubit(gh<_i539.CreateOfflineOrder>()),
@@ -362,11 +426,11 @@ extension GetItInjectableX on _i174.GetIt {
       (_personId, _) => _i820.PersonCubit(gh<_i738.GetPerson>(), _personId),
     );
     gh.factoryParam<_i203.AdminOrderCubit, int, dynamic>(
-      (_orderId, _) => _i203.AdminOrderCubit(
+      (orderId, _) => _i203.AdminOrderCubit(
         gh<_i936.GetAdminOrder>(),
         gh<_i858.UpdateOrderStatus>(),
         gh<_i229.UpdateItemStatus>(),
-        _orderId,
+        orderId,
       ),
     );
     gh.factory<_i24.CreateItem>(
@@ -386,6 +450,14 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i68.AdminOrdersCubit>(
       () => _i68.AdminOrdersCubit(gh<_i894.GetAdminOrders>()),
+    );
+    gh.factoryParam<_i171.ItemTagCubit, int, dynamic>(
+      (_orderItemId, _) => _i171.ItemTagCubit(
+        gh<_i886.GetAvailableTags>(),
+        gh<_i811.CreateTag>(),
+        gh<_i71.AssignTag>(),
+        _orderItemId,
+      ),
     );
     gh.lazySingleton<_i583.GoRouter>(
       () => registerModule.router(gh<_i585.SessionCubit>()),

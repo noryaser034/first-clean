@@ -12,12 +12,14 @@ abstract class NewOrderModel with _$NewOrderModel {
     required int addressID,
     required String couponCode,
     required List<NewOrderItemModel> items,
+    @Default(false) bool agreedToDynamicPricing,
   }) = _NewOrderModel;
 
   factory NewOrderModel.fromEntity(NewOrder order) => NewOrderModel(
     addressID: order.addressID,
     couponCode: order.couponCode,
     items: [for (final item in order.items) NewOrderItemModel.fromEntity(item)],
+    agreedToDynamicPricing: order.agreedToDynamicPricing,
   );
 
   factory NewOrderModel.fromJson(Map<String, dynamic> json) =>

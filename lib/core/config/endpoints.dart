@@ -9,11 +9,16 @@ abstract final class Endpoints {
   static const adminUpdateService = '/api/Admin/Items/UpdateService';
   static const adminCreateCoupon = '/api/Admin/Coupons/Create';
   static const adminOrderStatuses = '/api/Admin/Orders/GetAllStatuses';
+  static const adminOfflineStatuses = '/api/Admin/Orders/GetAllOfflineStatuses';
   static const adminItemStatuses = '/api/Admin/Orders/GetAllItemStatuses';
   static const adminOrders = '/api/Admin/Orders/GetAll';
   static const adminUpdateOrderStatus = '/api/Admin/Orders/UpdateStatus';
+  static const adminUpdateItemPrice = '/api/Admin/Orders/UpdateItemPrice';
   static const adminUpdateItemStatus = '/api/Admin/Orders/UpdateItemStatus';
   static const adminCreateOfflineOrder = '/api/Admin/Orders/CreateOfflineOrder';
+  static const adminAvailableTags = '/api/Admin/Orders/GetAvailableTags';
+  static const adminCreateTag = '/api/Admin/Orders/CreateTag';
+  static const adminAssignTag = '/api/Admin/Orders/AssignTag';
   static const adminPersons = '/api/Admin/Persons/GetAll';
 
   static String orderDetails(int orderId) =>

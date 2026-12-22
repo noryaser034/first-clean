@@ -13,6 +13,8 @@ abstract class CartState with _$CartState {
 
   List<CartLine> get lines => linesByServiceId.values.toList();
 
+  bool get hasDynamicPrice => lines.any((line) => line.isDynamicPrice);
+
   bool get isEmpty => linesByServiceId.isEmpty;
 
   int get pieces => lines.fold(0, (sum, line) => sum + line.quantity);

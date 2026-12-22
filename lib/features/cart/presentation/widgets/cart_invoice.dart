@@ -11,9 +11,8 @@ class CartInvoice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final estimate = context.select(
-      (CartCubit cart) => cart.state.estimateTotal,
-    );
+    final cart = context.select((CartCubit cart) => cart.state);
+    final estimate = cart.estimateTotal;
     final stage = context.select(
       (CheckoutCubit checkout) => checkout.state.couponStage,
     );
@@ -21,6 +20,7 @@ class CartInvoice extends StatelessWidget {
       subTotal: estimate,
       discount: 0,
       total: estimate,
+      totalNote: cart.hasDynamicPrice ? CartStrings.pendingPrices : null,
       discountText: stage == CouponStage.applied
           ? CartStrings.discountPending
           : null,

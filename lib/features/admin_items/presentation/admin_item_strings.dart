@@ -21,6 +21,7 @@ abstract final class AdminItemStrings {
   static const serviceName = 'اسم الخدمة';
   static const price = 'السعر بالجنيه';
   static const days = 'مدة التنفيذ بالأيام';
+  static const dynamicPrice = 'سعر متغير';
   static const save = 'حفظ';
   static const cancel = 'إلغاء';
   static const delete = 'حذف';

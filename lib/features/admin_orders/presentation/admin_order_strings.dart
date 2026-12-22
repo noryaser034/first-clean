@@ -10,7 +10,6 @@ abstract final class AdminOrderStrings {
   static const _addressesCount = 'عناوين العميل:';
 
   static const all = 'الكل';
-  static const allStatuses = 'كل الحالات';
   static const newOffline = 'أوردر أوفلاين';
   static const search = 'بحث';
   static const closeSearch = 'إغلاق البحث';
@@ -22,6 +21,12 @@ abstract final class AdminOrderStrings {
 
   static const orderStatus = 'حالة الطلب ككل';
   static const itemsNote = 'كل صنف حالته واحدة';
+  static const updatePrice = 'تحديث السعر';
+  static const priceTitle = 'سعر الصنف';
+  static const priceLabel = 'السعر النهائي للصنف بالجنيه';
+  static const priceNote = 'ده إجمالي سعر الصنف كله، مش سعر القطعة';
+  static const invalidPrice = 'اكتب سعر أكبر من صفر';
+  static const savePrice = 'حفظ السعر';
   static const customerLoading = 'بنجيب بيانات العميل…';
   static const customerFailed = 'بيانات العميل مش متاحة، اضغط للمحاولة';
 

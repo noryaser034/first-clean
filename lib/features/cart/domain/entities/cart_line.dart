@@ -13,7 +13,8 @@ abstract class CartLine with _$CartLine {
     required double price,
     required int durationDays,
     required int quantity,
+    @Default(false) bool isDynamicPrice,
   }) = _CartLine;
 
-  double get total => price * quantity;
+  double get total => isDynamicPrice ? 0 : price * quantity;
 }

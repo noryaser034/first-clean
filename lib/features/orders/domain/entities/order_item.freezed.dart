@@ -218,8 +218,8 @@ return $default(_that.orderItemID,_that.itemName,_that.serviceName,_that.quantit
 /// @nodoc
 
 
-class _OrderItem implements OrderItem {
-  const _OrderItem({required this.orderItemID, required this.itemName, required this.serviceName, required this.quantity, required this.unitPrice, required this.subTotal, required this.statusName, this.expectedDeliveryDate});
+class _OrderItem extends OrderItem {
+  const _OrderItem({required this.orderItemID, required this.itemName, required this.serviceName, required this.quantity, required this.unitPrice, required this.subTotal, required this.statusName, this.expectedDeliveryDate}): super._();
   
 
 @override final  int orderItemID;

@@ -13,19 +13,19 @@ class AdminOrderCubit extends Cubit<AdminOrderState> {
     this._getOrder,
     this._updateStatus,
     this._updateItemStatus,
-    @factoryParam this._orderId,
+    @factoryParam this.orderId,
   ) : super(const AdminOrderState.loading());
 
   final GetAdminOrder _getOrder;
   final UpdateOrderStatus _updateStatus;
   final UpdateItemStatus _updateItemStatus;
-  final int _orderId;
+  final int orderId;
   int _changes = 0;
 
   Future<void> load() async {
     final changes = _changes;
     if (_loaded == null) emit(const AdminOrderState.loading());
-    final result = await _getOrder(_orderId);
+    final result = await _getOrder(orderId);
     if (isClosed || changes != _changes || _hasPending) return;
     emit(result.match(AdminOrderState.failed, AdminOrderState.loaded));
   }
@@ -37,7 +37,7 @@ class AdminOrderCubit extends Cubit<AdminOrderState> {
     if (previous == null || previous == status.statusName) return;
     _changes++;
     emit(current.withStatus(status.statusName).copyWith(isOrderPending: true));
-    final result = await _updateStatus(_orderId, status);
+    final result = await _updateStatus(orderId, status);
     final latest = _loaded;
     if (isClosed || latest == null) return;
     final settled = result.match((_) => latest.withStatus(previous), (_) {

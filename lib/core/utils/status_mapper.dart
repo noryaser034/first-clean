@@ -11,6 +11,8 @@ abstract final class StatusMapper {
   static const washed = 'washed';
   static const ironed = 'ironed';
   static const finished = 'finished';
+  static const working = 'working';
+  static const deliveredToCustomer = 'deliveredToCustomer';
 
   static const firstOrderStage = receiving;
 
@@ -61,6 +63,16 @@ abstract final class StatusMapper {
       foreground: AppColors.success,
       background: AppColors.successLight,
     ),
+    working: LabelStyle(
+      label: 'جاري العمل عليه',
+      foreground: AppColors.info,
+      background: AppColors.infoLight,
+    ),
+    deliveredToCustomer: LabelStyle(
+      label: 'تم التسليم للعميل',
+      foreground: AppColors.success,
+      background: AppColors.successLight,
+    ),
   };
 
   static final _arabicNames = {
@@ -74,5 +86,6 @@ abstract final class StatusMapper {
 
   static LabelStyle style(String statusName) =>
       _styles[statusName] ??
-      (_styles[apiName(statusName)] ?? _unknown.withLabel(statusName));
+      (_styles[apiName(statusName)]?.withLabel(statusName) ??
+          _unknown.withLabel(statusName));
 }

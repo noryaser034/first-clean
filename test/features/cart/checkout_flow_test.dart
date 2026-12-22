@@ -41,6 +41,7 @@ void main() {
         {'itemServiceID': 1, 'quantity': 2},
         {'itemServiceID': 2, 'quantity': 1},
       ],
+      'agreedToDynamicPricing': false,
     });
     for (final text in [
       AppStrings.orderSuccess,

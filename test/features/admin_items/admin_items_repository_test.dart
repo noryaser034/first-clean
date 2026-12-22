@@ -30,6 +30,7 @@ void main() {
         serviceName: 'تنظيف جاف',
         price: 120,
         durationDays: 3,
+        isDynamicPrice: true,
       ),
     );
     await repository.updateService(
@@ -58,6 +59,7 @@ void main() {
           'serviceName': 'تنظيف جاف',
           'price': 120.0,
           'durationDays': 3,
+          'isDynamicPrice': true,
         },
       ],
       [

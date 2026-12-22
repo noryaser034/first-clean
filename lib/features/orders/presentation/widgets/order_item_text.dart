@@ -11,15 +11,24 @@ class OrderItemText extends StatelessWidget {
 
   final OrderItem item;
 
+  String get _subtitle {
+    final subTotal = MoneyFormatter.format(item.subTotal);
+    if (item.isAwaitingPrice) return OrderStrings.awaitingPrice;
+    if (item.hasLumpPrice) {
+      return OrderStrings.lumpPrice(item.quantity, subTotal);
+    }
+    return OrderStrings.itemPrice(
+      item.quantity,
+      MoneyFormatter.format(item.unitPrice),
+      subTotal,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return TitleSubtitle(
       title: OrderStrings.itemTitle(item.itemName, item.serviceName),
-      subtitle: OrderStrings.itemPrice(
-        item.quantity,
-        MoneyFormatter.format(item.unitPrice),
-        MoneyFormatter.format(item.subTotal),
-      ),
+      subtitle: _subtitle,
       titleStyle: AppTextStyles.bodyStrong,
       spacing: AppDimens.s2,
     );

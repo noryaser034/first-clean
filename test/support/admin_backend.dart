@@ -17,6 +17,11 @@ class AdminBackend {
     orderJson(105, 80, 1, 'جاري الاستلام', customer: 8),
   ];
   final addresses = [addressJson(5)];
+  final tags = <Map<String, Object?>>[
+    {'tagID': 1, 'tagCode': 'A1'},
+    {'tagID': 2, 'tagCode': 'B1'},
+  ];
+  final assignedTags = <int, String>{};
   final requests = <(String, String, Object?)>[];
   final failing = <String>{};
   final rejecting = <String, String>{};
@@ -43,8 +48,29 @@ class AdminBackend {
         },
       );
     }
+    _applyTagWrite(path, request.data);
     return (status: 200, body: envelope(_data(path)));
   }
+
+  void _applyTagWrite(String path, Object? body) {
+    if (body is! Map) return;
+    if (path == Endpoints.adminCreateTag) {
+      tags.add({'tagID': 10 + tags.length, 'tagCode': body['tagCode']});
+    }
+    if (path == Endpoints.adminAssignTag) {
+      final tag = tags.firstWhere((tag) => tag['tagID'] == body['tagID']);
+      assignedTags[body['orderItemID'] as int] = tag['tagCode']! as String;
+      tags.remove(tag);
+    }
+  }
+
+  Map<String, Object?> _tagged(Map<String, Object?> order) => {
+    ...order,
+    'items': [
+      for (final item in (order['items']! as List).cast<Map<String, Object?>>())
+        {...item, 'tagCode': assignedTags[item['orderItemID']]},
+    ],
+  };
 
   Object _data(String path) => switch (path) {
     Endpoints.adminOrders => orders,
@@ -54,6 +80,11 @@ class AdminBackend {
       'جاري التسليم',
       'تم التسليم',
     ]),
+    Endpoints.adminOfflineStatuses => statusesJson([
+      'جاري العمل عليه',
+      'تم الانتهاء',
+      'تم التسليم للعميل',
+    ], first: 5),
     Endpoints.adminItemStatuses => statusesJson([
       'قيد الغسيل',
       'تم الغسيل',
@@ -77,8 +108,13 @@ class AdminBackend {
       ...personJson(12, 'محمد', 'علي', '01012345678', 'User'),
       'addresses': addresses,
     },
-    '/api/Admin/Orders/GetDetails/104' => orderDetailsJson(104, person: 12),
-    '/api/Admin/Orders/GetDetails/105' => orderDetailsJson(105, customer: 8),
+    Endpoints.adminAvailableTags => tags,
+    '/api/Admin/Orders/GetDetails/104' => _tagged(
+      orderDetailsJson(104, person: 12),
+    ),
+    '/api/Admin/Orders/GetDetails/105' => _tagged(
+      orderDetailsJson(105, customer: 8),
+    ),
     _ => true,
   };
 

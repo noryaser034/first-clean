@@ -1,6 +1,7 @@
 import 'package:first_clean/core/config/endpoints.dart';
 import 'package:first_clean/core/di/injection.dart';
 import 'package:first_clean/core/router/routes.dart';
+import 'package:first_clean/core/widgets/app_checkbox_row.dart';
 import 'package:first_clean/features/admin_items/presentation/admin_item_strings.dart';
 import 'package:first_clean/features/admin_items/presentation/widgets/expanded_item_card.dart';
 import 'package:first_clean/features/admin_items/presentation/widgets/item_picker_tile.dart';
@@ -119,8 +120,51 @@ void main() {
       'serviceName': 'تنظيف جاف',
       'price': 120.5,
       'durationDays': 3,
+      'isDynamicPrice': false,
     });
     expect(refreshed(), isTrue);
+  });
+
+  final dynamicBox = find.widgetWithText(
+    AppCheckboxRow,
+    AdminItemStrings.dynamicPrice,
+  );
+
+  testWidgets('a dynamic service is sent and accepts price zero', (
+    tester,
+  ) async {
+    await openItems(tester);
+    await tester.tap(find.text(AdminItemStrings.addService));
+    await tester.pumpAndSettle();
+    expect(dynamicBox, findsOneWidget);
+    await tester.tap(dynamicBox);
+    await tester.pump();
+    await fill(tester, ['تنظيف سجاد', '0', '2']);
+    await save(tester);
+    expect(find.text(AdminItemStrings.invalidPrice), findsNothing);
+    expect(backend.sentTo(Endpoints.adminCreateService), {
+      'itemID': 1,
+      'serviceName': 'تنظيف سجاد',
+      'price': 0.0,
+      'durationDays': 2,
+      'isDynamicPrice': true,
+    });
+  });
+
+  testWidgets('switches an edited service to dynamic', (tester) async {
+    await openItems(tester);
+    await tester.tap(find.byTooltip(AdminItemStrings.editService).last);
+    await tester.pumpAndSettle();
+    expect(tester.widget<AppCheckboxRow>(dynamicBox).isChecked, isFalse);
+    await tester.tap(dynamicBox);
+    await tester.pump();
+    await save(tester);
+    expect(backend.sentTo(Endpoints.adminUpdateService), {
+      'itemServiceID': 2,
+      'price': 15.0,
+      'durationDays': 1,
+      'isDynamicPrice': true,
+    });
   });
 
   testWidgets('edits a service and shows the server message', (tester) async {

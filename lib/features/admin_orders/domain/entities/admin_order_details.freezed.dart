@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AdminOrderDetails {
 
- OrderReceipt get receipt; String get statusName; List<OrderItem> get items; int? get personID; int? get customerID;
+ OrderReceipt get receipt; String get statusName; List<AdminOrderItem> get items; int? get personID; int? get customerID;
 /// Create a copy of AdminOrderDetails
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -51,7 +51,7 @@ abstract mixin class $AdminOrderDetailsCopyWith<$Res>  {
   factory $AdminOrderDetailsCopyWith(AdminOrderDetails value, $Res Function(AdminOrderDetails) _then) = _$AdminOrderDetailsCopyWithImpl;
 @useResult
 $Res call({
- OrderReceipt receipt, String statusName, List<OrderItem> items, int? personID, int? customerID
+ OrderReceipt receipt, String statusName, List<AdminOrderItem> items, int? personID, int? customerID
 });
 
 
@@ -73,7 +73,7 @@ class _$AdminOrderDetailsCopyWithImpl<$Res>
 receipt: null == receipt ? _self.receipt : receipt // ignore: cast_nullable_to_non_nullable
 as OrderReceipt,statusName: null == statusName ? _self.statusName : statusName // ignore: cast_nullable_to_non_nullable
 as String,items: null == items ? _self.items : items // ignore: cast_nullable_to_non_nullable
-as List<OrderItem>,personID: freezed == personID ? _self.personID : personID // ignore: cast_nullable_to_non_nullable
+as List<AdminOrderItem>,personID: freezed == personID ? _self.personID : personID // ignore: cast_nullable_to_non_nullable
 as int?,customerID: freezed == customerID ? _self.customerID : customerID // ignore: cast_nullable_to_non_nullable
 as int?,
   ));
@@ -169,7 +169,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( OrderReceipt receipt,  String statusName,  List<OrderItem> items,  int? personID,  int? customerID)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( OrderReceipt receipt,  String statusName,  List<AdminOrderItem> items,  int? personID,  int? customerID)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AdminOrderDetails() when $default != null:
 return $default(_that.receipt,_that.statusName,_that.items,_that.personID,_that.customerID);case _:
@@ -190,7 +190,7 @@ return $default(_that.receipt,_that.statusName,_that.items,_that.personID,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( OrderReceipt receipt,  String statusName,  List<OrderItem> items,  int? personID,  int? customerID)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( OrderReceipt receipt,  String statusName,  List<AdminOrderItem> items,  int? personID,  int? customerID)  $default,) {final _that = this;
 switch (_that) {
 case _AdminOrderDetails():
 return $default(_that.receipt,_that.statusName,_that.items,_that.personID,_that.customerID);case _:
@@ -210,7 +210,7 @@ return $default(_that.receipt,_that.statusName,_that.items,_that.personID,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( OrderReceipt receipt,  String statusName,  List<OrderItem> items,  int? personID,  int? customerID)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( OrderReceipt receipt,  String statusName,  List<AdminOrderItem> items,  int? personID,  int? customerID)?  $default,) {final _that = this;
 switch (_that) {
 case _AdminOrderDetails() when $default != null:
 return $default(_that.receipt,_that.statusName,_that.items,_that.personID,_that.customerID);case _:
@@ -225,13 +225,13 @@ return $default(_that.receipt,_that.statusName,_that.items,_that.personID,_that.
 
 
 class _AdminOrderDetails extends AdminOrderDetails {
-  const _AdminOrderDetails({required this.receipt, required this.statusName, required  List<OrderItem> items, this.personID, this.customerID}): _items = items,super._();
+  const _AdminOrderDetails({required this.receipt, required this.statusName, required  List<AdminOrderItem> items, this.personID, this.customerID}): _items = items,super._();
   
 
 @override final  OrderReceipt receipt;
 @override final  String statusName;
- final  List<OrderItem> _items;
-@override List<OrderItem> get items {
+ final  List<AdminOrderItem> _items;
+@override List<AdminOrderItem> get items {
   if (_items is EqualUnmodifiableListView) return _items;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_items);
@@ -272,7 +272,7 @@ abstract mixin class _$AdminOrderDetailsCopyWith<$Res> implements $AdminOrderDet
   factory _$AdminOrderDetailsCopyWith(_AdminOrderDetails value, $Res Function(_AdminOrderDetails) _then) = __$AdminOrderDetailsCopyWithImpl;
 @override @useResult
 $Res call({
- OrderReceipt receipt, String statusName, List<OrderItem> items, int? personID, int? customerID
+ OrderReceipt receipt, String statusName, List<AdminOrderItem> items, int? personID, int? customerID
 });
 
 
@@ -294,7 +294,7 @@ class __$AdminOrderDetailsCopyWithImpl<$Res>
 receipt: null == receipt ? _self.receipt : receipt // ignore: cast_nullable_to_non_nullable
 as OrderReceipt,statusName: null == statusName ? _self.statusName : statusName // ignore: cast_nullable_to_non_nullable
 as String,items: null == items ? _self._items : items // ignore: cast_nullable_to_non_nullable
-as List<OrderItem>,personID: freezed == personID ? _self.personID : personID // ignore: cast_nullable_to_non_nullable
+as List<AdminOrderItem>,personID: freezed == personID ? _self.personID : personID // ignore: cast_nullable_to_non_nullable
 as int?,customerID: freezed == customerID ? _self.customerID : customerID // ignore: cast_nullable_to_non_nullable
 as int?,
   ));

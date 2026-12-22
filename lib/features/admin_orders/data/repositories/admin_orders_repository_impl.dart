@@ -7,6 +7,7 @@ import 'package:first_clean/features/admin_orders/domain/entities/admin_order_de
 import 'package:first_clean/features/admin_orders/domain/entities/admin_order_summary.dart';
 import 'package:first_clean/features/admin_orders/domain/entities/offline_order.dart';
 import 'package:first_clean/features/admin_orders/domain/entities/order_status.dart';
+import 'package:first_clean/features/admin_orders/domain/entities/order_tag.dart';
 import 'package:first_clean/features/admin_orders/domain/repositories/admin_orders_repository.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
@@ -26,6 +27,10 @@ class AdminOrdersRepositoryImpl implements AdminOrdersRepository {
   @override
   Future<Either<Failure, List<OrderStatus>>> getStatuses() =>
       _statuses(_remote.getStatuses);
+
+  @override
+  Future<Either<Failure, List<OrderStatus>>> getOfflineStatuses() =>
+      _statuses(_remote.getOfflineStatuses);
 
   @override
   Future<Either<Failure, List<OrderStatus>>> getItemStatuses() =>
@@ -50,6 +55,35 @@ class AdminOrdersRepositoryImpl implements AdminOrdersRepository {
     await _remote.updateItemStatus(orderItemId, statusId);
     return unit;
   });
+
+  @override
+  Future<Either<Failure, Unit>> updateItemPrice(
+    int orderId,
+    int orderItemId,
+    double newPrice,
+  ) => guard(() async {
+    await _remote.updateItemPrice(orderId, orderItemId, newPrice);
+    return unit;
+  });
+
+  @override
+  Future<Either<Failure, List<OrderTag>>> getAvailableTags() => guard(() async {
+    final models = await _remote.getAvailableTags();
+    return [for (final model in models) model.toEntity()];
+  });
+
+  @override
+  Future<Either<Failure, Unit>> createTag(String tagCode) => guard(() async {
+    await _remote.createTag(tagCode);
+    return unit;
+  });
+
+  @override
+  Future<Either<Failure, Unit>> assignTag(int orderItemId, int tagId) =>
+      guard(() async {
+        await _remote.assignTag(orderItemId, tagId);
+        return unit;
+      });
 
   @override
   Future<Either<Failure, int>> createOffline(OfflineOrder order) =>

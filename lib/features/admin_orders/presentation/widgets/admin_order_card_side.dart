@@ -6,14 +6,14 @@ class AdminOrderCardSide extends StatelessWidget {
     required this.text,
     required this.gap,
     required this.alignment,
-    required this.label,
+    this.label,
     super.key,
   });
 
   final String text;
   final double gap;
   final CrossAxisAlignment alignment;
-  final Widget label;
+  final Widget? label;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +22,7 @@ class AdminOrderCardSide extends StatelessWidget {
       spacing: gap,
       children: [
         Text(text, style: AppTextStyles.bodyStrong),
-        label,
+        ?label,
       ],
     );
   }

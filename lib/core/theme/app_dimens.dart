@@ -56,6 +56,7 @@ abstract final class AppDimens {
   static const radioSize = 22.0;
   static const radioCardStart = 15.0;
   static const radioCardGap = 9.0;
+  static const radioTrailingMaxWidth = 130.0;
   static const radioDot = 11.0;
   static const menuRowHeight = 48.0;
   static const statsCardHeight = 82.0;

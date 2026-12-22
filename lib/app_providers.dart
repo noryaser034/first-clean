@@ -1,6 +1,8 @@
 import 'package:first_clean/core/di/injection.dart';
 import 'package:first_clean/features/addresses/presentation/cubits/addresses_cubit.dart';
 import 'package:first_clean/features/admin_orders/presentation/cubits/admin_orders_cubit.dart';
+import 'package:first_clean/features/admin_orders/presentation/cubits/offline_statuses_cubit.dart';
+import 'package:first_clean/features/admin_orders/presentation/cubits/online_statuses_cubit.dart';
 import 'package:first_clean/features/auth/presentation/cubits/session_cubit.dart';
 import 'package:first_clean/features/cart/presentation/cubits/cart_cubit.dart';
 import 'package:first_clean/features/catalog/presentation/cubits/catalog_cubit.dart';
@@ -24,6 +26,8 @@ class AppProviders extends StatelessWidget {
         BlocProvider(create: (_) => getIt<AddressesCubit>()),
         BlocProvider(create: (_) => getIt<OrdersCubit>()),
         BlocProvider(create: (_) => getIt<AdminOrdersCubit>()),
+        BlocProvider(create: (_) => getIt<OnlineStatusesCubit>()),
+        BlocProvider(create: (_) => getIt<OfflineStatusesCubit>()),
       ],
       child: SessionDataGuard(child: child),
     );

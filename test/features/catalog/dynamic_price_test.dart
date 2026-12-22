@@ -1,9 +1,11 @@
+import 'package:first_clean/core/config/app_strings.dart';
 import 'package:first_clean/core/config/endpoints.dart';
 import 'package:first_clean/core/di/injection.dart';
 import 'package:first_clean/core/router/routes.dart';
 import 'package:first_clean/features/admin_items/presentation/admin_item_strings.dart';
 import 'package:first_clean/features/catalog/domain/usecases/get_all_items.dart';
 import 'package:first_clean/features/catalog/domain/usecases/get_orderable_items.dart';
+import 'package:first_clean/features/catalog/presentation/catalog_strings.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -45,12 +47,13 @@ final _body = {
 void main() {
   tearDown(getIt.reset);
 
-  test('customers never get dynamic-price services or items', () async {
+  test('customers get dynamic-price services and items too', () async {
     configureDependencies();
     useCatalog(body: _body);
     final items = (await getIt<GetOrderableItems>()()).getOrElse((_) => []);
-    expect(items.map((item) => item.itemID), [1, 3]);
-    expect(items.first.services.map((s) => s.itemServiceID), [1]);
+    expect(items.map((item) => item.itemID), [1, 2, 3]);
+    expect(items.first.services.map((s) => s.itemServiceID), [1, 2]);
+    expect(items[1].services.single.isDynamicPrice, isTrue);
   });
 
   test('the full list keeps dynamic-price services for admins', () async {
@@ -62,7 +65,9 @@ void main() {
     expect(items[1].services.single.itemServiceID, 3);
   });
 
-  testWidgets('the item page shows only fixed-price services', (tester) async {
+  testWidgets('the item page shows the dynamic service without a price', (
+    tester,
+  ) async {
     FlutterSecureStorage.setMockInitialValues(storedValues(fakeToken('User')));
     configureDependencies();
     useCatalog(body: _body);
@@ -70,10 +75,26 @@ void main() {
     getIt<GoRouter>().go(Routes.item(1));
     await tester.pumpAndSettle();
     expect(find.text('غسيل فقط'), findsOneWidget);
-    expect(find.text('تنظيف جاف'), findsNothing);
+    expect(find.text('تنظيف جاف'), findsOneWidget);
+    expect(find.text(CatalogStrings.dynamicPrice), findsOneWidget);
+    expect(find.text('40 ج'), findsNWidgets(2));
+    await tester.tap(find.text('تنظيف جاف'));
+    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.pricedLater), findsOneWidget);
     getIt<GoRouter>().go(Routes.item(2));
     await tester.pumpAndSettle();
-    expect(find.text('غسيل سجاد'), findsNothing);
+    expect(find.text('غسيل سجاد'), findsOneWidget);
+  });
+
+  testWidgets('the home card of a dynamic-only item has no number', (
+    tester,
+  ) async {
+    FlutterSecureStorage.setMockInitialValues(storedValues(fakeToken('User')));
+    configureDependencies();
+    useCatalog(body: _body);
+    await open(tester);
+    expect(find.text(CatalogStrings.dynamicPriceShort), findsOneWidget);
+    expect(find.text(CatalogStrings.from('40 ج')), findsOneWidget);
   });
 
   testWidgets('admin items still show dynamic-price services', (tester) async {

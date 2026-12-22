@@ -12,6 +12,8 @@ abstract final class CartStrings {
   static const couponRejected = 'مش صالح';
   static const cancelCoupon = 'إلغاء';
   static const discountPending = 'يتحسب عند التأكيد';
+  static const pendingPrices = 'فيه بنود سعرها هيتحدد لاحقاً';
+  static const agreeDynamic = 'أوافق إن سعر بعض الأصناف يتحدد بعد المعاينة';
   static const confirm = 'تأكيد الطلب';
   static const chooseAddress = 'اختار عنوان التوصيل الأول';
 

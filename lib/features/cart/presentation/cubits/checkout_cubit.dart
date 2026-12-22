@@ -24,10 +24,14 @@ class CheckoutCubit extends Cubit<CheckoutState> {
     if (state.hasCoupon) _markCoupon(CouponStage.applied);
   }
 
-  void cancelCoupon() => emit(const CheckoutState());
+  void cancelCoupon() =>
+      emit(CheckoutState(agreedToDynamicPricing: state.agreedToDynamicPricing));
+
+  void agreeToDynamicPricing({required bool agreed}) =>
+      emit(state.copyWith(agreedToDynamicPricing: agreed));
 
   Future<void> placeOrder(List<CartLine> lines, int addressId) async {
-    if (state.isBusy) return;
+    if (state.isBusy || !_canPlace(lines)) return;
     if (state.hasCoupon) _markCoupon(CouponStage.applied);
     emit(state.copyWith(status: const CheckoutStatus.submitting()));
     final result = await _placeOrder(_order(lines, addressId));
@@ -35,9 +39,16 @@ class CheckoutCubit extends Cubit<CheckoutState> {
     emit(result.match(_failed, _placed));
   }
 
+  bool _canPlace(List<CartLine> lines) =>
+      !_hasDynamic(lines) || state.agreedToDynamicPricing;
+
+  bool _hasDynamic(List<CartLine> lines) =>
+      lines.any((line) => line.isDynamicPrice);
+
   NewOrder _order(List<CartLine> lines, int addressId) => NewOrder(
     addressID: addressId,
     couponCode: state.couponCode,
+    agreedToDynamicPricing: _hasDynamic(lines),
     items: [
       for (final line in lines)
         NewOrderItem(

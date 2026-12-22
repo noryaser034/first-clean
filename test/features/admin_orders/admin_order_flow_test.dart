@@ -3,8 +3,10 @@ import 'package:first_clean/core/config/endpoints.dart';
 import 'package:first_clean/core/di/injection.dart';
 import 'package:first_clean/core/router/routes.dart';
 import 'package:first_clean/core/widgets/status_option.dart';
+import 'package:first_clean/core/widgets/status_picker_option.dart';
 import 'package:first_clean/core/widgets/status_select.dart';
 import 'package:first_clean/features/admin_orders/presentation/admin_order_strings.dart';
+import 'package:first_clean/features/admin_orders/presentation/widgets/order_status_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -33,6 +35,18 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  final orderStatus = find.byType(OrderStatusPicker);
+
+  String orderStatusShown(WidgetTester tester) =>
+      tester.widget<OrderStatusPicker>(orderStatus).statusName;
+
+  Future<void> chooseOrderStatus(WidgetTester tester, String status) async {
+    await tester.tap(orderStatus);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(StatusPickerOption, status));
+    await tester.pumpAndSettle();
+  }
+
   testWidgets('shows an online order with its customer', (tester) async {
     await open(tester);
     await visit(tester, Routes.adminOrder(104));
@@ -48,7 +62,8 @@ void main() {
       expect(find.text(text), findsOneWidget, reason: text);
     }
     expect(find.widgetWithText(AppBar, AppStrings.online), findsOneWidget);
-    expect(find.byType(StatusSelect), findsNWidgets(3));
+    expect(find.byType(StatusSelect), findsNWidgets(2));
+    expect(orderStatus, findsOneWidget);
   });
 
   testWidgets('never guesses between several addresses', (tester) async {
@@ -83,8 +98,8 @@ void main() {
     await open(tester);
     await visit(tester, Routes.adminOrder(104));
     final loads = backend.count(Endpoints.adminOrders);
-    await choose(tester, 0, 'جاري التسليم');
-    expect(shown(tester, 0), 'جاري التسليم');
+    await chooseOrderStatus(tester, 'جاري التسليم');
+    expect(orderStatusShown(tester), 'جاري التسليم');
     expect(backend.sentTo(Endpoints.adminUpdateOrderStatus), {
       'orderID': 104,
       'statusID': 3,
@@ -98,15 +113,15 @@ void main() {
       ..failing.add(Endpoints.adminUpdateItemStatus);
     await open(tester);
     await visit(tester, Routes.adminOrder(104));
-    await choose(tester, 1, 'تم الكي');
-    expect(shown(tester, 1), 'تم الكي');
-    expect(tester.widget<StatusSelect>(select(1)).onSelected, isNull);
-    expect(tester.widget<StatusSelect>(select(2)).onSelected, isNotNull);
+    await choose(tester, 0, 'تم الكي');
+    expect(shown(tester, 0), 'تم الكي');
+    expect(tester.widget<StatusSelect>(select(0)).onSelected, isNull);
+    expect(tester.widget<StatusSelect>(select(1)).onSelected, isNotNull);
     backend.gate!.complete();
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
-    expect(shown(tester, 1), 'قيد الغسيل');
-    expect(shown(tester, 2), 'تم الانتهاء');
+    expect(shown(tester, 0), 'قيد الغسيل');
+    expect(shown(tester, 1), 'تم الانتهاء');
     expect(find.text(AppStrings.serverError), findsOneWidget);
     expect(backend.sentTo(Endpoints.adminUpdateItemStatus), {
       'orderItemID': 201,

@@ -1,5 +1,7 @@
 import 'package:first_clean/features/addresses/presentation/cubits/addresses_cubit.dart';
 import 'package:first_clean/features/admin_orders/presentation/cubits/admin_orders_cubit.dart';
+import 'package:first_clean/features/admin_orders/presentation/cubits/offline_statuses_cubit.dart';
+import 'package:first_clean/features/admin_orders/presentation/cubits/online_statuses_cubit.dart';
 import 'package:first_clean/features/auth/presentation/cubits/session_cubit.dart';
 import 'package:first_clean/features/auth/presentation/cubits/session_state.dart';
 import 'package:first_clean/features/cart/presentation/cubits/cart_cubit.dart';
@@ -26,5 +28,7 @@ class SessionDataGuard extends StatelessWidget {
     context.read<AddressesCubit>().reset();
     context.read<OrdersCubit>().reset();
     context.read<AdminOrdersCubit>().reset();
+    context.read<OnlineStatusesCubit>().reset();
+    context.read<OfflineStatusesCubit>().reset();
   }
 }

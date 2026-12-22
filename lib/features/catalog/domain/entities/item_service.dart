@@ -15,6 +15,4 @@ abstract class ItemService with _$ItemService {
   }) = _ItemService;
 
   bool get isOrderable => itemServiceID > 0;
-
-  bool get isForCustomers => isOrderable && !isDynamicPrice;
 }

@@ -9,5 +9,6 @@ abstract class NewOrder with _$NewOrder {
     required int addressID,
     required String couponCode,
     required List<NewOrderItem> items,
+    @Default(false) bool agreedToDynamicPricing,
   }) = _NewOrder;
 }

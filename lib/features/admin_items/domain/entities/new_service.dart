@@ -9,5 +9,6 @@ abstract class NewService with _$NewService {
     required String serviceName,
     required double price,
     required int durationDays,
+    @Default(false) bool isDynamicPrice,
   }) = _NewService;
 }

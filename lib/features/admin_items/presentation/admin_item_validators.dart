@@ -13,6 +13,11 @@ abstract final class AdminItemValidators {
     return price != null && price > 0 ? null : AdminItemStrings.invalidPrice;
   }
 
+  static String? dynamicPrice(String? value) {
+    final price = NumberInput.toDecimal(value ?? '');
+    return price != null && price >= 0 ? null : AdminItemStrings.invalidPrice;
+  }
+
   static String? days(String? value) {
     final days = NumberInput.toInteger(value ?? '');
     return days != null && days >= 1 && days <= _maxDays

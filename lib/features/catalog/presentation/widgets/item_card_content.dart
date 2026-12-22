@@ -31,8 +31,9 @@ class ItemCardContent extends StatelessWidget {
     );
   }
 
-  String get _price => switch (item.minPrice) {
+  String get _price => switch (item.fixedMinPrice) {
     final price? => CatalogStrings.from(MoneyFormatter.format(price)),
+    null when item.isDynamicOnly => CatalogStrings.dynamicPriceShort,
     null => CatalogStrings.unavailable,
   };
 

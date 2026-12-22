@@ -33,6 +33,9 @@ abstract final class AppStrings {
   static const hidePassword = 'إخفاء كلمة السر';
   static const increase = 'زيادة';
   static const decrease = 'تقليل';
+  static const pricedLater = 'يُحدد لاحقاً';
+  static const chooseStatus = 'اختار الحالة';
+  static const chooseItem = 'اختار الصنف';
 
   static const networkError = 'مفيش اتصال بالإنترنت، جرّب تاني';
   static const timeoutError = 'السيرفر اتأخر في الرد، جرّب تاني';

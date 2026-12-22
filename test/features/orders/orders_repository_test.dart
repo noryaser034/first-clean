@@ -34,7 +34,18 @@ void main() {
       'items': [
         {'itemServiceID': 1, 'quantity': 2},
       ],
+      'agreedToDynamicPricing': false,
     });
+  });
+
+  test('sends the dynamic pricing agreement', () async {
+    final adapter = FakeAdapter({
+      Endpoints.createOrder: (status: 200, body: envelope(receiptJson)),
+    });
+    await repository(adapter)
+        .create(order.copyWith(agreedToDynamicPricing: true));
+    final body = adapter.sent[Endpoints.createOrder]! as Map;
+    expect(body['agreedToDynamicPricing'], isTrue);
   });
 
   test('keeps the server message of a 400', () async {

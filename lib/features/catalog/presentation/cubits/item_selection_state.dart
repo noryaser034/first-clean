@@ -22,5 +22,6 @@ abstract class ItemSelectionState with _$ItemSelectionState {
     price: service.price,
     durationDays: service.durationDays,
     quantity: quantity,
+    isDynamicPrice: service.isDynamicPrice,
   );
 }

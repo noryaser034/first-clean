@@ -11,14 +11,10 @@ class GetAdminOrders {
   final AdminOrdersRepository _repository;
 
   Future<Either<Failure, AdminOrdersOverview>> call() async {
-    final (orders, statuses) = await (
-      _repository.getAll(),
-      _repository.getStatuses(),
-    ).wait;
+    final orders = await _repository.getAll();
     return orders.map(
       (all) => AdminOrdersOverview(
         orders: [...all]..sort((a, b) => b.orderID.compareTo(a.orderID)),
-        statuses: statuses.getOrElse((_) => const []),
       ),
     );
   }

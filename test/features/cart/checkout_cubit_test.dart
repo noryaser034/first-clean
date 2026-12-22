@@ -51,6 +51,36 @@ void main() {
     expect(checkout.state.status, const CheckoutStatus.placed(receipt));
   });
 
+  final dynamicLines = [
+    cartLine(1, 25, 2),
+    cartLine(3, 0, 1).copyWith(isDynamicPrice: true),
+  ];
+
+  test('a dynamic line needs the agreement before it is sent', () async {
+    await checkout.placeOrder(dynamicLines, 5);
+    expect(repository.sent, isEmpty);
+    expect(checkout.state.status, const CheckoutStatus.idle());
+    checkout.agreeToDynamicPricing(agreed: true);
+    await checkout.placeOrder(dynamicLines, 5);
+    expect(repository.sent.single.agreedToDynamicPricing, isTrue);
+    expect(repository.sent.single.items, hasLength(2));
+  });
+
+  test('sends false when the cart has no dynamic line', () async {
+    checkout.agreeToDynamicPricing(agreed: true);
+    await checkout.placeOrder(lines, 5);
+    expect(repository.sent.single.agreedToDynamicPricing, isFalse);
+  });
+
+  test('keeps the agreement when the coupon is cancelled', () {
+    checkout
+      ..agreeToDynamicPricing(agreed: true)
+      ..changeCoupon('SAVE')
+      ..cancelCoupon();
+    expect(checkout.state.agreedToDynamicPricing, isTrue);
+    expect(checkout.state.couponCode, isEmpty);
+  });
+
   test('never places the same order twice', () async {
     await Future.wait([
       checkout.placeOrder(lines, 5),

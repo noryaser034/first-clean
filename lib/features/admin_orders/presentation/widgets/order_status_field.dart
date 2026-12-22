@@ -1,10 +1,14 @@
 import 'package:first_clean/core/widgets/field_label.dart';
+import 'package:first_clean/core/widgets/on_start.dart';
 import 'package:first_clean/features/admin_orders/domain/entities/order_status.dart';
 import 'package:first_clean/features/admin_orders/presentation/admin_order_strings.dart';
 import 'package:first_clean/features/admin_orders/presentation/cubits/admin_order_cubit.dart';
 import 'package:first_clean/features/admin_orders/presentation/cubits/admin_order_state.dart';
 import 'package:first_clean/features/admin_orders/presentation/cubits/admin_orders_cubit.dart';
-import 'package:first_clean/features/admin_orders/presentation/widgets/order_status_select.dart';
+import 'package:first_clean/features/admin_orders/presentation/cubits/offline_statuses_cubit.dart';
+import 'package:first_clean/features/admin_orders/presentation/cubits/online_statuses_cubit.dart';
+import 'package:first_clean/features/admin_orders/presentation/cubits/order_statuses_cubit.dart';
+import 'package:first_clean/features/admin_orders/presentation/widgets/order_status_picker.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -15,14 +19,21 @@ class OrderStatusField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return FieldLabel(
-      label: AdminOrderStrings.orderStatus,
-      child: OrderStatusSelect(
-        statusName: state.sheet.details.statusName,
-        statuses: state.sheet.orderStatuses,
-        isLarge: true,
-        isPending: state.isOrderPending,
-        onSelected: (status) => _change(context, status),
+    final isOnline = state.sheet.details.isOnline;
+    final OrderStatusesCubit cubit = isOnline
+        ? context.watch<OnlineStatusesCubit>()
+        : context.watch<OfflineStatusesCubit>();
+    return OnStart(
+      action: (_) => cubit.load(),
+      child: FieldLabel(
+        label: AdminOrderStrings.orderStatus,
+        child: OrderStatusPicker(
+          statusName: state.sheet.details.statusName,
+          statuses: cubit.state.available,
+          isPending: state.isOrderPending,
+          onUnavailable: cubit.load,
+          onSelected: (status) => _change(context, status),
+        ),
       ),
     );
   }

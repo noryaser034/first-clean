@@ -12,6 +12,7 @@ _NewServiceModel _$NewServiceModelFromJson(Map<String, dynamic> json) =>
       serviceName: json['serviceName'] as String,
       price: (json['price'] as num).toDouble(),
       durationDays: (json['durationDays'] as num).toInt(),
+      isDynamicPrice: json['isDynamicPrice'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$NewServiceModelToJson(_NewServiceModel instance) =>
@@ -20,4 +21,5 @@ Map<String, dynamic> _$NewServiceModelToJson(_NewServiceModel instance) =>
       'serviceName': instance.serviceName,
       'price': instance.price,
       'durationDays': instance.durationDays,
+      'isDynamicPrice': instance.isDynamicPrice,
     };

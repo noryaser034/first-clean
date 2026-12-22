@@ -4,15 +4,23 @@ import 'package:first_clean/core/widgets/app_checkbox_row.dart';
 import 'package:flutter/material.dart';
 
 class AppCheckboxField extends StatelessWidget {
-  const AppCheckboxField({required this.label, this.validator, super.key});
+  const AppCheckboxField({
+    required this.label,
+    this.validator,
+    this.onChanged,
+    this.initialValue = false,
+    super.key,
+  });
 
   final String label;
   final FormFieldValidator<bool>? validator;
+  final ValueChanged<bool>? onChanged;
+  final bool initialValue;
 
   @override
   Widget build(BuildContext context) {
     return FormField<bool>(
-      initialValue: false,
+      initialValue: initialValue,
       validator: validator,
       builder: (field) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -20,7 +28,10 @@ class AppCheckboxField extends StatelessWidget {
           AppCheckboxRow(
             label: label,
             isChecked: field.value ?? false,
-            onChanged: field.didChange,
+            onChanged: (value) {
+              field.didChange(value);
+              onChanged?.call(value);
+            },
           ),
           if (field.errorText case final error?)
             Text(

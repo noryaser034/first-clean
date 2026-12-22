@@ -12,9 +12,14 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 class AdminOrderCard extends StatelessWidget {
-  const AdminOrderCard({required this.order, super.key});
+  const AdminOrderCard({
+    required this.order,
+    required this.showsStatus,
+    super.key,
+  });
 
   final AdminOrderSummary order;
+  final bool showsStatus;
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +47,9 @@ class AdminOrderCard extends StatelessWidget {
             text: MoneyFormatter.format(order.totalAmount),
             gap: AdminOrderDimens.badgeGap,
             alignment: CrossAxisAlignment.end,
-            label: StatusBadge(statusName: order.statusName),
+            label: showsStatus
+                ? StatusBadge(statusName: order.statusName)
+                : null,
           ),
         ],
       ),

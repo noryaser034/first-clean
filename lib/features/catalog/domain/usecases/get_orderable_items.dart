@@ -12,11 +12,6 @@ class GetOrderableItems {
 
   Future<Either<Failure, List<Item>>> call() async {
     final result = await _repository.getItems();
-    return result.map(
-      (items) => [
-        for (final item in items)
-          if (!item.isDynamicOnly) item.orderable,
-      ],
-    );
+    return result.map((items) => [for (final item in items) item.orderable]);
   }
 }

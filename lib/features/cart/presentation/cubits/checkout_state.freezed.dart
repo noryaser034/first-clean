@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CheckoutState {
 
- String get couponCode; CouponStage get couponStage; CheckoutStatus get status;
+ String get couponCode; CouponStage get couponStage; CheckoutStatus get status; bool get agreedToDynamicPricing;
 /// Create a copy of CheckoutState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $CheckoutStateCopyWith<CheckoutState> get copyWith => _$CheckoutStateCopyWithImp
 @override
 bool operator ==(Object other) {
   final _this = this as CheckoutState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CheckoutState&&(identical(other.couponCode, _this.couponCode) || other.couponCode == _this.couponCode)&&(identical(other.couponStage, _this.couponStage) || other.couponStage == _this.couponStage)&&(identical(other.status, _this.status) || other.status == _this.status));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CheckoutState&&(identical(other.couponCode, _this.couponCode) || other.couponCode == _this.couponCode)&&(identical(other.couponStage, _this.couponStage) || other.couponStage == _this.couponStage)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.agreedToDynamicPricing, _this.agreedToDynamicPricing) || other.agreedToDynamicPricing == _this.agreedToDynamicPricing));
 }
 
 
 @override
 int get hashCode {
   final _this = this as CheckoutState;
-  return Object.hash(runtimeType,_this.couponCode,_this.couponStage,_this.status);
+  return Object.hash(runtimeType,_this.couponCode,_this.couponStage,_this.status,_this.agreedToDynamicPricing);
 }
 
 @override
 String toString() {
   final _this = this as CheckoutState;
-  return 'CheckoutState(couponCode: ${_this.couponCode}, couponStage: ${_this.couponStage}, status: ${_this.status})';
+  return 'CheckoutState(couponCode: ${_this.couponCode}, couponStage: ${_this.couponStage}, status: ${_this.status}, agreedToDynamicPricing: ${_this.agreedToDynamicPricing})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $CheckoutStateCopyWith<$Res>  {
   factory $CheckoutStateCopyWith(CheckoutState value, $Res Function(CheckoutState) _then) = _$CheckoutStateCopyWithImpl;
 @useResult
 $Res call({
- String couponCode, CouponStage couponStage, CheckoutStatus status
+ String couponCode, CouponStage couponStage, CheckoutStatus status, bool agreedToDynamicPricing
 });
 
 
@@ -68,12 +68,13 @@ class _$CheckoutStateCopyWithImpl<$Res>
 
 /// Create a copy of CheckoutState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? couponCode = null,Object? couponStage = null,Object? status = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? couponCode = null,Object? couponStage = null,Object? status = null,Object? agreedToDynamicPricing = null,}) {
   return _then(CheckoutState(
 couponCode: null == couponCode ? _self.couponCode : couponCode // ignore: cast_nullable_to_non_nullable
 as String,couponStage: null == couponStage ? _self.couponStage : couponStage // ignore: cast_nullable_to_non_nullable
 as CouponStage,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as CheckoutStatus,
+as CheckoutStatus,agreedToDynamicPricing: null == agreedToDynamicPricing ? _self.agreedToDynamicPricing : agreedToDynamicPricing // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 /// Create a copy of CheckoutState
@@ -167,10 +168,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String couponCode,  CouponStage couponStage,  CheckoutStatus status)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String couponCode,  CouponStage couponStage,  CheckoutStatus status,  bool agreedToDynamicPricing)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CheckoutState() when $default != null:
-return $default(_that.couponCode,_that.couponStage,_that.status);case _:
+return $default(_that.couponCode,_that.couponStage,_that.status,_that.agreedToDynamicPricing);case _:
   return orElse();
 
 }
@@ -188,10 +189,10 @@ return $default(_that.couponCode,_that.couponStage,_that.status);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String couponCode,  CouponStage couponStage,  CheckoutStatus status)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String couponCode,  CouponStage couponStage,  CheckoutStatus status,  bool agreedToDynamicPricing)  $default,) {final _that = this;
 switch (_that) {
 case _CheckoutState():
-return $default(_that.couponCode,_that.couponStage,_that.status);case _:
+return $default(_that.couponCode,_that.couponStage,_that.status,_that.agreedToDynamicPricing);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -208,10 +209,10 @@ return $default(_that.couponCode,_that.couponStage,_that.status);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String couponCode,  CouponStage couponStage,  CheckoutStatus status)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String couponCode,  CouponStage couponStage,  CheckoutStatus status,  bool agreedToDynamicPricing)?  $default,) {final _that = this;
 switch (_that) {
 case _CheckoutState() when $default != null:
-return $default(_that.couponCode,_that.couponStage,_that.status);case _:
+return $default(_that.couponCode,_that.couponStage,_that.status,_that.agreedToDynamicPricing);case _:
   return null;
 
 }
@@ -223,12 +224,13 @@ return $default(_that.couponCode,_that.couponStage,_that.status);case _:
 
 
 class _CheckoutState extends CheckoutState {
-  const _CheckoutState({this.couponCode = '', this.couponStage = CouponStage.editing, this.status = const CheckoutStatus.idle()}): super._();
+  const _CheckoutState({this.couponCode = '', this.couponStage = CouponStage.editing, this.status = const CheckoutStatus.idle(), this.agreedToDynamicPricing = false}): super._();
   
 
 @override@JsonKey() final  String couponCode;
 @override@JsonKey() final  CouponStage couponStage;
 @override@JsonKey() final  CheckoutStatus status;
+@override@JsonKey() final  bool agreedToDynamicPricing;
 
 /// Create a copy of CheckoutState
 /// with the given fields replaced by the non-null parameter values.
@@ -240,18 +242,18 @@ _$CheckoutStateCopyWith<_CheckoutState> get copyWith => __$CheckoutStateCopyWith
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CheckoutState&&(identical(other.couponCode, couponCode) || other.couponCode == couponCode)&&(identical(other.couponStage, couponStage) || other.couponStage == couponStage)&&(identical(other.status, status) || other.status == status));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CheckoutState&&(identical(other.couponCode, couponCode) || other.couponCode == couponCode)&&(identical(other.couponStage, couponStage) || other.couponStage == couponStage)&&(identical(other.status, status) || other.status == status)&&(identical(other.agreedToDynamicPricing, agreedToDynamicPricing) || other.agreedToDynamicPricing == agreedToDynamicPricing));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,couponCode,couponStage,status);
+    return Object.hash(runtimeType,couponCode,couponStage,status,agreedToDynamicPricing);
 }
 
 @override
 String toString() {
-    return 'CheckoutState(couponCode: $couponCode, couponStage: $couponStage, status: $status)';
+    return 'CheckoutState(couponCode: $couponCode, couponStage: $couponStage, status: $status, agreedToDynamicPricing: $agreedToDynamicPricing)';
 }
 
 
@@ -262,7 +264,7 @@ abstract mixin class _$CheckoutStateCopyWith<$Res> implements $CheckoutStateCopy
   factory _$CheckoutStateCopyWith(_CheckoutState value, $Res Function(_CheckoutState) _then) = __$CheckoutStateCopyWithImpl;
 @override @useResult
 $Res call({
- String couponCode, CouponStage couponStage, CheckoutStatus status
+ String couponCode, CouponStage couponStage, CheckoutStatus status, bool agreedToDynamicPricing
 });
 
 
@@ -279,12 +281,13 @@ class __$CheckoutStateCopyWithImpl<$Res>
 
 /// Create a copy of CheckoutState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? couponCode = null,Object? couponStage = null,Object? status = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? couponCode = null,Object? couponStage = null,Object? status = null,Object? agreedToDynamicPricing = null,}) {
   return _then(_CheckoutState(
 couponCode: null == couponCode ? _self.couponCode : couponCode // ignore: cast_nullable_to_non_nullable
 as String,couponStage: null == couponStage ? _self.couponStage : couponStage // ignore: cast_nullable_to_non_nullable
 as CouponStage,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as CheckoutStatus,
+as CheckoutStatus,agreedToDynamicPricing: null == agreedToDynamicPricing ? _self.agreedToDynamicPricing : agreedToDynamicPricing // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

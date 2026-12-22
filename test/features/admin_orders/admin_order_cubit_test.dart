@@ -14,12 +14,14 @@ import 'dart:async';
 
 void main() {
   late FakeAdminOrders repository;
+  late FakeCatalog catalog;
   late AdminOrderCubit cubit;
 
   setUp(() async {
     repository = FakeAdminOrders();
+    catalog = FakeCatalog();
     cubit = AdminOrderCubit(
-      GetAdminOrder(repository),
+      GetAdminOrder(repository, catalog),
       UpdateOrderStatus(repository),
       UpdateItemStatus(repository),
       104,
@@ -87,10 +89,21 @@ void main() {
     expect(item(201), 'جاري التسليم');
   });
 
-  test('shows the order without statuses when they fail', () async {
+  test('shows the order without item statuses when they fail', () async {
     repository.statuses = const Left(Failure.server());
     await cubit.load();
-    expect(loaded().sheet.orderStatuses, isEmpty);
+    expect(loaded().sheet.itemStatuses, isEmpty);
+    expect(status(), 'جاري الاستلام');
+  });
+
+  test('marks only the dynamic services of the catalog', () {
+    expect(loaded().sheet.dynamicItemIds, {202});
+  });
+
+  test('shows no price actions when the catalog fails', () async {
+    catalog.items = const Left(Failure.server());
+    await cubit.load();
+    expect(loaded().sheet.dynamicItemIds, isEmpty);
     expect(status(), 'جاري الاستلام');
   });
 

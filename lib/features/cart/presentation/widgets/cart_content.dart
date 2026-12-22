@@ -5,6 +5,7 @@ import 'package:first_clean/features/cart/presentation/widgets/cart_addresses.da
 import 'package:first_clean/features/cart/presentation/widgets/cart_invoice.dart';
 import 'package:first_clean/features/cart/presentation/widgets/cart_lines.dart';
 import 'package:first_clean/features/cart/presentation/widgets/coupon_section.dart';
+import 'package:first_clean/features/cart/presentation/widgets/dynamic_pricing_agreement.dart';
 import 'package:flutter/widgets.dart';
 
 class CartContent extends StatelessWidget {
@@ -25,6 +26,7 @@ class CartContent extends StatelessWidget {
         const CouponSection(),
         const SizedBox(height: AppDimens.s12),
         const CartInvoice(),
+        const DynamicPricingAgreement(),
         const SizedBox(height: AppDimens.s16),
       ],
     );

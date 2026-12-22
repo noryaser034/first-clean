@@ -43,6 +43,20 @@ class OfflineOrderCubit extends Cubit<OfflineOrderState> {
     );
   }
 
+  void changeQuantity(int itemServiceID, int quantity) {
+    if (quantity < 1) return remove(itemServiceID);
+    emit(
+      state.copyWith(
+        lines: [
+          for (final line in state.lines)
+            line.itemServiceID == itemServiceID
+                ? line.copyWith(quantity: quantity)
+                : line,
+        ],
+      ),
+    );
+  }
+
   void remove(int itemServiceID) => emit(
     state.copyWith(
       lines: [
